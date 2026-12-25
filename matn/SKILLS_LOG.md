@@ -1,0 +1,11 @@
+# سجل المهارات المركبة
+
+| المهارة | المصدر | النسخة (commit) | السبب |
+|---|---|---|---|
+| `frontend-design` | `github.com/anthropics/skills` | `719bc4d` | اتجاه تصميم مميز بدل شكل القوالب الجاهزة |
+| `react-best-practices` | `github.com/vercel-labs/agent-skills` | `18e8440` | قواعد أداء رياكت ونكست عند كتابة ومراجعة الواجهة |
+| `web-design-guidelines` | `github.com/vercel-labs/agent-skills` | `18e8440` | مراجعة الواجهة وسهولة الوصول (القواعد مضمّنة، لا تتصل بالشبكة) |
+| `supabase-postgres-best-practices` | `github.com/supabase/agent-skills` | `c9be0e9` | صلاحيات الصف والفهارس وتأمين القاعدة |
+| `supabase` | `github.com/supabase/agent-skills` | `c9be0e9` | استخدام صحيح للحسابات والتخزين والمفاتيح |
+
+فُحصت قبل التركيب: كلها ملفات نصية بدون سكربتات تنفيذية، ولا تطلب مفاتيح ولا ترسل بيانات. استُبعدت `webapp-testing` لأنها مبنية على بايثون ونحن نستخدم بلايرايت مباشرة، و`deploy-to-vercel` و`vercel-cli-with-tokens` لأنها تتعامل مع رموز دخول والنشر يحتاج موافقة المالك.
