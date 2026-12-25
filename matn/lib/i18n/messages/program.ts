@@ -1,0 +1,37 @@
+import { defineMessages, g } from "../core";
+
+/** نصوص صفحة البرنامج. نص البرنامج نفسه يأتي من ملف المالك كما هو. */
+export const program = defineMessages({
+  "program.title": { ar: "البرنامج", en: "Program" },
+  "program.sections": { ar: "أقسام البرنامج", en: "Program sections" },
+  "program.tab.days": { ar: "الأيام", en: "Days" },
+  "program.tab.phases": { ar: "المراحل", en: "Phases" },
+  "program.tab.tips": { ar: "نصائح", en: "Tips" },
+  "program.tab.interp": { ar: "كيف فسّرنا برنامجك", en: "How we read your program" },
+  "program.week.prev": { ar: "الأسبوع السابق", en: "Previous week" },
+  "program.week.next": { ar: "الأسبوع التالي", en: "Next week" },
+  "program.week.current": { ar: "أسبوعك الحالي", en: "Your current week" },
+  "program.week.body": { ar: "الأرقام حسب قواعد مرحلة هذا الأسبوع.", en: "Numbers follow the rules of this week’s phase." },
+  "program.weeksRange": { ar: "الأسابيع {from} إلى {to}", en: "Weeks {from} to {to}" },
+  "program.minutes": { ar: "حوالي {n} دقيقة", en: "About {n} minutes" },
+  "program.unit.sets": { ar: "مجموعات", en: "sets" },
+  "program.unit.rounds": { ar: "جولات", en: "rounds" },
+  "program.unit.times": { ar: "مرات", en: "times" },
+  "program.baseSets": { ar: "الأصل في البرنامج: {n}", en: "Base in the program: {n}" },
+  "program.warmupSets": { ar: "مع مجموعات إحماء", en: "With warm-up sets" },
+  "program.alternative": { ar: "البديل:", en: "Alternative:" },
+  "program.barbell": { ar: "خيار البار من الأسبوع {week}:", en: "Barbell option from week {week}:" },
+  "program.circuit": { ar: "الجولات: {rounds} · راحة بين الجولات {rest}", en: "{rounds} rounds · rest between rounds {rest}" },
+  "program.roundsAlt": { ar: "أو {n} جولات", en: "or {n} rounds" },
+  "program.supersetRest": { ar: "راحة بعد التمرينين {rest}", en: "Rest after both exercises {rest}" },
+  "program.effortLight": { ar: "جهد خفيف", en: "Light effort" },
+  "program.inactive": { ar: "بنود تبدأ في أسابيع لاحقة: {n}", en: "Items that start in later weeks: {n}" },
+  "program.interp.body": {
+    ar: g("مواضع في ملف برنامجك احتاجت قرار منا. كل قرار مكتوب هنا مع النص الأصلي.", "مواضع في ملف برنامجكِ احتاجت قرار منا. كل قرار مكتوب هنا مع النص الأصلي."),
+    en: "Places in your program file where we had to make a call. Each decision is listed with the original text.",
+  },
+  "program.interp.source": { ar: "النص الأصلي:", en: "Original text:" },
+  "program.interp.confirm": { ar: "يحتاج تأكيدك", en: "Needs your confirmation" },
+  "program.notActive": { ar: g("ما بدأت البرنامج بعد.", "ما بدأتي البرنامج بعد."), en: "You have not started the program yet." },
+  "program.goStart": { ar: g("حدد تاريخ البداية", "حددي تاريخ البداية"), en: "Set the start date" },
+});

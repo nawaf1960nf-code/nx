@@ -3,8 +3,11 @@
  * - صفحات التنقل: الشبكة أولًا (حتى تصل التحديثات)، وعند الانقطاع النسخة المخزنة.
  * - ملفات _next/static والمجسمات والصور: المخزن أولًا (أسماؤها ثابتة المحتوى).
  * - لا نخزن أي طلب غير GET ولا أي مسار /api أو /auth: البيانات مكانها IndexedDB.
+ * - صفحة تمرين لم تُزر (/library/<id>) تُخدم بدون نت من هيكل صفحة التمرين المخزّن
+ *   (الصفحة تقرأ المعرّف من العنوان وتحمّل بياناتها من الحزم المخزنة).
+ * أسماء المخازن والنسخة لازم تطابق components/pwa/cache-names.ts.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `matn-pages-${VERSION}`;
 const ASSETS = `matn-assets-${VERSION}`;
 const MEDIA = `matn-media-${VERSION}`;
@@ -12,6 +15,9 @@ const KEEP = new Set([PAGES, ASSETS, MEDIA]);
 
 // الصفحات الأساسية التي تُجهَّز عند التثبيت. تُحدَّث القائمة من الصفحة برسالة PRECACHE.
 const CORE_ROUTES = ["/"];
+// هيكل صفحة التمرين: نفس الـ HTML يصلح لأي معرّف (انظر app/(app)/library/[id]).
+const DETAIL_SHELL = "/library/_";
+const DETAIL_ROUTE = /^\/library\/[^/]+\/?$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precacheRoutes(CORE_ROUTES).then(() => self.skipWaiting()));
@@ -120,7 +126,13 @@ async function navigate(req, url) {
     }
     return res;
   } catch {
-    const hit = (await cache.match(url.pathname)) || (await cache.match("/"));
+    const exact = await cache.match(url.pathname);
+    if (exact) return exact;
+    if (DETAIL_ROUTE.test(url.pathname)) {
+      const shell = await cache.match(DETAIL_SHELL);
+      if (shell) return shell;
+    }
+    const hit = await cache.match("/");
     if (hit) return hit;
     return new Response(
       '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مَتن</title><body style="font-family:system-ui;padding:2rem;text-align:center"><h1>ما فيه اتصال</h1><p>افتح الموقع مرة وأنت متصل، وبعدها يشتغل بدون نت.</p></body></html>',

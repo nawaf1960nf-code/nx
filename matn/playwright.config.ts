@@ -8,7 +8,13 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${PORT}`, trace: "off", locale: "ar-SA" },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: "off",
+    locale: "ar-SA",
+    // المجسم ثلاثي الأبعاد يحتاج WebGL؛ في بيئة بلا كرت شاشة يُرسم برمجيًا (SwiftShader).
+    launchOptions: { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+  },
   projects: [
     // كروميوم بمقاس آيفون: سفاري الحقيقي غير متاح في بيئة البناء (انظر KNOWN_ISSUES).
     { name: "mobile", use: { ...devices["iPhone 14"], browserName: "chromium" } },

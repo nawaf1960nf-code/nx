@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { SkipLink } from "@/components/ui/skip-link";
-import { UiProviders } from "@/components/ui/providers";
+import { RootProviders } from "@/components/shell/root-providers";
 import { THEME_COLOR, THEME_INIT_SCRIPT } from "@/components/ui/theme";
 import { t } from "@/lib/i18n";
+import { isIndexingAllowed } from "@/lib/site/indexing";
 import "./globals.css";
 
 /*
@@ -30,6 +31,8 @@ export const metadata: Metadata = {
   applicationName: t("app.name"),
   appleWebApp: { capable: true, title: t("app.name"), statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false, email: false, address: false },
+  // لا فهرسة حاليًا: المفتاح الوحيد في lib/site/indexing.ts (ومعه app/robots.ts).
+  robots: isIndexingAllowed() ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
   icons: {
     icon: [
       { url: "/icons/logo-mark.svg", type: "image/svg+xml" },
@@ -51,18 +54,25 @@ export const viewport: Viewport = {
   ],
 };
 
+/*
+ * قبل أول رسم: لغة واتجاه الصفحة من صيغة الخطاب المحفوظة (مرآة localStorage لإعدادات القاعدة)،
+ * حتى لا تنقلب الصفحة من اليمين لليسار بعد الترطيب عند من اختار الإنجليزية.
+ */
+const VOICE_INIT_SCRIPT = `try{var v=localStorage.getItem("matn-voice");if(v==="en"){var d=document.documentElement;d.lang="en";d.dir="ltr"}}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: سكربت المظهر يضيف data-theme قبل الترطيب عن قصد.
     <html lang="ar" dir="rtl" className={`${plexArabic.variable} ${alexandria.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: VOICE_INIT_SCRIPT }} />
       </head>
       <body>
-        <UiProviders>
+        <RootProviders>
           <SkipLink />
           {children}
-        </UiProviders>
+        </RootProviders>
       </body>
     </html>
   );

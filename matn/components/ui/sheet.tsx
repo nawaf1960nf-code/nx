@@ -20,6 +20,19 @@ export function useModalDialog(open: boolean, onClose: () => void) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // الصفحة المخفية (Activity في نكست) تبقى في الشجرة: نافذة مفتوحة فيها تعطّل كل ما تحتها.
+  // نغلقها عند الإخفاء أو الإزالة بدون تغيير حالة الأب، فترجع مفتوحة لو رجعت الصفحة.
+  const closedByCleanup = useRef(false);
+  useEffect(() => {
+    const dialog = ref.current;
+    return () => {
+      if (dialog?.open) {
+        closedByCleanup.current = true;
+        dialog.close();
+      }
+    };
+  }, []);
+
   return {
     ref,
     // Esc: نترك القرار للأب حتى تبقى الحالة مصدرًا واحدًا.
@@ -33,6 +46,10 @@ export function useModalDialog(open: boolean, onClose: () => void) {
     },
     // إغلاق من المتصفح (مثلاً form method=dialog): نزامن الحالة.
     onClose: () => {
+      if (closedByCleanup.current) {
+        closedByCleanup.current = false;
+        return;
+      }
       if (open) onClose();
     },
   };
