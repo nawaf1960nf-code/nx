@@ -10,7 +10,8 @@ export interface RestState {
 }
 
 export function remainingMs(rest: RestState, nowMs: number): number {
-  return Math.max(0, rest.startedAt + rest.durationSec * 1000 - nowMs);
+  // ساعة الجهاز رجعت للخلف: الباقي لا يتجاوز مدة الراحة نفسها.
+  return Math.min(rest.durationSec * 1000, Math.max(0, rest.startedAt + rest.durationSec * 1000 - nowMs));
 }
 
 export function remainingSec(rest: RestState, nowMs: number): number {

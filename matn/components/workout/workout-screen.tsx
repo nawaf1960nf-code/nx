@@ -175,8 +175,10 @@ export function WorkoutScreen() {
     [onLogged],
   );
 
-  const finish = async (status: "done" | "abandoned") => {
+  const finish = async (requested: "done" | "abandoned") => {
     if (!session || busy) return;
+    // تمرين بلا أي مجموعة لا يُحسب يومًا منجزًا.
+    const status = sets.length === 0 ? "abandoned" : requested;
     setBusy(true);
     try {
       await getRepo().finishSession(session.id, { status });
@@ -238,7 +240,7 @@ export function WorkoutScreen() {
   return (
     <div className="flex min-h-dvh flex-col bg-bg" onPointerDownCapture={unlockAudio} data-testid="workout" data-phase={ui.phase} data-step={stepIndex}>
       <header className="sticky top-0 z-20 border-b border-border bg-bg/95 pt-safe backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-1 px-2 py-1.5">
+        <div className="@container mx-auto flex max-w-6xl items-center gap-1 px-2 py-1.5">
           <IconButton label={t("workout.leave")} icon={<X />} onClick={() => router.push("/")} data-testid="workout-leave" />
           <div className="min-w-0 flex-1 px-1">
             <p className="truncate font-display font-bold leading-tight">{session.title}</p>
@@ -250,10 +252,11 @@ export function WorkoutScreen() {
             type="button"
             onClick={() => setSheet({ kind: "safety" })}
             data-testid="safety-open"
-            className="flex min-h-touch items-center gap-1.5 rounded-md border border-danger px-3 text-sm font-bold text-danger transition-ui hover:bg-danger-soft active:scale-95"
+            className="flex min-h-touch shrink-0 items-center gap-1.5 rounded-md border border-danger px-3 text-sm font-bold text-danger transition-ui hover:bg-danger-soft active:scale-95"
           >
             <CircleAlert className="size-5 shrink-0" aria-hidden="true" />
-            {t("workout.safety.open")}
+            {/* شاشة ضيقة أو خط مكبّر: تبقى الأيقونة والاسم لقارئ الشاشة. */}
+            <span className="whitespace-nowrap @max-[22rem]:sr-only">{t("workout.safety.open")}</span>
           </button>
           <IconButton label={t("workout.menu.title")} icon={<Menu />} onClick={() => setSheet({ kind: "menu" })} data-testid="menu-open" />
         </div>
@@ -275,7 +278,7 @@ export function WorkoutScreen() {
         )}
 
         {ui.phase === "prep" && <PrepView w={w} onBegin={() => setUi((u) => ({ ...u, phase: "work" }))} />}
-        {ui.phase === "cooldown" && <CooldownView w={w} onFinish={() => (remaining > 0 ? setConfirm("finish") : void finish("done"))} onBack={() => setUi((u) => ({ ...u, phase: "work" }))} />}
+        {ui.phase === "cooldown" && <CooldownView w={w} onFinish={() => (sets.length === 0 ? setConfirm("discard") : remaining > 0 ? setConfirm("finish") : void finish("done"))} onBack={() => setUi((u) => ({ ...u, phase: "work" }))} />}
         {ui.phase === "work" && step && (
           <>
             {step.sectionName && step.kind !== "circuit" && (
@@ -288,7 +291,7 @@ export function WorkoutScreen() {
             {step.kind === "circuit" && <CircuitView key={step.id} w={w} step={step} />}
             {step.kind === "interval" && <IntervalView key={step.id} w={w} step={step} />}
 
-            <nav aria-label={t("workout.nav.label")} className="mt-6 flex items-center gap-2 border-t border-border pt-4">
+            <nav aria-label={t("workout.nav.label")} className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4">
               <IconButton label={t("workout.nav.prev")} icon={<Prev />} variant="secondary" size="lg" disabled={stepIndex === 0} onClick={() => goTo(stepIndex - 1)} data-testid="step-prev" />
               <Button variant="secondary" size="lg" iconStart={<ListOrdered />} onClick={() => setSheet({ kind: "steps" })} data-testid="steps-open" aria-label={t("workout.steps.title")} className="shrink-0">
                 <bdi dir="ltr" data-num="" className="whitespace-nowrap">
@@ -298,7 +301,7 @@ export function WorkoutScreen() {
               <Button
                 variant={stepComplete ? "primary" : "secondary"}
                 size="lg"
-                fullWidth
+                className="flex-1 basis-32"
                 iconEnd={isLast ? <StretchHorizontal /> : <Next />}
                 onClick={() => (isLast ? setUi((u) => ({ ...u, phase: "cooldown" })) : goTo(stepIndex + 1))}
                 data-testid="step-next"
@@ -352,7 +355,8 @@ export function WorkoutScreen() {
         item={currentItem}
         onFinish={() => {
           setSheet(null);
-          if (remaining > 0) setConfirm("finish");
+          if (sets.length === 0) setConfirm("discard");
+          else if (remaining > 0) setConfirm("finish");
           else void finish("done");
         }}
         onDiscard={() => {

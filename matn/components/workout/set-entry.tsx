@@ -68,6 +68,10 @@ function initial(defaults: EntryDefaults, stored: StoredFields | undefined, unit
  * خانات تسجيل مجموعة واحدة: معبأة مسبقًا، وزر «تم» واحد كبير.
  * ما يكتبه المستخدم يُحفظ في حالة الجلسة قبل الضغط، فلا يضيع بإغلاق الصفحة.
  */
+/** بعد تسجيل مجموعة يُقفل زر «تم» لحظة: ضغطتان متتاليتان لا تسجلان مجموعتين. */
+const RELOG_LOCK_MS = 1200;
+let lastLoggedAt = 0;
+
 export function SetEntry(props: SetEntryProps) {
   const { item, facts, unit, defaults, stored, onStore, onLog } = props;
   const { t } = useT();
@@ -77,6 +81,13 @@ export function SetEntry(props: SetEntryProps) {
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<null | { kind: "weight" | "reps" | "zero"; text: string }>(null);
   const busyRef = useRef(false);
+  const [locked, setLocked] = useState(() => Date.now() - lastLoggedAt < RELOG_LOCK_MS);
+  useEffect(() => {
+    if (!locked) return;
+    const left = Math.max(0, RELOG_LOCK_MS - (Date.now() - lastLoggedAt));
+    const timer = window.setTimeout(() => setLocked(false), left);
+    return () => window.clearTimeout(timer);
+  }, [locked]);
 
   const change = (patch: Partial<SetValues>) => {
     const next = { ...values, ...patch };
@@ -93,7 +104,7 @@ export function SetEntry(props: SetEntryProps) {
   const weightG = gramsOf(values.weight, unit);
 
   const save = async (force: boolean) => {
-    if (busyRef.current) return;
+    if (busyRef.current || Date.now() - lastLoggedAt < RELOG_LOCK_MS) return;
     unlockAudio();
     const final: SetValues = running ? { ...values, durationSec: Math.max(1, runningSec) } : values;
     if (!force) {
@@ -124,6 +135,8 @@ export function SetEntry(props: SetEntryProps) {
     try {
       if (running) props.onStopwatch(null);
       await onLog(final, fields);
+      lastLoggedAt = Date.now();
+      setLocked(true);
     } finally {
       busyRef.current = false;
       setBusy(false);
@@ -166,7 +179,7 @@ export function SetEntry(props: SetEntryProps) {
             onChange={(weight) => change({ weight })}
             step={step}
             min={0}
-            max={2000}
+            max={1000}
             unit={unitLabel}
             size="xl"
           />
@@ -245,7 +258,7 @@ export function SetEntry(props: SetEntryProps) {
 
       {/* الزر يبقى عند الإبهام حتى لو الخانات تحت حد الشاشة. */}
       <div className="sticky bottom-0 z-10 -mx-4 bg-bg/95 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-        <Button size="xl" fullWidth loading={busy} disabled={!valid} iconStart={running ? <Play fill="currentColor" /> : <Check strokeWidth={3} />} onClick={() => void save(false)} data-testid="log-set">
+        <Button size="xl" fullWidth loading={busy} disabled={!valid || locked} iconStart={running ? <Play fill="currentColor" /> : <Check strokeWidth={3} />} onClick={() => void save(false)} data-testid="log-set">
           {props.doneLabel ?? t("workout.done")}
         </Button>
       </div>

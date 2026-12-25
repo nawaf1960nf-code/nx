@@ -14,11 +14,28 @@ export function parseNumericInput(text: string): number | null {
   const normalized = text
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-    .replace(/[\u066B,]/g, ".")
+    .replace(/[\u066B\u060C,]/g, ".")
     .replace(/[^\d.\-]/g, "");
   if (normalized === "" || normalized === "-" || normalized === ".") return null;
   const value = Number(normalized);
   return Number.isFinite(value) ? value : null;
+}
+
+/**
+ * ما يُكتب يُنظَّف فورًا (أرقام وفاصلة عشرية واحدة)، حتى يرى المستخدم ما سيُحفظ بالضبط
+ * بدل أن يرجع الحقل بصمت للقيمة القديمة عند نص غير صالح.
+ */
+function sanitizeDraft(text: string): string {
+  let seenSeparator = false;
+  let out = "";
+  for (const ch of text) {
+    if (/[\d\u0660-\u0669\u06F0-\u06F9]/.test(ch)) out += ch;
+    else if (/[.,\u066B\u060C]/.test(ch) && !seenSeparator) {
+      seenSeparator = true;
+      out += ch;
+    }
+  }
+  return out;
 }
 
 function decimalsOf(step: number): number {
@@ -92,7 +109,16 @@ export function NumberStepper({
 
   const startHold = (event: PointerEvent<HTMLButtonElement>, direction: 1 | -1) => {
     if (event.button !== 0) return;
-    setDraft(null);
+    // رقم مكتوب ولم يُثبَّت بعد: نعتمده أولًا ثم نزيد عليه، لا نرميه.
+    if (draft !== null) {
+      const parsed = parseNumericInput(draft);
+      if (parsed !== null) {
+        const typed = clamp(parsed);
+        latest.current.value = typed;
+        latest.current.onChange(typed);
+      }
+      setDraft(null);
+    }
     nudge(direction);
     stopHold();
     timers.current.delay = window.setTimeout(() => {
@@ -166,7 +192,7 @@ export function NumberStepper({
             aria-valuemin={min}
             aria-valuemax={max}
             value={draft ?? formatNumber(value, { maxFraction: Math.max(decimals, 2) })}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => setDraft(sanitizeDraft(event.target.value))}
             onFocus={(event) => event.target.select()}
             onBlur={commitDraft}
             onKeyDown={onKeyDown}

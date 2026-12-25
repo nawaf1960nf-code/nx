@@ -7,7 +7,7 @@
  *   (الصفحة تقرأ المعرّف من العنوان وتحمّل بياناتها من الحزم المخزنة).
  * أسماء المخازن والنسخة لازم تطابق components/pwa/cache-names.ts.
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const PAGES = `matn-pages-${VERSION}`;
 const ASSETS = `matn-assets-${VERSION}`;
 const MEDIA = `matn-media-${VERSION}`;
@@ -17,6 +17,8 @@ const KEEP = new Set([PAGES, ASSETS, MEDIA]);
 const CORE_ROUTES = ["/"];
 // هيكل صفحة التمرين: نفس الـ HTML يصلح لأي معرّف (انظر app/(app)/library/[id]).
 const DETAIL_SHELL = "/library/_";
+// قائمة كل ملفات البناء (يكتبها tools/precache-manifest.mjs). اسمها ثابت ومحتواها يتغير، فلا تُخزَّن.
+const BUILD_MANIFEST = "/_next/static/precache-manifest.json";
 const DETAIL_ROUTE = /^\/library\/[^/]+\/?$/;
 
 self.addEventListener("install", (event) => {
@@ -60,6 +62,15 @@ async function precacheRoutes(routes) {
     }),
   );
   await cacheUrls([...found]);
+  try {
+    const res = await fetch(BUILD_MANIFEST, { cache: "no-store" });
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list)) await cacheUrls(list.filter((u) => typeof u === "string" && u.startsWith("/_next/static/")));
+    }
+  } catch {
+    /* بدون القائمة نكتفي بما وُجد في الصفحات */
+  }
 }
 
 async function cacheUrls(urls) {
@@ -91,6 +102,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
 
+  if (url.pathname === BUILD_MANIFEST) return;
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(cacheFirst(req, ASSETS, url.pathname));
     return;

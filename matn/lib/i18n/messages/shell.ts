@@ -28,7 +28,7 @@ export const shell = defineMessages({
   },
   "syncSheet.device.title": { ar: "محفوظ على الجوال وينتظر الرفع", en: "Saved on this phone, waiting to upload" },
   "syncSheet.device.body": {
-    ar: "التعديلات الأخيرة محفوظة هنا وتنرفع لحسابك تلقائيًا أول ما يرجع الاتصال. ما تحتاج تسوي شي.",
+    ar: "التعديلات الأخيرة محفوظة هنا وتنرفع لحسابك تلقائيًا أول ما يرجع الاتصال. ما يحتاج أي إجراء.",
     en: "Your latest changes are saved here and upload to your account automatically when you are back online. Nothing to do.",
   },
   "syncSheet.account.title": { ar: "كل شي محفوظ في حسابك", en: "Everything is saved to your account" },

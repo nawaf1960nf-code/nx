@@ -51,7 +51,9 @@ export function EditSetSheet({ set, unit, onClose }: { set: SetLog | null; unit:
 function EditSetForm({ set, unit, onClose }: { set: SetLog; unit: Unit; onClose: () => void }) {
   const { t, date } = useT();
   const toast = useToast();
-  const [weight, setWeight] = useState(() => (set.enteredUnit === unit && set.enteredValue !== null ? set.enteredValue : gramsToField(set.weightG, unit)));
+  // القيمة المعروضة عند الفتح: قد تكون مقرّبة بعد تبديل الوحدة، فلا نعدّها تعديلًا إلا إذا غيّرها المستخدم.
+  const [initialWeight] = useState(() => (set.enteredUnit === unit && set.enteredValue !== null ? set.enteredValue : gramsToField(set.weightG, unit)));
+  const [weight, setWeight] = useState(initialWeight);
   const [reps, setReps] = useState(set.reps ?? 0);
   const [rir, setRir] = useState<number | null>(set.rir);
   const [durationSec, setDuration] = useState(set.durationSec ?? 0);
@@ -68,7 +70,7 @@ function EditSetForm({ set, unit, onClose }: { set: SetLog; unit: Unit; onClose:
       const changes: Partial<SetLog> = {};
       if (has.weight) {
         const g = gramsOf(weight, unit);
-        if (g !== set.weightG) Object.assign(changes, { weightG: g, enteredValue: weight, enteredUnit: unit });
+        if (weight !== initialWeight && g !== set.weightG) Object.assign(changes, { weightG: g, enteredValue: weight, enteredUnit: unit });
       }
       if (has.reps && reps !== set.reps) changes.reps = reps;
       if (has.reps && rir !== set.rir) changes.rir = rir;
