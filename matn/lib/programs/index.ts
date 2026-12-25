@@ -5,6 +5,7 @@
 import type { Program, ProgramInterpretation } from "@/lib/domain/types";
 import ownerLinksJson from "@/data/exercises/owner-program-map.json";
 import ownerRawJson from "@/data/programs/program.json";
+import { builtinPrograms } from "./builtin";
 import { ownerProgram, type OwnerExerciseLinks } from "./owner-program";
 import { OWNER_INTERPRETATIONS } from "./owner-rules";
 
@@ -58,11 +59,12 @@ function deepFreeze<T>(value: T): T {
 let builtin: readonly Program[] | undefined;
 
 /**
- * البرامج المضمّنة في التطبيق (برنامج المالك حاليًا). تُبنى مرة واحدة ثم تُعاد من الذاكرة.
+ * البرامج المضمّنة في التطبيق: برنامج المالك أولًا ثم البرامج الجاهزة (lib/programs/builtin).
+ * تُبنى مرة واحدة ثم تُعاد من الذاكرة.
  * ترمي ProgramFileError إذا كان ملف البرنامج غير صالح.
  */
 export function getBuiltinPrograms(): readonly Program[] {
-  builtin ??= deepFreeze([ownerProgram(ownerRawJson, ownerLinksJson as OwnerExerciseLinks)]);
+  builtin ??= deepFreeze([ownerProgram(ownerRawJson, ownerLinksJson as OwnerExerciseLinks), ...builtinPrograms()]);
   return builtin;
 }
 

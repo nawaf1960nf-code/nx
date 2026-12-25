@@ -104,8 +104,9 @@ function targetNumbers(it: ProgramItem): [number, number] {
 }
 
 describe("برنامج المالك: الهيكل", () => {
-  it("برنامج واحد مضمّن، بمعرّفه، ويجتاز فحص المحرك", async () => {
-    expect(getBuiltinPrograms()).toHaveLength(1);
+  it("برنامج المالك أول البرامج المضمّنة، بمعرّفه، ويجتاز فحص المحرك", async () => {
+    expect(getBuiltinPrograms()[0]?.id).toBe("owner-16w");
+    expect(getBuiltinPrograms().filter((p) => p.source === "owner")).toHaveLength(1);
     expect(getProgram("nope")).toBeUndefined();
     expect(program.id).toBe("owner-16w");
     expect(program.source).toBe("owner");

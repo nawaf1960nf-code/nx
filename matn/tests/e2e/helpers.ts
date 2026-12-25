@@ -1,14 +1,18 @@
 import type { Page } from "@playwright/test";
 
-/** يمنع فتح دليل التثبيت تلقائيًا (مشروع الجوال يستخدم هوية آيفون) حتى لا يغطي الشاشة. */
-export async function quiet(page: Page): Promise<void> {
-  await page.addInitScript(() => {
+/**
+ * يمنع فتح دليل التثبيت تلقائيًا (مشروع الجوال يستخدم هوية آيفون) حتى لا يغطي الشاشة،
+ * ويتخطى تحويل الزائر الجديد إلى أسئلة البداية (اختباراتها في onboarding.spec.ts تمرّر onboarding: true).
+ */
+export async function quiet(page: Page, opts: { onboarding?: boolean } = {}): Promise<void> {
+  await page.addInitScript((skipOnboarding) => {
     try {
       window.localStorage.setItem("matn-install-dismissed", "1");
+      if (skipOnboarding) window.localStorage.setItem("matn-onboarding-skip", "1");
     } catch {
       /* لا تخزين */
     }
-  });
+  }, !opts.onboarding);
 }
 
 const NOW = () => new Date().toISOString();

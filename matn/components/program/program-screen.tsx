@@ -11,6 +11,7 @@ import { Ltr, Num, useT } from "@/lib/i18n/react";
 import { OWNER_PROGRAM_ID, getProgram, phaseForWeek, resolveDay, type ResolvedBlock, type ResolvedDay, type ResolvedItem } from "@/lib/programs";
 import { useUserId } from "@/lib/session/user";
 import { planFor, useActiveProgram, useToday } from "@/lib/workout/program-state";
+import { ProgramSwitcher } from "./program-switcher";
 
 function ItemRow({ item, block }: { item: ResolvedItem; block: ResolvedBlock }) {
   const { t } = useT();
@@ -345,5 +346,10 @@ export function ProgramScreen() {
   if (!program) return null;
   const current = active ? planFor(active, today) : null;
   const todaySlot = current && current.now.status === "active" ? current.plan.days[current.now.dayIndex] : null;
-  return <ProgramView key={`${program.id}-${current?.plan.week ?? 0}`} program={program} currentWeek={current ? current.plan.week : null} activeDayId={todaySlot?.dayId ?? null} />;
+  return (
+    <>
+      <ProgramView key={`${program.id}-${current?.plan.week ?? 0}`} program={program} currentWeek={current ? current.plan.week : null} activeDayId={todaySlot?.dayId ?? null} />
+      <ProgramSwitcher userId={userId} today={today} currentProgramId={active?.program.id} />
+    </>
+  );
 }

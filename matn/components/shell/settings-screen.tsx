@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, CircleCheck, Smartphone } from "lucide-react";
 import type { ReactNode } from "react";
 import { OfflineLibrary } from "@/components/pwa/offline-library";
-import { Button, SegmentedControl, ThemeToggle, useToast } from "@/components/ui";
+import { Button, SegmentedControl, ThemeToggle, buttonClasses, useToast } from "@/components/ui";
 import type { Sex, Unit } from "@/lib/domain/types";
 import type { Voice } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/react";
@@ -62,6 +62,12 @@ export function SettingsScreen() {
             { value: "en", label: t("voice.en") },
           ]}
         />
+      </Section>
+
+      <Section id="onboarding" title={t("settings.onboarding")} hint={t("settings.onboarding.hint")}>
+        <Link href="/onboarding" data-testid="rerun-onboarding" className={buttonClasses({ variant: "secondary", size: "lg" })}>
+          {t("settings.onboarding.action")}
+        </Link>
       </Section>
 
       <Section id="figure" title={t("settings.figure")} hint={t("settings.figure.hint")}>

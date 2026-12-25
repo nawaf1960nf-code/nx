@@ -4,7 +4,6 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "@/components/ui";
 import type { ISODate } from "@/lib/domain/types";
 import { diffDays } from "@/lib/engine";
-import { useT } from "@/lib/i18n/react";
 
 export interface ChartPoint {
   date: ISODate;
