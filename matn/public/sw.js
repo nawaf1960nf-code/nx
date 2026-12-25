@@ -1,0 +1,130 @@
+/* مَتن — Service Worker
+ * الهدف: يفتح الموقع ويشتغل بدون نت بعد أول زيارة.
+ * - صفحات التنقل: الشبكة أولًا (حتى تصل التحديثات)، وعند الانقطاع النسخة المخزنة.
+ * - ملفات _next/static والمجسمات والصور: المخزن أولًا (أسماؤها ثابتة المحتوى).
+ * - لا نخزن أي طلب غير GET ولا أي مسار /api أو /auth: البيانات مكانها IndexedDB.
+ */
+const VERSION = "v1";
+const PAGES = `matn-pages-${VERSION}`;
+const ASSETS = `matn-assets-${VERSION}`;
+const MEDIA = `matn-media-${VERSION}`;
+const KEEP = new Set([PAGES, ASSETS, MEDIA]);
+
+// الصفحات الأساسية التي تُجهَّز عند التثبيت. تُحدَّث القائمة من الصفحة برسالة PRECACHE.
+const CORE_ROUTES = ["/"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(precacheRoutes(CORE_ROUTES).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(names.filter((n) => n.startsWith("matn-") && !KEEP.has(n)).map((n) => caches.delete(n)));
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  const data = event.data || {};
+  if (data.type === "PRECACHE" && Array.isArray(data.routes)) {
+    event.waitUntil(precacheRoutes(data.routes));
+  }
+  if (data.type === "CACHE_URLS" && Array.isArray(data.urls)) {
+    event.waitUntil(cacheUrls(data.urls));
+  }
+});
+
+async function precacheRoutes(routes) {
+  const pages = await caches.open(PAGES);
+  const found = new Set();
+  await Promise.all(
+    routes.map(async (route) => {
+      try {
+        const res = await fetch(route, { credentials: "same-origin", cache: "no-cache" });
+        if (!res.ok || res.redirected) return;
+        const html = await res.clone().text();
+        await pages.put(route, res);
+        for (const m of html.matchAll(/["'(](\/_next\/static\/[^"'()\s\\]+)/g)) found.add(m[1]);
+      } catch {
+        /* بدون نت أثناء التثبيت: نكمل بما توفر */
+      }
+    }),
+  );
+  await cacheUrls([...found]);
+}
+
+async function cacheUrls(urls) {
+  const assets = await caches.open(ASSETS);
+  await Promise.all(
+    urls.map(async (u) => {
+      try {
+        const url = new URL(u, self.location.origin);
+        if (url.origin !== self.location.origin) return;
+        const bucket = isMedia(url) ? await caches.open(MEDIA) : assets;
+        if (await bucket.match(url.pathname)) return;
+        const res = await fetch(url.pathname, { credentials: "same-origin" });
+        if (res.ok) await bucket.put(url.pathname, res);
+      } catch {
+        /* يتخزن لاحقًا عند أول استخدام */
+      }
+    }),
+  );
+}
+
+function isMedia(url) {
+  return /^\/(models|exercises|decoders|icons|install)\//.test(url.pathname);
+}
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
+
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(cacheFirst(req, ASSETS, url.pathname));
+    return;
+  }
+  if (isMedia(url)) {
+    event.respondWith(cacheFirst(req, MEDIA, url.pathname));
+    return;
+  }
+  if (req.mode === "navigate") {
+    event.respondWith(navigate(req, url));
+    return;
+  }
+  // طلبات بيانات المسارات (RSC) وما سواها: الشبكة فقط. عند فشلها يعيد نكست
+  // تحميل الصفحة كاملة فتُخدم من مخزن الصفحات.
+});
+
+async function cacheFirst(req, cacheName, key) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok && res.status === 200) cache.put(key, res.clone());
+  return res;
+}
+
+async function navigate(req, url) {
+  const cache = await caches.open(PAGES);
+  try {
+    const res = await fetch(req);
+    // لا نخزن التحويلات ولا الصفحات الخاصة بالحساب أو الإدارة.
+    if (res.ok && !res.redirected && !/^\/(admin|account|auth)(\/|$)/.test(url.pathname)) {
+      cache.put(url.pathname, res.clone());
+    }
+    return res;
+  } catch {
+    const hit = (await cache.match(url.pathname)) || (await cache.match("/"));
+    if (hit) return hit;
+    return new Response(
+      '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مَتن</title><body style="font-family:system-ui;padding:2rem;text-align:center"><h1>ما فيه اتصال</h1><p>افتح الموقع مرة وأنت متصل، وبعدها يشتغل بدون نت.</p></body></html>',
+      { status: 503, headers: { "content-type": "text/html; charset=utf-8" } },
+    );
+  }
+}
