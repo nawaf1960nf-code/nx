@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, CircleCheck, Smartphone } from "lucide-react";
 import type { ReactNode } from "react";
+import { AccountSettings } from "@/components/account/account-settings";
 import { OfflineLibrary } from "@/components/pwa/offline-library";
 import { Button, SegmentedControl, ThemeToggle, buttonClasses, useToast } from "@/components/ui";
 import type { Sex, Unit } from "@/lib/domain/types";
@@ -98,6 +99,27 @@ export function SettingsScreen() {
 
       <Section id="appearance" title={t("settings.appearance")}>
         <ThemeToggle className="max-w-sm" />
+      </Section>
+
+      <Section id="account" title={t("account.settings.title")}>
+        <AccountSettings />
+      </Section>
+
+      <Section id="coach" title={t("settings.coach")} hint={t("settings.coach.hint")}>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/coach/modes" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-modes">
+            {t("modes.title")}
+          </Link>
+          <Link href="/coach/level" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-level">
+            {t("level.title")}
+          </Link>
+          <Link href="/nutrition" className={buttonClasses({ variant: "secondary", size: "md" })}>
+            {t("nutrition.title")}
+          </Link>
+          <Link href="/calendar" className={buttonClasses({ variant: "secondary", size: "md" })}>
+            {t("calendar.title")}
+          </Link>
+        </div>
       </Section>
 
       <Section id="sync" title={t("settings.sync")}>

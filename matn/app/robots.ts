@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { isIndexingAllowed } from "@/lib/site/indexing";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const indexing = await isIndexingAllowed();
   return {
-    rules: isIndexingAllowed() ? { userAgent: "*", allow: "/", disallow: ["/lab/", "/api/", "/auth/"] } : { userAgent: "*", disallow: "/" },
+    rules: indexing ? { userAgent: "*", allow: "/", disallow: ["/lab/", "/api/", "/auth/", "/admin", "/account", "/login", "/signup", "/reset", "/confirm"] } : { userAgent: "*", disallow: "/" },
   };
 }

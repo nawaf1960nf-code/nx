@@ -17,7 +17,7 @@ import { suggestAfterSet, suggestToday } from "@/lib/workout/suggest";
 import { logSetNow, type SetValues } from "./actions";
 import { LastTime } from "./last-time";
 import { SetEntry, type EntryDefaults } from "./set-entry";
-import { MusclePair, SetValue, muscleNames, restText, targetText, useReasonText, useText } from "./shared";
+import { MusclePair, SetValue, muscleNames, restText, rirText, targetText, useReasonText, useText } from "./shared";
 import type { Workout } from "./use-workout";
 import { saveSessionDraft } from "./use-workout";
 import { videoSupported } from "./video";
@@ -86,8 +86,12 @@ export function useExercisePanel({
 
   const defaults: EntryDefaults = useMemo(() => {
     if (prev) {
+      const weightG = next?.weightG ?? prev.weightG;
+      // نفس وزن المجموعة السابقة وبنفس الوحدة: نعرض ما كتبه المستخدم حرفيًا بدل تقريبه لخطوة العرض.
+      const keepEntered = weightG !== null && weightG === prev.weightG && prev.enteredUnit === w.unit && typeof prev.enteredValue === "number";
       return {
-        weightG: next?.weightG ?? prev.weightG,
+        weightG,
+        ...(keepEntered ? { weightField: prev.enteredValue as number } : {}),
         reps: prev.reps ?? (item.target.kind === "reps" ? item.target.min : null),
         rir: item.rir ?? null,
         durationSec: prev.durationSec ?? (item.target.kind === "time" ? item.target.seconds : null),
@@ -102,7 +106,7 @@ export function useExercisePanel({
       durationSec: today?.durationSec ?? (item.target.kind === "time" ? item.target.seconds : null),
       distanceM: today?.distanceM ?? (item.target.kind === "distance" ? item.target.meters : null),
     };
-  }, [prev, next, today, item, w.plan?.stationWeights]);
+  }, [prev, next, today, item, w.plan?.stationWeights, w.unit]);
 
   const lastWeightG = prev?.weightG ?? performances?.[0]?.top?.weightG ?? null;
   const stored = w.ui.fields[item.id];
@@ -145,7 +149,7 @@ export function useExercisePanel({
 
   const Heading = heading;
   const name = text(item.name);
-  const rirLine = item.rirRange ? t("workout.rirRange", { min: item.rirRange.min, max: item.rirRange.max }) : item.rir !== undefined ? t("workout.rirTarget", { n: item.rir }) : null;
+  const rirLine = rirText(t, item);
   const currentWeightG = stored?.weight !== undefined ? Math.round(stored.weight * (w.unit === "kg" ? 1000 : 453.59237)) : (defaults.weightG ?? 0);
 
   const info = (

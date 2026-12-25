@@ -9,7 +9,7 @@ import type { Localized, MuscleId, SetLog, Sex, Target, Unit } from "@/lib/domai
 import { formatReason, type Reason, type ReasonVariant } from "@/lib/engine";
 import type { Translator } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/react";
-import { formatSetWeight, formatWeight } from "@/lib/units";
+import { MAX_WEIGHT_G, formatSetWeight, formatWeight } from "@/lib/units";
 import { formatClock } from "@/lib/workout/timer";
 
 /** نص ثنائي اللغة مع رجوع للعربي: نصوص برنامج المالك عربية فقط. */
@@ -63,6 +63,18 @@ export function targetText(t: T, target: Target): string {
 }
 
 /** الراحة: «2–3 د» أو «60 ث». */
+/** أقصى قيمة في خانة الوزن بوحدة العرض: نفس حد القاعدة (1000 كجم) في الوحدتين، أي 2204 رطل. */
+export function maxWeightField(unit: Unit): number {
+  return unit === "kg" ? MAX_WEIGHT_G / 1000 : Math.floor(MAX_WEIGHT_G / 453.59237);
+}
+
+/** سطر «خلّ بالخزان»: مدى فقط إذا اختلف الحدّان، وإلا رقم واحد («خلّ بالخزان: 3» لا «3 إلى 3»). */
+export function rirText(t: T, item: { rir?: number; rirRange?: { min: number; max: number } }): string | null {
+  if (item.rirRange && item.rirRange.max > item.rirRange.min) return t("workout.rirRange", { min: item.rirRange.min, max: item.rirRange.max });
+  const single = item.rirRange ? item.rirRange.min : item.rir;
+  return single !== undefined ? t("workout.rirTarget", { n: single }) : null;
+}
+
 export function restText(t: T, restSec: number, range?: { min: number; max: number }): string {
   const fmt = (sec: number) => (sec >= 120 && sec % 60 === 0 ? { minutes: true, n: sec / 60 } : { minutes: false, n: sec });
   if (range && range.max > range.min) {

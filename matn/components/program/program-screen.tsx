@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { isRouteReady } from "@/components/shell/nav";
 import { PageHeader } from "@/components/shell/page-header";
 import { ButtonLink, IconButton, Skeleton, SkeletonGroup, Tabs, Tag } from "@/components/ui";
-import { restText, targetText, useText } from "@/components/workout/shared";
+import { restText, rirText, targetText, useText } from "@/components/workout/shared";
 import type { Program } from "@/lib/domain/types";
 import { Ltr, Num, useT } from "@/lib/i18n/react";
 import { OWNER_PROGRAM_ID, getProgram, phaseForWeek, resolveDay, type ResolvedBlock, type ResolvedDay, type ResolvedItem } from "@/lib/programs";
@@ -14,13 +14,14 @@ import { planFor, useActiveProgram, useToday } from "@/lib/workout/program-state
 import { ProgramSwitcher } from "./program-switcher";
 
 function ItemRow({ item, block }: { item: ResolvedItem; block: ResolvedBlock }) {
-  const { t } = useT();
+  const { t, tn } = useT();
   const text = useText();
   const timed = block.type === "interval" && block.workSec !== undefined && block.workSec > 0;
   const count = block.type === "circuit" || timed ? (block.rounds ?? item.sets) : item.sets;
-  const unit = item.setUnit === "rounds" || block.type === "circuit" || timed ? t("program.unit.rounds") : item.setUnit === "times" ? t("program.unit.times") : t("program.unit.sets");
+  // صيغة الجمع حسب العدد: «مجموعة واحدة، مجموعتان، 3 مجموعات، 11 مجموعة».
+  const dose = tn(item.setUnit === "rounds" || block.type === "circuit" || timed ? "count.rounds" : item.setUnit === "times" ? "count.times" : "count.sets", count);
   const rest = block.type === "circuit" ? null : timed ? restText(t, block.restSec ?? item.restSec) : item.restSec > 0 || block.restSec ? restText(t, item.restSec || block.restSec || 0, item.restRangeSec) : null;
-  const rir = item.rirRange ? t("workout.rirRange", { min: item.rirRange.min, max: item.rirRange.max }) : item.rir !== undefined ? t("workout.rirTarget", { n: item.rir }) : null;
+  const rir = rirText(t, item);
   return (
     <li className="py-3" data-testid={`program-item-${item.id}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
@@ -34,7 +35,7 @@ function ItemRow({ item, block }: { item: ResolvedItem; block: ResolvedBlock }) 
         </h4>
         <p className="font-display font-bold" data-testid="program-item-dose">
           <bdi>
-            {count} {unit} × {timed ? t("workout.target.sec", { n: block.workSec ?? 0 }) : targetText(t, item.target)}
+            {dose} × {timed ? t("workout.target.sec", { n: block.workSec ?? 0 }) : targetText(t, item.target)}
           </bdi>
         </p>
       </div>
@@ -99,7 +100,7 @@ function ItemRow({ item, block }: { item: ResolvedItem; block: ResolvedBlock }) 
 }
 
 function DayCard({ day, index, defaultOpen }: { day: ResolvedDay; index: number; defaultOpen: boolean }) {
-  const { t } = useT();
+  const { t, tn } = useT();
   const text = useText();
   const sectionOf = new Map<string, { name: string; note: string }>();
   for (const s of day.sections ?? []) for (const id of s.blockIds) sectionOf.set(id, { name: text(s.name), note: text(s.note) });
@@ -167,7 +168,7 @@ function DayCard({ day, index, defaultOpen }: { day: ResolvedDay; index: number;
                     {block.type === "circuit" && (
                       <span className="text-muted">
                         {t("program.circuit", { rounds: block.rounds ?? 0, rest: restText(t, block.restBetweenRoundsSec ?? 0, block.restBetweenRoundsRangeSec) })}
-                        {block.roundsAlternative !== undefined && <> · {t("program.roundsAlt", { n: block.roundsAlternative })}</>}
+                        {block.roundsAlternative !== undefined && <> · {t("program.roundsAltCount", { rounds: tn("count.rounds", block.roundsAlternative) })}</>}
                       </span>
                     )}
                     {block.type === "superset" && block.restSec !== undefined && <span className="text-muted">{t("program.supersetRest", { rest: restText(t, block.restSec) })}</span>}

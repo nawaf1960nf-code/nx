@@ -112,13 +112,41 @@ export function useWorkout(): Workout {
     };
   }, [sessionId]);
 
+  // مؤقت الراحة يظهر في كل تبويب مفتوح على نفس الجلسة: التبويب الذي يغيّره يبلّغ البقية.
+  const channelRef = useRef<BroadcastChannel | null>(null);
+  useEffect(() => {
+    if (!sessionId || typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel(`matn-workout-${sessionId}`);
+    channelRef.current = channel;
+    channel.onmessage = (event: MessageEvent<{ type?: string; rest?: WorkoutUi["rest"] }>) => {
+      if (event.data?.type !== "rest") return;
+      const rest = event.data.rest ?? null;
+      // حالة العرض فقط: التبويب المرسل هو من حفظها، فلا نكتب ولا نعيد الإرسال.
+      const next = { ...uiRef.current, rest };
+      uiRef.current = next;
+      setUiState(next);
+    };
+    return () => {
+      channelRef.current = null;
+      channel.close();
+    };
+  }, [sessionId]);
+
   const setUi = useCallback(
     (update: (ui: WorkoutUi) => WorkoutUi) => {
-      const next = update(uiRef.current);
-      if (next === uiRef.current) return;
+      const prev = uiRef.current;
+      const next = update(prev);
+      if (next === prev) return;
       uiRef.current = next;
       setUiState(next);
       if (sessionId) void saveUi(sessionId, next).catch(() => {});
+      if (next.rest !== prev.rest) {
+        try {
+          channelRef.current?.postMessage({ type: "rest", rest: next.rest });
+        } catch {
+          /* قناة مغلقة: التبويب الآخر يقرأ الحالة المحفوظة عند فتحه */
+        }
+      }
     },
     [sessionId],
   );

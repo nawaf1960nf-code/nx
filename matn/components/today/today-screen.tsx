@@ -2,25 +2,29 @@
 
 import { useRouter } from "next/navigation";
 import { BedDouble, CalendarClock, Check, ClipboardCheck, Footprints, History, MessageSquareQuote, Play, RotateCcw, ScrollText, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MUSCLE_NAMES } from "@/components/body/muscle-names";
+import { programRef, useCalendarState, useEffectiveDay } from "@/components/coach/hooks";
+import { ReminderBanner } from "@/components/coach/reminder";
 import { Button, ButtonLink, Sheet, Skeleton, SkeletonGroup, Surface, Tag, cn, useToast } from "@/components/ui";
 import { MusclePair, muscleNames, restText, targetText, useText } from "@/components/workout/shared";
+import { weekNudge } from "@/lib/coach/motivation";
+import { planWithCalendar } from "@/lib/coach/schedule";
 import { useActiveSession } from "@/lib/db/hooks";
 import type { ISODate, Readiness, WorkoutSession } from "@/lib/domain/types";
 import { assessReadiness } from "@/lib/engine";
 import { loadExerciseLibrary } from "@/lib/exercises";
 import { Num, useT } from "@/lib/i18n/react";
+import { combineAdjust, displayDuration } from "@/lib/modes/apply";
 import type { WeekPlan, WeekPlanDay } from "@/lib/programs";
 import { useFigureSex } from "@/lib/session/settings";
 import { useUserId } from "@/lib/session/user";
-import { dateForDisplay } from "@/lib/workout/dates";
+import { dateForDisplay, localDate } from "@/lib/workout/dates";
 import { usePrecacheWorkoutRoutes } from "@/lib/workout/offline";
 import { NO_ADJUST, adjustFromReadiness, buildSteps, requiredSets, summarizeSteps, type PlanSourceDay } from "@/lib/workout/plan";
 import {
   changeStartDate,
   dayStatuses,
-  planFor,
   saveReadiness,
   useActiveProgram,
   useReadinessLog,
@@ -31,6 +35,7 @@ import {
 } from "@/lib/workout/program-state";
 import { startWorkout } from "@/lib/workout/session";
 import { loadReadinessChoice, saveReadinessChoice, type ReadinessChoice } from "@/lib/workout/store";
+import { CoachLinks, ModesCard, NudgeCard } from "./coach-cards";
 import { FirstRun } from "./first-run";
 import { CoachVerdict, ReadinessRows, ReadinessSheet } from "./readiness";
 import { StartDatePicker } from "./start-date";
@@ -75,8 +80,13 @@ const STATUS_LABEL: Record<DayStatus, "today.day.done" | "today.day.missed" | "t
 function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPlan; statuses: DayStatus[]; today: ISODate; selected: number; onSelect: (index: number) => void }) {
   const { t, date } = useT();
   const text = useText();
+  const selectedRef = useRef<HTMLLIElement | null>(null);
+  // على الشاشات الضيقة الشريط يتمرر أفقيًا داخل نفسه (كل زر 48px على الأقل): نُظهر اليوم المختار.
+  useEffect(() => {
+    selectedRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [selected]);
   return (
-    <ol aria-label={t("today.weekStrip")} className="grid grid-cols-7 gap-1.5" data-testid="week-strip">
+    <ol aria-label={t("today.weekStrip")} className="relative -mx-4 grid grid-cols-[repeat(7,minmax(3rem,1fr))] gap-0.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:gap-1.5 sm:px-0" data-testid="week-strip">
       {plan.days.map((day, index) => {
         const status = statuses[index];
         const value = dateForDisplay(day.date);
@@ -84,7 +94,7 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
         const isSelected = index === selected;
         const name = day.day ? text(day.day.shortName ?? day.day.name) : t("today.day.rest");
         return (
-          <li key={day.date} aria-current={isToday ? "date" : undefined} className="min-w-0">
+          <li key={day.date} ref={isSelected ? selectedRef : undefined} aria-current={isToday ? "date" : undefined} className="flex min-w-0">
             <button
               type="button"
               aria-pressed={isSelected}
@@ -92,7 +102,7 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
               data-status={status}
               onClick={() => onSelect(index)}
               className={cn(
-                "flex w-full min-w-0 flex-col items-center gap-0.5 rounded-lg border py-2 transition-ui active:scale-[0.97]",
+                "flex min-h-touch w-full min-w-0 flex-col items-center gap-0.5 rounded-lg border py-2 transition-ui active:scale-[0.97]",
                 isSelected ? "border-fg bg-fg text-bg" : isToday ? "border-border-strong bg-sunken text-muted" : "border-transparent bg-sunken text-muted hover:border-border-strong",
               )}
             >
@@ -108,9 +118,13 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
                 {status === "upcoming" && <span className="size-2 rounded-full border border-border-strong" />}
                 {status === "rest" && <span className="h-0.5 w-3 rounded-full bg-border-strong" />}
               </span>
-              <span className="max-w-full truncate px-0.5 text-xs">
+              {/* الاسم القصير يلتف على سطرين بدل أن يُقص. */}
+              <span className="max-w-full px-0.5 text-center text-xs leading-tight [overflow-wrap:anywhere]" data-testid={`week-day-name-${index}`}>
                 {name}
-                <span className="sr-only">، {t(STATUS_LABEL[status])}</span>
+                <span className="sr-only">
+                  {t("list.separator")}
+                  {t(STATUS_LABEL[status])}
+                </span>
               </span>
             </button>
           </li>
@@ -240,12 +254,16 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
   const sessions = useSessions(userId);
   const activeSession = useActiveSession(userId);
   const readinessLog = useReadinessLog(userId, today);
-  const { now, plan } = useMemo(() => planFor(active, today), [active, today]);
+  const calendar = useCalendarState(active.record.id);
+  const { now, plan } = useMemo(() => planWithCalendar(programRef(active), today, calendar ?? { recordId: active.record.id, weekOverrides: {} }), [active, today, calendar]);
   const todayIndex = now.status === "active" ? now.dayIndex : 0;
   const [picked, setPicked] = useState<number | null>(null);
   const selected = picked ?? todayIndex;
   const slot: WeekPlanDay = plan.days[selected];
-  const day = slot.day;
+  const baseDay = slot.day;
+  // الأوضاع (رمضان/سفر/وقت قصير/تبديلات المدرب) تطبَّق بتاريخ اليوم المعروض.
+  const effective = useEffectiveDay(baseDay, slot.date);
+  const day: PlanSourceDay | null = effective?.day ?? baseDay;
   const isToday = slot.date === today && now.status === "active";
   const statuses = useMemo(() => dayStatuses(plan, today, sessions ?? []), [plan, today, sessions]);
 
@@ -268,7 +286,9 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
   const readiness = readinessLog?.readiness ?? null;
   const adjustment = useMemo(() => (readiness ? assessReadiness(readiness) : null), [readiness]);
   const adjusts = adjustment !== null && (adjustment.setsDelta !== 0 || adjustment.rirDelta !== 0 || adjustment.loadFactor !== 1);
-  const applied = adjusts && choice === "accept" && adjustment ? adjustFromReadiness(adjustment) : NO_ADJUST;
+  const readinessAdjust = adjusts && choice === "accept" && adjustment ? adjustFromReadiness(adjustment) : NO_ADJUST;
+  const modesAdjust = effective?.adjust ?? NO_ADJUST;
+  const applied = useMemo(() => combineAdjust(readinessAdjust, modesAdjust), [readinessAdjust, modesAdjust]);
 
   const steps = useMemo(() => (day ? buildSteps(day, { adjust: applied, lookup: () => undefined }) : []), [day, applied]);
   const summary = useMemo(() => summarizeSteps(steps), [steps]);
@@ -284,7 +304,8 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
   );
 
   const begin = async (result: { readiness: Readiness; choice: ReadinessChoice } | null) => {
-    if (!day || busy) return;
+    // الأوضاع تحتاج مكتبة التمارين؛ قبل اكتمالها لا نبدأ بتمرين غير معدَّل.
+    if (!day || busy || (baseDay && !effective)) return;
     setBusy(true);
     try {
       const r = result?.readiness ?? readiness;
@@ -300,7 +321,7 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
         programId: active.program.id,
         week: plan.week,
         readiness: r,
-        adjust: adj && useChoice === "accept" ? adjustFromReadiness(adj) : null,
+        adjust: combineAdjust(adj && useChoice === "accept" ? adjustFromReadiness(adj) : NO_ADJUST, modesAdjust),
         library,
       });
       // الورقة تُغلق قبل الانتقال: شاشة اليوم تبقى محفوظة في الخلفية.
@@ -326,10 +347,24 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
   const doneToday = statuses[selected] === "done";
   const phaseName = plan.phase ? text(plan.phase.name) : "";
   const muscles = [...summary.primary, ...summary.secondary];
+  // المدة تعكس ما سيُنفَّذ فعلًا: أسبوع التخفيف (نصف المجموعات) والتقصير.
+  const duration = baseDay ? displayDuration(baseDay, day ?? baseDay, effective?.notes) : null;
+  const plannedPerWeek = plan.days.filter((d) => d.day !== null).length;
+  const nudge = useMemo(
+    () =>
+      sessions && active.record.startedOn
+        ? weekNudge({ sessions, startedOn: active.record.startedOn, plannedPerWeek, today, toLocalDate: (at) => localDate(new Date(at)), trainingToday: plan.days[todayIndex]?.day !== null && now.status === "active", doneToday: statuses[todayIndex] === "done" })
+        : null,
+    [sessions, active.record.startedOn, plannedPerWeek, today, plan.days, todayIndex, now.status, statuses],
+  );
+  const todaySlot = plan.days[todayIndex];
 
   return (
     <div data-testid="today" data-day={slot.dayId ?? "rest"} data-week={plan.week}>
       {activeSession && !sessionIsThisDay && <ResumeBanner session={activeSession} />}
+      {now.status === "active" && (
+        <ReminderBanner userId={userId} today={today} plannedToday={todaySlot?.day !== null} trainedToday={statuses[todayIndex] === "done" || Boolean(activeSession)} dayName={todaySlot?.day ? text(todaySlot.day.shortName ?? todaySlot.day.name) : null} />
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">
         <time dateTime={today}>{date(dateForDisplay(today), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</time>
@@ -398,7 +433,7 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
 
               <dl className="flex lg:border-y lg:border-border lg:py-4">
                 {[
-                  { label: t("today.duration"), value: day.estMinutesRange ? `${day.estMinutesRange.min}–${day.estMinutesRange.max}` : String(day.estMinutes), unit: t("unit.min.short"), id: "duration" },
+                  { label: t("today.duration"), value: duration && duration.min !== duration.max ? `${duration.min}–${duration.max}` : String(duration?.min ?? day.estMinutes), unit: t("unit.min.short"), id: "duration" },
                   { label: t("today.exercises"), value: String(summary.exercises), id: "exercises" },
                   { label: t("today.sets"), value: String(summary.sets), id: "sets" },
                 ].map((stat) => (
@@ -435,6 +470,8 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
               </Button>
 
               {adjustment && !activeSession && <CoachVerdict adjustment={adjustment} choice={choice} onChoose={choose} />}
+
+              {effective && <ModesCard notes={effective.notes} />}
 
               {(day.intro || day.coachNote) && (
                 <Surface tone="flat" padding="md" className="flex flex-col gap-2" data-testid="coach-note">
@@ -484,6 +521,8 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
             </div>
           )}
 
+          {isToday && <NudgeCard nudge={nudge} userId={userId} sessions={sessions ?? []} />}
+
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" size="md" iconStart={<ScrollText />} onClick={() => setSheet("phase")} data-testid="phase-open">
               {t("today.phaseSheet")}
@@ -491,6 +530,7 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
             <ButtonLink href="/history" variant="secondary" size="md" iconStart={<History />} data-testid="history-link">
               {t("today.history")}
             </ButtonLink>
+            <CoachLinks />
           </div>
 
           {day && !activeSession && <ReadinessRows value={readiness} onSave={onSaveReadiness} />}

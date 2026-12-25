@@ -125,17 +125,18 @@ describe.skipIf(!hasPg)("row level security", () => {
       for (const r of rows) expect(String(r.roles), `${r.tablename}.${r.policyname}`).toMatch(/^\{(anon|authenticated)(,(anon|authenticated))?\}$/);
     });
 
-    it("visitors (anon) can touch nothing except reading plans and exercise overrides", async () => {
+    it("visitors (anon) can touch nothing except reading plans, exercise overrides and enabled ad slots", async () => {
       const { rows } = await db.admin.query(
         `select table_name, privilege_type from information_schema.role_table_grants
          where grantee = 'anon' and table_schema = 'public' order by 1, 2`,
       );
       expect(rows).toEqual([
+        { table_name: "ad_slots", privilege_type: "SELECT" }, // السياسة: المفعَّل فقط (ولا شيء مفعَّل)
         { table_name: "exercise_overrides", privilege_type: "SELECT" },
         { table_name: "plans", privilege_type: "SELECT" },
       ]);
       const cols = await db.admin.query(
-        "select table_name from information_schema.column_privileges where grantee = 'anon' and table_schema = 'public' and table_name not in ('plans', 'exercise_overrides')",
+        "select table_name from information_schema.column_privileges where grantee = 'anon' and table_schema = 'public' and table_name not in ('plans', 'exercise_overrides', 'ad_slots')",
       );
       expect(cols.rows).toEqual([]);
     });

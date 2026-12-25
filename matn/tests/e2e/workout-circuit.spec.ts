@@ -116,12 +116,74 @@ test("مؤقت الفترات: يعد الجولات ويسجل كل جولة، 
   await page.clock.fastForward(120_000);
   await expect(page.getByTestId("interval")).toHaveAttribute("data-done", "2");
 
+  // قفزة طويلة (التطبيق كان مغلقًا أو مخفيًا): الجولات التي مرّ وقتها لا تُسجَّل وحدها، نسأل أولًا.
   await page.clock.fastForward(total * 120_000);
+  const ask = page.getByTestId("interval-ask");
+  await expect(ask).toBeVisible();
+  await expect(ask).toHaveAttribute("data-computed", String(total));
+  await expect(ask).toHaveAttribute("data-done", "2");
+  expect((await workSets(page)).filter((s) => s.exerciseId === "skierg-intervals")).toHaveLength(2);
+  // العدد المحسوب محدد مسبقًا؛ التأكيد يسجله.
+  await expect(page.getByTestId(`interval-ask-${total}`)).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("interval-ask-confirm").click();
   await expect(page.getByTestId("interval-complete")).toBeVisible();
   const rows = (await workSets(page)).filter((s) => s.exerciseId === "skierg-intervals");
   expect(rows).toHaveLength(total);
   expect(rows.every((r) => r.durationSec === 40 && r.loadType === "time")).toBe(true);
   expect(rows.map((r) => r.setIndex)).toEqual(Array.from({ length: total }, (_, i) => i));
 
+  expect(errors).toEqual([]);
+});
+
+test("مؤقت الفترات: بعد غياب طويل يسجل فقط عدد الجولات الذي يؤكده المستخدم", async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = collectErrors(page);
+  await openFresh(page);
+  await chooseProgram(page);
+  await page.clock.setSystemTime(new Date(DAY_ONE.getTime() + DAY_MS));
+  await page.goto("/");
+  await startSkippingReadiness(page);
+  await page.getByTestId("steps-open").click();
+  await page.getByTestId("steps-sheet").locator('[data-kind="interval"]').first().click();
+  const total = Number(((await page.getByTestId("interval-round").textContent()) ?? "").match(/(\d+)\D+(\d+)/)?.[2]);
+  const skier = async () => (await workSets(page)).filter((s) => s.exerciseId === "skierg-intervals");
+
+  await page.getByTestId("interval-start").click();
+  await page.clock.fastForward(15_000);
+  await page.clock.fastForward(40_000);
+  await expect(page.getByTestId("interval")).toHaveAttribute("data-done", "1");
+
+  // أغلق التطبيق وعاد بعد ساعة: المؤقت حسب كل الجولات، ولا شيء منها مسجَّل.
+  await page.clock.fastForward(3_600_000);
+  await page.reload();
+  const ask = page.getByTestId("interval-ask");
+  await expect(ask).toBeVisible();
+  await expect(ask).toHaveAttribute("data-computed", String(total));
+  expect(await skier()).toHaveLength(1);
+
+  // الخيارات من المسجَّل فعلًا إلى المحسوب، ولا أكثر.
+  await expect(page.getByTestId("interval-ask-1")).toBeVisible();
+  await expect(page.getByTestId(`interval-ask-${total}`)).toBeVisible();
+  await expect(page.getByTestId(`interval-ask-${total + 1}`)).toHaveCount(0);
+  await expect(page.getByTestId("interval-ask-0")).toHaveCount(0);
+
+  // كمّل جولتين فقط.
+  await page.getByTestId("interval-ask-2").click();
+  await expect(page.getByTestId("interval-ask-2")).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("interval-ask-confirm").click();
+  await expect(page.getByTestId("interval")).toHaveAttribute("data-done", "2");
+  // النافذة عنصر dialog أصلي: محتواها يبقى في الصفحة مخفيًا بعد الإغلاق.
+  await expect(ask).toBeHidden();
+  expect((await skier()).map((r) => r.setIndex)).toEqual([0, 1]);
+  // المؤقت توقف والمستخدم يكمل من الجولة الثالثة بزر واحد؛ لا تسجيل تلقائي بعدها.
+  await expect(page.getByTestId("interval-start")).toBeVisible();
+  await page.clock.fastForward(600_000);
+  expect(await skier()).toHaveLength(2);
+
+  // إعادة التحميل لا تعيد السؤال ولا تضيف جولات.
+  await page.reload();
+  await expect(page.getByTestId("interval")).toHaveAttribute("data-done", "2");
+  await expect(page.getByTestId("interval-ask")).toBeHidden();
+  expect(await skier()).toHaveLength(2);
   expect(errors).toEqual([]);
 });

@@ -13,11 +13,13 @@ import { unlockAudio } from "@/lib/workout/sound";
 import type { WorkoutUi } from "@/lib/workout/store";
 import { elapsedSec } from "@/lib/workout/timer";
 import { gramsOf, type SetValues } from "./actions";
-import { Clock } from "./shared";
+import { Clock, maxWeightField } from "./shared";
 import { speechSupported } from "./voice";
 
 export interface EntryDefaults {
   weightG: number | null;
+  /** القيمة كما كتبها المستخدم في المجموعة السابقة بنفس الوحدة: تُعرض كما هي (22.3 لا تصير 22.25). */
+  weightField?: number;
   reps: number | null;
   rir: number | null;
   durationSec: number | null;
@@ -56,7 +58,7 @@ const RIR_CHOICES = [0, 1, 2, 3, 4] as const;
 
 function initial(defaults: EntryDefaults, stored: StoredFields | undefined, unit: Unit): SetValues {
   return {
-    weight: stored?.weight ?? gramsToField(defaults.weightG, unit),
+    weight: stored?.weight ?? defaults.weightField ?? gramsToField(defaults.weightG, unit),
     reps: stored?.reps ?? defaults.reps ?? 0,
     rir: stored?.rir !== undefined ? stored.rir : defaults.rir,
     durationSec: stored?.durationSec ?? defaults.durationSec ?? 0,
@@ -153,11 +155,11 @@ export function SetEntry(props: SetEntryProps) {
 
   return (
     <div className="flex flex-col gap-2.5" data-testid={`entry-${item.id}`}>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <p className="font-display text-lg font-bold" data-testid="set-label">
           {setLabel}
         </p>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-end gap-1">
           {fields.usesBar && props.onPlates && (
             <Button variant="ghost" size="md" iconStart={<Calculator />} onClick={() => props.onPlates?.(weightG)} data-testid="plates-open">
               {t("workout.plates")}
@@ -179,7 +181,7 @@ export function SetEntry(props: SetEntryProps) {
             onChange={(weight) => change({ weight })}
             step={step}
             min={0}
-            max={1000}
+            max={maxWeightField(unit)}
             unit={unitLabel}
             size="xl"
           />

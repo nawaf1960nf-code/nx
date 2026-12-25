@@ -14,8 +14,9 @@ test("أدوات التمرين: مجموعات الإحماء، حاسبة ال
   await expect(page.getByTestId("warmup-sets").locator("li")).toHaveCount(3);
   await page.getByTestId("warmup-log").first().click();
   await page.keyboard.press("Escape");
+  // الكتابة تمر بقفل المجموعات (غير متزامن): ننتظر ظهورها في القاعدة.
+  await expect.poll(async () => (await readAll(page, "sets")).length).toBe(1);
   const warm = await readAll(page, "sets");
-  expect(warm).toHaveLength(1);
   expect(warm[0].kind).toBe("warmup");
   expect(Number(warm[0].weightG)).toBeLessThan(80000);
   // الإحماء لا يُحسب من مجموعات العمل.

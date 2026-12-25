@@ -3,17 +3,18 @@
 import { useEffect, type ReactNode } from "react";
 import { cacheForOffline } from "@/components/pwa/register-sw";
 import { getRepo, requestPersistentStorage, runStartupMaintenance } from "@/lib/db";
-import { GUEST_USER_ID } from "@/lib/db/schema";
 import { useT } from "@/lib/i18n/react";
+import { useAccount } from "@/lib/session/account";
 import { SHELL_EXTRA_KEY, shellExtra } from "@/lib/session/settings";
 import { UserIdContext } from "@/lib/session/user";
 
 /**
  * يجهّز القاعدة المحلية مرة عند فتح التطبيق (صيانة + طلب تخزين دائم)، ويعرّف المستخدم الحالي.
- * الآن الكل ضيف؛ مرحلة الحسابات تغيّر قيمة `userId` هنا فقط.
+ * الهوية تأتي من `AccountProvider` (ضيف إذا لا حساب أو الحسابات غير مفعّلة).
  */
 export function DataProvider({ children }: { children: ReactNode }) {
-  const userId = GUEST_USER_ID;
+  // ضيف، أو معرّف الحساب بعد الدخول (lib/session/account.tsx ينقل بيانات الضيف ويشغّل المزامنة قبل التبديل).
+  const { userId } = useAccount();
   const { voice, setVoice } = useT();
 
   useEffect(() => {

@@ -13,7 +13,7 @@ import { useNow } from "@/lib/workout/hooks";
 import { circuitExerciseId, circuitRoundsDone, type PlanStep } from "@/lib/workout/plan";
 import { playCue, unlockAudio, vibrate } from "@/lib/workout/sound";
 import { formatClock, remainingSec } from "@/lib/workout/timer";
-import { Clock, restText, targetText, useText } from "./shared";
+import { Clock, restText, targetText, useText, maxWeightField } from "./shared";
 import type { Workout } from "./use-workout";
 
 /**
@@ -206,7 +206,7 @@ export function CircuitView({ w, step }: { w: Workout; step: PlanStep }) {
                   <bdi className="shrink-0 font-display font-bold">{targetText(t, item.target)}</bdi>
                 </div>
                 {fields.weight && fields.loadLabel && !running && (
-                  <NumberStepper className="mt-2" label={t(fields.loadLabel)} value={Math.round(fromGrams(weightG, w.unit) * 4) / 4} onChange={(v) => setStationWeight(item.id, v)} step={stepFor(facts?.loadType ?? "dumbbell_each", w.unit)} min={0} max={500} unit={unitLabel} size="lg" />
+                  <NumberStepper className="mt-2" label={t(fields.loadLabel)} value={Math.round(fromGrams(weightG, w.unit) * 4) / 4} onChange={(v) => setStationWeight(item.id, v)} step={stepFor(facts?.loadType ?? "dumbbell_each", w.unit)} min={0} max={maxWeightField(w.unit)} unit={unitLabel} size="lg" />
                 )}
                 {fields.weight && running && weightG > 0 && (
                   <p className="mt-1 text-sm text-muted">

@@ -46,7 +46,8 @@ function BottomNavView({ items, activeId, pathname }: NavProps & { pathname: str
                 className={cn(
                   "relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-0.5 transition-ui -outline-offset-4 active:scale-95",
                   // المؤشر العلوي + الخط الأثقل يميّزان القسم الحالي بدون الاعتماد على اللون.
-                  "before:absolute before:top-0 before:h-1 before:w-10 before:rounded-b-full before:transition-ui",
+                  // العرض بحد أقصى ومحصور داخل الخانة: عند تكبير الخط 200% لا يتجاوز المؤشر عرض الخانة ويدفع الصفحة.
+                  "before:absolute before:inset-x-1 before:top-0 before:mx-auto before:h-1 before:max-w-10 before:rounded-b-full before:transition-ui",
                   active ? "text-fg before:bg-accent-graphic" : "text-muted before:bg-transparent hover:text-fg",
                 )}
               >
@@ -130,6 +131,8 @@ export function SideNav(props: NavProps & { footer?: ReactNode }) {
 }
 
 export interface AppShellProps extends NavProps {
+  /** عناصر الشريط الجانبي على الكمبيوتر إن اختلفت عن الشريط السفلي (افتراضيًا نفسها). */
+  sideItems?: ReadonlyArray<NavItem>;
   /** طرف الشريط العلوي على الجوال (شارة الحفظ عادة). */
   headerEnd?: ReactNode;
   /** أسفل الشريط الجانبي على الكمبيوتر (شارة الحفظ، المظهر). */
@@ -145,18 +148,19 @@ export interface AppShellProps extends NavProps {
  * هيكل التطبيق: جوال = ترويسة + محتوى + شريط سفلي. كمبيوتر = شريط جانبي + محتوى أوسع.
  * لا يُستخدم في شاشة التمرين (لها هيكلها بلا تنقل حتى لا تضغط شي بالغلط).
  */
-export function AppShell({ items, activeId, headerEnd, sideFooter, hideHeader = false, width = "wide", children }: AppShellProps) {
+export function AppShell({ items, sideItems, activeId, headerEnd, sideFooter, hideHeader = false, width = "wide", children }: AppShellProps) {
   return (
     <div className="min-h-dvh lg:ps-side">
-      <SideNav items={items} activeId={activeId} footer={sideFooter} />
+      <SideNav items={sideItems ?? items} activeId={activeId} footer={sideFooter} />
       {!hideHeader && (
         <header className="px-safe lg:hidden">
-          <div className="flex items-center justify-between gap-3 px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-1 sm:px-6">
+          {/* flex-wrap: عند 320px مع تكبير الخط 200% تنزل الأزرار لسطر ثانٍ بدل تجاوز عرض الصفحة. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-1 sm:px-6">
             <Link href="/" className="shrink-0 rounded-md">
               <Logo />
             </Link>
             {/* min-w-0 حتى تنقص الشارة نصها بدل أن تدفع الصفحة عند تكبير الخط. */}
-            <div className="flex min-w-0 justify-end">{headerEnd}</div>
+            <div className="ms-auto flex min-w-0 max-w-full justify-end">{headerEnd}</div>
           </div>
         </header>
       )}

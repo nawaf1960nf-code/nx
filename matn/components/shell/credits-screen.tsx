@@ -47,7 +47,7 @@ export interface CreditsStats {
 }
 
 export function CreditsScreen({ stats }: { stats: CreditsStats }) {
-  const { t, locale, dir } = useT();
+  const { t, dir } = useT();
   const Back = dir === "rtl" ? ChevronRight : ChevronLeft;
   return (
     <div className="max-w-2xl" data-testid="credits-screen">
@@ -63,7 +63,7 @@ export function CreditsScreen({ stats }: { stats: CreditsStats }) {
         <p className="rounded-xl bg-sunken p-4 text-fg" data-testid="credits-bodyparts3d">
           <Ltr>{BODY_MODEL_ATTRIBUTION.text}</Ltr>
         </p>
-        <p>{BODY_MODEL_ATTRIBUTION.changes[locale]}</p>
+        <p>{t(BODY_MODEL_ATTRIBUTION.changesKey)}</p>
         <p>{t("credits.body.shareAlike")}</p>
         <p>{t("credits.body.female")}</p>
         <ul className="flex flex-col">

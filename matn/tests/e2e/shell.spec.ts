@@ -21,8 +21,9 @@ test("التنقل: العناصر الجاهزة فقط، وكل رابط يف�
 test("منع الفهرسة: robots.txt ووسم noindex", async ({ page }) => {
   const robots = await page.request.get("/robots.txt");
   expect(await robots.text()).toMatch(/Disallow: \/\s*$/m);
-  await page.goto("/library");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // منع الفهرسة صار ترويسة من proxy.ts (X-Robots-Tag) بدل وسم داخل الصفحة، لتبقى الصفحات ثابتة وتعمل بدون نت.
+  const response = await page.goto("/library");
+  expect(response?.headers()["x-robots-tag"]).toMatch(/noindex/);
 });
 
 test("الإعدادات: صيغة المؤنث تغيّر النصوص وتثبت بعد إعادة التحميل", async ({ page }) => {

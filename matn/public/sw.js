@@ -5,9 +5,11 @@
  * - لا نخزن أي طلب غير GET ولا أي مسار /api أو /auth: البيانات مكانها IndexedDB.
  * - صفحة تمرين لم تُزر (/library/<id>) تُخدم بدون نت من هيكل صفحة التمرين المخزّن
  *   (الصفحة تقرأ المعرّف من العنوان وتحمّل بياناتها من الحزم المخزنة).
+ * - تذكير التمرين: الصفحة تطلب showNotification عبر التسجيل؛ هنا فقط نفتح التطبيق عند الضغط على الإشعار.
+ *   لا يوجد حدث push: ما عندنا خادم إشعارات.
  * أسماء المخازن والنسخة لازم تطابق components/pwa/cache-names.ts.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const PAGES = `matn-pages-${VERSION}`;
 const ASSETS = `matn-assets-${VERSION}`;
 const MEDIA = `matn-media-${VERSION}`;
@@ -94,6 +96,26 @@ async function cacheUrls(urls) {
 function isMedia(url) {
   return /^\/(models|exercises|decoders|icons|install)\//.test(url.pathname);
 }
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  // مسار داخلي فقط: لا نفتح رابطًا خارجيًا من بيانات الإشعار.
+  const path = typeof data.url === "string" && data.url.startsWith("/") && !data.url.startsWith("//") ? data.url : "/";
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) {
+        if ("focus" in client) {
+          await client.focus();
+          if ("navigate" in client && new URL(client.url).pathname !== path) await client.navigate(path).catch(() => undefined);
+          return;
+        }
+      }
+      await self.clients.openWindow(path);
+    })(),
+  );
+});
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;

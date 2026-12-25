@@ -1,29 +1,16 @@
 import { MUSCLES, type Localized, type MuscleId } from "@/lib/domain/types";
+import { messages, type MessageKey } from "@/lib/i18n";
 
-/** أسماء المجموعات العضلية كما تظهر للمستخدم (المجسم، المكتبة، البرامج). */
-export const MUSCLE_NAMES: Record<MuscleId, Localized> = {
-  chest: { ar: "الصدر", en: "Chest" },
-  front_delts: { ar: "الكتف الأمامي", en: "Front delts" },
-  side_delts: { ar: "الكتف الجانبي", en: "Side delts" },
-  rear_delts: { ar: "الكتف الخلفي", en: "Rear delts" },
-  biceps: { ar: "البايسبس", en: "Biceps" },
-  triceps: { ar: "الترايسبس", en: "Triceps" },
-  forearms: { ar: "الساعد", en: "Forearms" },
-  lats: { ar: "الظهر العريض (المجانص)", en: "Lats" },
-  upper_back: { ar: "وسط الظهر", en: "Mid back" },
-  traps: { ar: "الترابيس", en: "Traps" },
-  lower_back: { ar: "أسفل الظهر", en: "Lower back" },
-  abs: { ar: "البطن", en: "Abs" },
-  obliques: { ar: "الخواصر", en: "Obliques" },
-  glutes: { ar: "المؤخرة", en: "Glutes" },
-  quads: { ar: "الفخذ الأمامي", en: "Quads" },
-  hamstrings: { ar: "الفخذ الخلفي", en: "Hamstrings" },
-  adductors: { ar: "الفخذ الداخلي", en: "Adductors" },
-  abductors: { ar: "جانب الورك", en: "Hip abductors" },
-  calves: { ar: "السمانة", en: "Calves" },
-  hip_flexors: { ar: "مثنيات الورك", en: "Hip flexors" },
-  neck: { ar: "الرقبة", en: "Neck" },
-};
+/**
+ * أسماء المجموعات العضلية كما تظهر للمستخدم (المجسم، المكتبة، البرامج).
+ * النصوص نفسها في lib/i18n (المفاتيح muscle.<id>)؛ هذا الجدول مشتق منها للأماكن التي تحتاج الاسم باللغتين.
+ */
+export const MUSCLE_NAMES: Record<MuscleId, Localized> = Object.fromEntries(
+  MUSCLES.map((id) => {
+    const entry = messages[`muscle.${id}` as MessageKey];
+    return [id, { ar: typeof entry.ar === "string" ? entry.ar : entry.ar.m, en: entry.en }];
+  }),
+) as Record<MuscleId, Localized>;
 
 /** أي جهة من المجسم تُظهر المجموعة بوضوح (لتدوير الكاميرا تلقائيًا نحوها). */
 export const MUSCLE_SIDE: Record<MuscleId, "front" | "back"> = {

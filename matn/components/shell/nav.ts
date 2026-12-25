@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, ClipboardList, History, PersonStanding, Play, Settings, TrendingUp, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarDays, CalendarRange, ClipboardList, History, MessageCircle, PersonStanding, Play, Settings, TrendingUp, Utensils, type LucideIcon } from "lucide-react";
 import type { MessageKey } from "@/lib/i18n";
 
 /**
@@ -6,7 +6,7 @@ import type { MessageKey } from "@/lib/i18n";
  * `ready: false` = المسار غير مبني بعد، فلا يُرسم له أي رابط أو زر في أي مكان.
  * من يبني المسار يقلب `ready` إلى true هنا فقط، ويظهر في الشريط السفلي والجانبي تلقائيًا.
  */
-export type NavId = "today" | "program" | "body" | "library" | "progress" | "settings" | "workout" | "history";
+export type NavId = "today" | "program" | "body" | "library" | "progress" | "settings" | "workout" | "history" | "coach" | "calendar" | "nutrition";
 
 export interface NavEntry {
   id: NavId;
@@ -18,6 +18,8 @@ export interface NavEntry {
   slot: "main" | "header" | "none";
   /** مسارات إضافية تُعتبر داخل هذا القسم. */
   match?: string[];
+  /** يظهر في الشريط الجانبي على الكمبيوتر (الشريط السفلي يبقى خمسة أقسام). */
+  side?: boolean;
 }
 
 export const NAV: readonly NavEntry[] = [
@@ -30,7 +32,14 @@ export const NAV: readonly NavEntry[] = [
   // شاشة التمرين بلا شريط تنقل؛ وجودها هنا ليعرف باقي التطبيق هل زر «ابدأ التمرين» له وجهة.
   { id: "workout", href: "/workout/start", label: "today.start", icon: Play, ready: true, slot: "none" },
   { id: "history", href: "/history", label: "nav.progress", icon: History, ready: true, slot: "none" },
+  // أدوات المدرب: أيقونة المدرب في الترويسة على الجوال، والثلاثة في الشريط الجانبي على الكمبيوتر.
+  { id: "coach", href: "/coach", label: "nav.coach", icon: MessageCircle, ready: true, slot: "header", side: true },
+  { id: "calendar", href: "/calendar", label: "calendar.title", icon: CalendarRange, ready: true, slot: "none", side: true },
+  { id: "nutrition", href: "/nutrition", label: "nutrition.title", icon: Utensils, ready: true, slot: "none", side: true },
 ];
+
+/** مسارات جاهزة بلا مدخل تنقل خاص بها، تُجهَّز للعمل بدون نت أيضًا. */
+const EXTRA_OFFLINE_ROUTES = ["/credits", "/onboarding", "/coach/modes", "/coach/level"];
 
 export function navEntry(id: NavId): NavEntry {
   const entry = NAV.find((item) => item.id === id);
@@ -45,5 +54,5 @@ export function isRouteReady(id: NavId): boolean {
 
 /** الصفحات التي تُجهَّز للعمل بدون نت: كل قسم جاهز له صفحة ثابتة. */
 export function offlineRoutes(): string[] {
-  return [...NAV.filter((item) => item.ready && item.id !== "workout").map((item) => item.href), "/credits"];
+  return [...new Set([...NAV.filter((item) => item.ready && item.id !== "workout").map((item) => item.href), ...EXTRA_OFFLINE_ROUTES])];
 }

@@ -114,7 +114,7 @@ export function LibraryScreen() {
                 inputMode="search"
                 enterKeyHint="search"
                 autoComplete="off"
-                placeholder={t("library.search.placeholder")}
+                placeholder={t("library.search.placeholderShort")}
                 value={current.query}
                 onChange={(event) => patch({ query: event.target.value })}
                 className="min-w-0 flex-1"

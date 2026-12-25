@@ -13,7 +13,7 @@ import { BAR_WEIGHTS_KG, BAR_WEIGHTS_LB, calcPlates, formatWeight, fromGrams, to
 import { STEP_CHOICES, loadSettingsFor, stepFor } from "@/lib/workout/entry";
 import type { ExerciseFacts, PlanItem, PlanStep, Swap } from "@/lib/workout/plan";
 import { factsOf } from "@/lib/workout/session";
-import { useReasonText, useText } from "./shared";
+import { useReasonText, useText, maxWeightField } from "./shared";
 import type { Workout } from "./use-workout";
 
 /* ---------- تبديل التمرين: «الجهاز مشغول» ---------- */
@@ -165,7 +165,7 @@ function PlateSheetBody({ open, onClose, unit, initialG, barWeightG, userId }: P
   return (
     <Sheet open={open} onClose={onClose} title={t("workout.plates.title")} description={t("workout.plates.body")}>
       <div className="flex flex-col gap-4" data-testid="plate-sheet">
-        <NumberStepper label={t("workout.plates.target")} value={target} onChange={setTarget} step={unit === "kg" ? 2.5 : 5} min={0} max={1000} unit={unitLabel} size="xl" />
+        <NumberStepper label={t("workout.plates.target")} value={target} onChange={setTarget} step={unit === "kg" ? 2.5 : 5} min={0} max={maxWeightField(unit)} unit={unitLabel} size="xl" />
         <SegmentedControl
           label={t("workout.plates.bar")}
           options={bars.map((b) => ({ value: b, label: `${b} ${unitLabel}` }))}
@@ -250,7 +250,7 @@ function WarmupSetsBody({ w, item, workWeightG, onClose, onLog }: WarmupSetsProp
   return (
     <Sheet open onClose={onClose} title={t("workout.warmup.title")} description={t("workout.warmup.body")}>
       <div className="flex flex-col gap-4" data-testid="warmup-sheet">
-        <NumberStepper label={t("workout.warmup.work")} value={work} onChange={setWork} step={stepFor(loadType, unit, w.prefs.increments[item.exerciseId])} min={0} max={1000} unit={unitLabel} size="lg" />
+        <NumberStepper label={t("workout.warmup.work")} value={work} onChange={setWork} step={stepFor(loadType, unit, w.prefs.increments[item.exerciseId])} min={0} max={maxWeightField(unit)} unit={unitLabel} size="lg" />
         {sets.length === 0 ? (
           <p className="text-muted">{work > 0 ? t("workout.warmup.none") : t("workout.warmup.enter")}</p>
         ) : (

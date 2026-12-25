@@ -2,6 +2,7 @@ import { MUSCLE_NAMES } from "@/components/body/muscle-names";
 import type { Level, Localized, MuscleId, Program, ProgramDay, ProgramItem, Target, UserProgram } from "@/lib/domain/types";
 import { WARMUP_MINUTES, itemMinutes } from "@/lib/engine";
 import type { ExerciseIndexEntry } from "@/lib/exercises";
+import { getTranslator } from "@/lib/i18n";
 
 /** بادئة معرّف البرنامج المحفوظ من شاشة الجسم (تمرين يوم واحد من اختيار المستخدم). */
 export const ADHOC_PREFIX = "adhoc-";
@@ -40,9 +41,18 @@ export function targetAfterSwap(previous: Target, next: ExerciseIndexEntry): Tar
   return previous.kind === "reps" ? previous : { kind: "reps", min: 10, max: 15 };
 }
 
+/** الاسم باللغتين من lib/i18n (يُحفظ مع التمرين، فيُبنى بالصيغتين مرة واحدة). */
+function bilingual(key: "adhoc.dayName" | "adhoc.summary", vars?: (locale: "ar" | "en") => Record<string, string>): Localized {
+  const ar = getTranslator("ar-m");
+  const en = getTranslator("en");
+  // النص يُخزَّن ويُعرض لاحقًا داخل عناصر الصفحة، فلا حاجة لمحارف العزل الاتجاهي.
+  const clean = (text: string) => text.replace(/[\u2068\u2069]/g, "");
+  return { ar: clean(ar.t(key, vars?.("ar"))), en: clean(en.t(key, vars?.("en"))) };
+}
+
 export function dayNameFor(muscles: readonly MuscleId[]): Localized {
-  const list = (locale: "ar" | "en") => muscles.slice(0, 3).map((m) => MUSCLE_NAMES[m][locale]).join(locale === "ar" ? "، " : ", ");
-  return { ar: `تمرين: ${list("ar")}`, en: `Workout: ${list("en")}` };
+  const list = (locale: "ar" | "en") => muscles.slice(0, 3).map((m) => MUSCLE_NAMES[m][locale]).join(getTranslator(locale === "ar" ? "ar-m" : "en").t("list.separator"));
+  return bilingual("adhoc.dayName", (locale) => ({ muscles: list(locale) }));
 }
 
 /** يلفّ تمرين اليوم الواحد في برنامج مستخدم ليُحفظ في «تماريني المحفوظة». */
@@ -51,7 +61,7 @@ export function programFromDay(day: ProgramDay, level: Level): Program {
     id: `${ADHOC_PREFIX}${day.id}`,
     version: 1,
     title: day.name,
-    summary: { ar: "تمرين من اختيار العضلات في شاشة الجسم.", en: "A workout built from muscles picked on the Body screen." },
+    summary: bilingual("adhoc.summary"),
     audience: "any",
     goal: "general",
     level,

@@ -9,7 +9,7 @@ import type { SetLog, Unit } from "@/lib/domain/types";
 import { useT } from "@/lib/i18n/react";
 import { gramsToField } from "@/lib/workout/entry";
 import { gramsOf } from "./actions";
-import { SetValue } from "./shared";
+import { SetValue, maxWeightField } from "./shared";
 
 type Shape = Pick<SetLog, "weightG" | "enteredValue" | "enteredUnit" | "reps" | "durationSec" | "distanceM">;
 
@@ -120,7 +120,7 @@ function EditSetForm({ set, unit, onClose }: { set: SetLog; unit: Unit; onClose:
       }
     >
       <div className="flex flex-col gap-4" data-testid="edit-set">
-        {has.weight && <NumberStepper label={t("workout.field.weight")} value={weight} onChange={setWeight} step={unit === "kg" ? 2.5 : 5} min={0} max={2000} unit={unitLabel} size="lg" />}
+        {has.weight && <NumberStepper label={t("workout.field.weight")} value={weight} onChange={setWeight} step={unit === "kg" ? 2.5 : 5} min={0} max={maxWeightField(unit)} unit={unitLabel} size="lg" />}
         {has.reps && <NumberStepper label={t("workout.field.reps")} value={reps} onChange={setReps} step={1} min={0} max={999} size="lg" />}
         {has.reps && <NumberStepper label={t("workout.field.rir")} value={rir ?? 0} onChange={(v) => setRir(v)} step={1} min={0} max={10} size="lg" />}
         {has.duration && <NumberStepper label={t("workout.field.duration")} value={durationSec} onChange={setDuration} step={5} min={0} max={36000} unit={t("unit.sec.short")} size="lg" />}

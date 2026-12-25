@@ -4,7 +4,6 @@ import { SkipLink } from "@/components/ui/skip-link";
 import { RootProviders } from "@/components/shell/root-providers";
 import { THEME_COLOR, THEME_INIT_SCRIPT } from "@/components/ui/theme";
 import { t } from "@/lib/i18n";
-import { isIndexingAllowed } from "@/lib/site/indexing";
 import "./globals.css";
 
 /*
@@ -31,8 +30,8 @@ export const metadata: Metadata = {
   applicationName: t("app.name"),
   appleWebApp: { capable: true, title: t("app.name"), statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false, email: false, address: false },
-  // لا فهرسة حاليًا: المفتاح الوحيد في lib/site/indexing.ts (ومعه app/robots.ts).
-  robots: isIndexingAllowed() ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
+  // منع الفهرسة يأتي كترويسة X-Robots-Tag من proxy.ts (المفتاح بيد المالك؛ الافتراضي مغلق) ومعه app/robots.ts.
+  // ليست وسمة هنا حتى تبقى الصفحات ثابتة. انظر lib/site/indexing.ts.
   icons: {
     icon: [
       { url: "/icons/logo-mark.svg", type: "image/svg+xml" },

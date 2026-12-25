@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Pause, Play } from "lucide-react";
-import { useEffect, useMemo, useRef } from "react";
-import { Button, Tag, cn, useToast } from "@/components/ui";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button, Dialog, Tag, cn, useToast } from "@/components/ui";
 import { getRepo, newId } from "@/lib/db";
 import { useLastPerformances } from "@/lib/db/hooks";
 import { Num, useT } from "@/lib/i18n/react";
@@ -11,6 +11,7 @@ import { doneCount, type PlanStep } from "@/lib/workout/plan";
 import { playCue, unlockAudio, vibrate } from "@/lib/workout/sound";
 import { intervalAt, intervalTotalSec, type IntervalSpec } from "@/lib/workout/timer";
 import { Clock, useText } from "./shared";
+import { withSetLock } from "./actions";
 import type { Workout } from "./use-workout";
 
 const LEAD_SEC = 5;
@@ -18,9 +19,12 @@ const LEAD_SEC = 5;
 /**
  * مؤقت الفترات: عمل/راحة × جولات. يعدّ الجولات ويصفّر عند كل تبديل، وكل جولة عمل
  * تُسجَّل لحظة انتهائها. الحالة كلها من طابع البداية المحفوظ (تكمل بعد إعادة التحميل).
+ *
+ * الجولة الجارية تُسجَّل تلقائيًا حتى لو انتهت والصفحة مخفية. أما إذا مرّ وقت أكثر من جولة والتطبيق
+ * مغلق أو مخفي فلا نعرف هل كمّل المستخدم أم وقف: نسأله «كم جولة كملت؟» ونسجّل ما يؤكده فقط.
  */
 export function IntervalView({ w, step }: { w: Workout; step: PlanStep }) {
-  const { t } = useT();
+  const { t, tn } = useT();
   const text = useText();
   const toast = useToast();
   const session = w.session!;
@@ -51,18 +55,23 @@ export function IntervalView({ w, step }: { w: Workout; step: PlanStep }) {
     }
   }, [snap, w.prefs.vibrate]);
 
-  // تسجيل الجولات المكتملة (يلحق ما فات إن كانت الصفحة مغلقة).
   const logging = useRef(false);
   const completed = snap?.completedRounds ?? 0;
   const phase = snap?.phase;
-  useEffect(() => {
-    if (!run || logging.current || completed <= done) return;
+  // أكثر من جولة مرّت بلا تسجيل = قفزة وقت (التطبيق كان مغلقًا أو مخفيًا): ننتظر تأكيد المستخدم.
+  const unconfirmed = run !== undefined && completed - done >= 2;
+  const [picked, setPicked] = useState<number | null>(null);
+  const choice = picked !== null && picked >= done && picked <= completed ? picked : completed;
+
+  const logRounds = async (upTo: number) => {
+    if (!run || logging.current) return;
     logging.current = true;
-    (async () => {
-      try {
+    try {
+      await withSetLock(session.id, async () => {
         const repo = getRepo();
+        // نقرأ القاعدة قبل الكتابة داخل القفل: لا تتكرر جولة لو سجّلها تبويب آخر.
         const existing = (await repo.getSessionSets(session.id)).filter((s) => s.itemId === item.id && s.kind === "work").length;
-        for (let i = existing; i < completed; i++) {
+        for (let i = existing; i < upTo; i++) {
           const endMs = run.startedAt + (LEAD_SEC + (i - run.roundsBefore) * (spec.workSec + spec.restSec) + spec.workSec) * 1000;
           await repo.logSet({
             id: newId(),
@@ -76,13 +85,32 @@ export function IntervalView({ w, step }: { w: Workout; step: PlanStep }) {
             performedAt: new Date(Math.min(Date.now(), endMs)).toISOString(),
           });
         }
-      } catch {
-        toast.show({ tone: "danger", message: t("workout.log.error") });
-      } finally {
-        logging.current = false;
-      }
-    })();
-  }, [run, completed, done, session.id, item.id, item.exerciseId, step.blockId, spec, toast, t]);
+      });
+    } catch {
+      toast.show({ tone: "danger", message: t("workout.log.error") });
+    } finally {
+      logging.current = false;
+    }
+  };
+
+  const confirmRounds = async () => {
+    const upTo = choice;
+    const behind = upTo < completed;
+    await logRounds(upTo);
+    setPicked(null);
+    // أكّد أقل مما حسبه المؤقت: المؤقت لم يعد يطابق الواقع، نوقفه ويكمل المستخدم من الجولة التالية بزر واحد.
+    if (behind) stop();
+  };
+
+  // تسجيل الجولة التي انتهت للتو (جولة واحدة فقط؛ أكثر من ذلك يحتاج تأكيدًا).
+  const logRoundsRef = useRef(logRounds);
+  useEffect(() => {
+    logRoundsRef.current = logRounds;
+  });
+  useEffect(() => {
+    if (!run || completed <= done || completed - done >= 2) return;
+    void logRoundsRef.current(completed);
+  }, [run, completed, done]);
 
   useEffect(() => {
     if (phase === "done" && run && done >= spec.rounds) {
@@ -179,11 +207,43 @@ export function IntervalView({ w, step }: { w: Workout; step: PlanStep }) {
         {run && <p className="text-center text-sm text-muted">{t("workout.interval.keepOpen")}</p>}
       </div>
 
+      <Dialog
+        open={unconfirmed}
+        onClose={() => undefined}
+        title={t("workout.interval.ask.title")}
+        description={t("workout.interval.ask.body", { rounds: tn("count.rounds", completed - done) })}
+        actions={
+          <Button onClick={() => void confirmRounds()} data-testid="interval-ask-confirm">
+            {t("workout.interval.ask.confirm")}
+          </Button>
+        }
+      >
+        <div role="radiogroup" aria-label={t("workout.interval.ask.title")} className="flex flex-wrap gap-2" data-testid="interval-ask" data-computed={completed} data-done={done}>
+          {Array.from({ length: completed - done + 1 }, (_, i) => done + i).map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={choice === n}
+              onClick={() => setPicked(n)}
+              className={cn(
+                "flex size-touch-lg items-center justify-center rounded-xl border font-display text-xl font-bold transition-ui active:scale-95",
+                choice === n ? "border-accent bg-accent text-on-accent" : "border-border-strong bg-surface hover:border-fg",
+              )}
+              data-testid={`interval-ask-${n}`}
+            >
+              <Num value={n} />
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted">{t("workout.interval.ask.note", { total: spec.rounds })}</p>
+      </Dialog>
+
       <aside className="mt-6 lg:mt-0">
         <h2 className="text-lg font-bold">{t("workout.last.title")}</h2>
         {last === undefined ? null : last[0] ? (
           <p className="mt-1 text-muted" data-testid="interval-last">
-            {t("workout.interval.last", { n: last[0].sets.length, sec: last[0].sets[0]?.durationSec ?? spec.workSec })}
+            {t("workout.interval.lastCount", { rounds: tn("count.rounds", last[0].sets.length), sec: last[0].sets[0]?.durationSec ?? spec.workSec })}
           </p>
         ) : (
           <p className="mt-1 text-muted">{t("workout.last.none")}</p>
