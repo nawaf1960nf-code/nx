@@ -25,7 +25,7 @@ export function BodyLab() {
   const [sex, setSex] = useState<Sex>("male");
   const [demo, setDemo] = useState<Demo>("select");
   const [selected, setSelected] = useState<MuscleId[]>([]);
-  const [force2d, setForce2d] = useState(false);
+  const [renderMode, setRenderMode] = useState<"auto" | BodyRenderMode>("auto");
   const [showList, setShowList] = useState(false);
   const [mode, setMode] = useState<{ mode: BodyRenderMode; reason?: FallbackReason } | null>(null);
   const [stats, setStats] = useState<BodySceneStats | null>(null);
@@ -54,7 +54,7 @@ export function BodyLab() {
 
       <BodyViewer
         sex={sex}
-        mode={force2d ? "2d" : "auto"}
+        mode={renderMode}
         selected={demo === "select" ? selected : []}
         onToggle={demo === "select" ? toggle : undefined}
         highlight={highlight}
@@ -93,7 +93,16 @@ export function BodyLab() {
         </section>
       )}
 
-      <Toggle label={t("force2d")} checked={force2d} onChange={setForce2d} />
+      <SegmentedControl<"auto" | BodyRenderMode>
+        label={t("render")}
+        value={renderMode}
+        onChange={setRenderMode}
+        options={[
+          { value: "auto", label: t("render.auto") },
+          { value: "3d", label: t("render.3d") },
+          { value: "2d", label: t("render.2d") },
+        ]}
+      />
       <Toggle label={t("showList")} checked={showList} onChange={setShowList} />
 
       <section className="rounded-lg border border-border p-3 text-sm" data-testid="body-stats">
