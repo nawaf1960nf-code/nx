@@ -25,7 +25,7 @@ export const NAV: readonly NavEntry[] = [
   { id: "program", href: "/program", label: "nav.program", icon: ClipboardList, ready: true, slot: "main" },
   { id: "body", href: "/body", label: "nav.body", icon: PersonStanding, ready: true, slot: "main" },
   { id: "library", href: "/library", label: "nav.library", icon: BookOpen, ready: true, slot: "main" },
-  { id: "progress", href: "/progress", label: "nav.progress", icon: TrendingUp, ready: false, slot: "main", match: ["/history"] },
+  { id: "progress", href: "/progress", label: "nav.progress", icon: TrendingUp, ready: true, slot: "main", match: ["/history"] },
   { id: "settings", href: "/settings", label: "nav.settings", icon: Settings, ready: true, slot: "header", match: ["/credits"] },
   // شاشة التمرين بلا شريط تنقل؛ وجودها هنا ليعرف باقي التطبيق هل زر «ابدأ التمرين» له وجهة.
   { id: "workout", href: "/workout/start", label: "today.start", icon: Play, ready: true, slot: "none" },
