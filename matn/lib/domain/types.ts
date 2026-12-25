@@ -127,23 +127,97 @@ export interface Exercise {
 
 /* ---------- البرامج ---------- */
 
+/** «لكل جهة» / «لكل رجل» / «لكل يد»: الهدف يُنفَّذ مرة لكل طرف. */
+export type TargetSide = "side" | "leg" | "hand";
+
+/**
+ * هدف المجموعة. المدى اختياري في الوقت والمسافة: seconds/meters هو الحد الأدنى،
+ * و maxSeconds/maxMeters الحد الأعلى إن وُجد (مثل 30–45 ثانية أو 20–25 دقيقة).
+ */
 export type Target =
-  | { kind: "reps"; min: number; max: number }
-  | { kind: "time"; seconds: number }
-  | { kind: "distance"; meters: number }
+  | { kind: "reps"; min: number; max: number; perSide?: TargetSide }
+  | { kind: "time"; seconds: number; maxSeconds?: number; perSide?: TargetSide; approx?: boolean }
+  | { kind: "distance"; meters: number; maxMeters?: number; perSide?: TargetSide }
   | { kind: "amrap" };
+
+/** بديل للتمرين مربوط بالمكتبة، مع التسمية كما كتبها صاحب البرنامج. */
+export interface ProgramAlternative {
+  exerciseId: string;
+  name: Localized;
+}
+
+/**
+ * نسخة اختيارية من التمرين تُفتح من أسبوع معيّن (مثل التحويل للبار من الأسبوع 5
+ * إذا كان الأداء نظيفًا). لا تُطبَّق تلقائيًا؛ المستخدم يختار.
+ */
+export interface ProgramVariant {
+  id: string;
+  kind: "barbell";
+  exerciseId: string;
+  name: Localized;
+  cue: Localized;
+  fromWeek: number;
+  condition: "clean_technique";
+}
+
+/** النصوص كما وردت في ملف البرنامج حرفيًا (للعرض والتحقق من التطابق). */
+export interface ProgramItemSourceText {
+  target: string;
+  targetUnitAr: string;
+  restAr: string | null;
+  setLabelAr: string;
+  typeAr: string;
+}
+
+export type ProgramItemKind =
+  | "strength"
+  | "hypertrophy"
+  | "isolation"
+  | "shoulder_health"
+  | "conditioning"
+  | "core"
+  | "stability"
+  | "warmup"
+  | "cooldown"
+  | "other";
+
+/** كيف تُعدّ التكرارات: مجموعات، جولات، أو مرات. */
+export type ProgramSetUnit = "sets" | "rounds" | "times";
 
 export interface ProgramItem {
   id: string;
   exerciseId: string;
   sets: number;
   target: Target;
+  /** الراحة بالثواني؛ عند وجود مدى فهي حده الأدنى، و0 إن لم تُذكر راحة. */
   restSec: number;
   /** التكرارات المتبقية المستهدفة (RIR). */
   rir?: number;
   alternativeIds: string[];
   note?: Localized;
   tempo?: string;
+
+  /* حقول اختيارية تحملها البرامج المكتوبة يدويًا (برنامج المالك). */
+  /** الاسم كما في البرنامج (قد يختلف عن اسم المكتبة). */
+  name?: Localized;
+  /** جملة التنفيذ حرفيًا. */
+  cue?: Localized;
+  kind?: ProgramItemKind;
+  /** تسمية النوع كما كُتبت (قوة/تضخيم/عزل...). */
+  kindLabel?: Localized;
+  setUnit?: ProgramSetUnit;
+  /** مدى الراحة إن كُتب مدى (2–3 د = 120–180). */
+  restRangeSec?: { min: number; max: number };
+  /** يحتاج مجموعات إحماء قبل مجموعات العمل. */
+  warmupSets?: boolean;
+  primaryMuscles?: MuscleId[];
+  secondaryMuscles?: MuscleId[];
+  alternatives?: ProgramAlternative[];
+  variants?: ProgramVariant[];
+  supersetNote?: Localized;
+  /** البند لا يُنفَّذ قبل هذا الأسبوع (مثل الانطلاقات من الأسبوع 9). */
+  fromWeek?: number;
+  source?: ProgramItemSourceText;
 }
 
 export type BlockType = "straight" | "superset" | "circuit" | "interval";
@@ -157,7 +231,25 @@ export interface ProgramBlock {
   workSec?: number;
   restSec?: number;
   restBetweenRoundsSec?: number;
+  /** مدى الراحة بين الجولات إن كُتب مدى. */
+  restBetweenRoundsRangeSec?: { min: number; max: number };
+  /** يُسجَّل زمن البلوك كاملًا (زمن الدائرة). */
+  recordTotalTime?: boolean;
+  note?: Localized;
   items: ProgramItem[];
+}
+
+export interface ProgramMobilityItem {
+  name: Localized;
+  dose: Localized;
+}
+
+/** مجموعة عرض داخل اليوم (مثل «الصدر والظهر») تضم بلوكًا أو أكثر بالترتيب. */
+export interface ProgramSection {
+  id: string;
+  name: Localized;
+  note?: Localized;
+  blockIds: string[];
 }
 
 export interface ProgramDay {
@@ -168,6 +260,74 @@ export interface ProgramDay {
   /** ثقيل على الأرجل/الظهر: يستخدمه المدرب للتحذير من يومين متتاليين. */
   heavy?: ("legs" | "back" | "push")[];
   blocks: ProgramBlock[];
+
+  /** ترتيب اليوم في البرنامج (1-based). */
+  order?: number;
+  shortName?: Localized;
+  /** نص المدة كما كُتب، ومداه بالدقائق. */
+  durationText?: Localized;
+  estMinutesRange?: { min: number; max: number };
+  intro?: Localized;
+  coachNote?: Localized;
+  mobility?: ProgramMobilityItem[];
+  sections?: ProgramSection[];
+}
+
+/** مدى RIR لأسابيع محددة داخل المرحلة. */
+export interface PhaseRirRule {
+  weekFrom: number;
+  weekTo: number;
+  min: number;
+  max: number;
+}
+
+/** وصفة اليوم الهوائي في أسابيع محددة. */
+export type AerobicPrescription =
+  | { mode: "incline_walk"; minutes: { min: number; max: number } }
+  | { mode: "run_walk"; runSec: number; walkSec: number; repeats: { min: number; max: number } }
+  | { mode: "continuous_run"; minutes: { min: number; max: number } };
+
+export interface PhaseAerobicRule {
+  weekFrom: number;
+  weekTo: number;
+  itemId: string;
+  prescription: AerobicPrescription;
+}
+
+export interface PhaseTestRule {
+  /** fitness = اختبار اللياقة، run_3k = جري 3 كم بالوقت. */
+  test: "fitness" | "run_3k";
+  week: number;
+  when: "any" | "end_of_week";
+}
+
+/**
+ * الأجزاء المقروءة آليًا من نص المرحلة. ما لم يذكره النص صراحة وأُخذ من المرحلة السابقة
+ * يُسجَّل اسمه في inherited حتى تعرف الواجهة أنه تفسير لا نص.
+ */
+export interface PhaseRules {
+  rir?: PhaseRirRule[];
+  /** «بدون فشل». */
+  noFailure?: boolean;
+  /** «آخر مجموعة عزل قريبة من الفشل». */
+  lastIsolationSetNearFailure?: boolean;
+  /** «نص عدد المجموعات» (تقريب لأعلى، حد أدنى 1). */
+  halveSets?: boolean;
+  /** عدد الجولات لكل بلوك (المفتاح معرّف البلوك). */
+  rounds?: Record<string, number>;
+  /** عدد جولات بديل مسموح نصًا (مثل «5 جولات أو نفس العدد بوزن أثقل»). */
+  roundsAlternative?: Record<string, number>;
+  /** جهد البلوك: رقم من 10 أو «خفيف». */
+  effort?: Record<string, { rpe?: number; light?: boolean }>;
+  /** «حاول تنزّل وقت الدائرة، مو تزيد عدد الجولات». */
+  focusTimeBlockIds?: string[];
+  aerobic?: PhaseAerobicRule[];
+  stepsPerDay?: { min: number; max: number };
+  tests?: PhaseTestRule[];
+  /** خيار البار متاح نصًا من هذه المرحلة. */
+  barbellOptionAllowed?: boolean;
+  /** مفاتيح أُخذت من المرحلة السابقة لأن النص سكت عنها. */
+  inherited?: string[];
 }
 
 export interface ProgramPhase {
@@ -182,6 +342,36 @@ export interface ProgramPhase {
   rirTarget?: number;
   deload?: boolean;
   note?: Localized;
+
+  /** نص الأسابيع كما كُتب («الأسابيع 1 إلى 4»). */
+  weeksText?: Localized;
+  /** بنود المرحلة حرفيًا؛ تبقى معروضة دائمًا. */
+  itemsText?: Localized[];
+  /** ملاحظات التغذية (نص فقط، بلا حساب). */
+  nutritionNotes?: Localized[];
+  rules?: PhaseRules;
+}
+
+export interface ProgramTip {
+  title: Localized;
+  body: Localized;
+}
+
+export interface ProgramMuscle {
+  id: MuscleId;
+  /** المعرّف كما في ملف البرنامج (fdelt، midback...). */
+  sourceId: string;
+  name: Localized;
+}
+
+/** تفسير طبّقناه حيث كان نص البرنامج غير صريح؛ يُعرض في «كيف فسّرنا برنامجك». */
+export interface ProgramInterpretation {
+  id: string;
+  /** النص الأصلي الذي فُسِّر (حرفيًا) إن وُجد. */
+  sourceAr: string | null;
+  text: Localized;
+  /** يحتاج تأكيد صاحب البرنامج. */
+  needsConfirmation: boolean;
 }
 
 export interface Program {
@@ -200,6 +390,18 @@ export interface Program {
   /** ترتيب الأسبوع الافتراضي: معرف يوم أو null للراحة، من السبت. */
   defaultWeek: (string | null)[];
   source: "owner" | "builtin" | "coach" | "user";
+
+  /**
+   * أساس defaultWeek: saturday (الافتراضي) = الخانة الأولى يوم السبت؛
+   * start = الخانة الأولى هي يوم بداية المستخدم أيًّا كان (برنامج لا يحدد أيام الأسبوع).
+   */
+  defaultWeekBase?: "saturday" | "start";
+  tips?: ProgramTip[];
+  muscles?: ProgramMuscle[];
+  interpretations?: ProgramInterpretation[];
+  /** لغة ملف المصدر ورقم مخططه. */
+  sourceLanguage?: Locale;
+  sourceSchemaVersion?: number;
 }
 
 export type Goal = "lean" | "muscle" | "strength" | "fat_loss" | "fitness" | "glutes" | "mobility" | "general";
