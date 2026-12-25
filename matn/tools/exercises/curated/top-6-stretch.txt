@@ -1,0 +1,431 @@
+# childs-pose | t1 | وضعية الطفل | تشايلد بوز;إطالة الظهر;سجدة الطفل;child's pose
+p: lower_back > lats, glutes
+j: lower_back, knee
+s: الجثو على الركبتين ثم الجلوس على الكعبين والركبتان مفتوحتان قليلًا. // Kneel, then sit back on your heels with knees slightly apart.
+s: مد الذراعين للأمام على الأرض وإنزال الجبهة والصدر نحو الأرض. // Reach your arms forward on the floor and lower your forehead and chest.
+s: الثبات مع تنفس عميق وإرخاء الظهر. // Hold, breathing deeply and relaxing your back.
+x: شد الكتفين نحو الأذنين. // Tensing the shoulders toward the ears.
+x: الضغط بقوة مع ألم في الركبة. // Forcing it despite knee pain.
+b: stretch
+a: cat-stretch, hug-knees-to-chest
+
+# cat-stretch | t1 | إطالة القطة | القطة والبقرة;كات كاو;cat cow;cat stretch
+c: mobility
+p: lower_back > upper_back, abs
+j: lower_back, upper_back
+s: الارتكاز على اليدين والركبتين، اليدان تحت الكتفين والركبتان تحت الحوض. // Get on hands and knees, hands under shoulders and knees under hips.
+s: تدوير الظهر للأعلى وإنزال الرأس مع شد البطن للداخل. // Round your back up and drop your head, pulling your belly in.
+s: إنزال البطن ورفع الصدر والنظر للأمام بهدوء، ثم التبديل ببطء. // Let your belly drop, lift your chest and look ahead gently, then alternate slowly.
+x: حركة سريعة. // Moving fast.
+x: ثني الكوعين. // Bending the elbows.
+b: stretch
+a: childs-pose, thread-the-needle
+
+# hug-knees-to-chest | t2 | ضم الركبتين للصدر | إطالة أسفل الظهر;knees to chest
+p: lower_back > glutes
+j: lower_back, hip
+s: الاستلقاء على الظهر وسحب الركبتين نحو الصدر. // Lie on your back and draw both knees toward your chest.
+s: مسك الرجلين من خلف الركبتين (تحتهما) وليس من فوقهما. // Hold your legs behind the knees, not on top of them.
+s: الثبات مع إرخاء أسفل الظهر على الأرض. // Hold, letting your lower back relax into the floor.
+x: رفع الرأس والكتفين عن الأرض. // Lifting the head and shoulders off the floor.
+x: الارتداد. // Bouncing.
+b: stretch
+a: childs-pose, knee-across-the-body
+
+# knee-across-the-body | t2 | إطالة الركبة عبر الجسم | لف الظهر مستلقي;إطالة جانبية مستلقي;supine twist;lying spinal twist
+p: glutes, lower_back > obliques, abductors
+j: lower_back, hip
+u: 1
+s: الاستلقاء على الظهر ورجل ممدودة، وثني الركبة الأخرى وسحبها عبر الجسم نحو الأرض. // Lie on your back with one leg straight, bend the other knee and guide it across your body toward the floor.
+s: مد الذراع المعاكسة جانبًا والكتفان على الأرض. // Stretch the opposite arm out to the side, both shoulders on the floor.
+s: الثبات ثم تبديل الجهة. // Hold, then switch sides.
+x: ارتفاع الكتف عن الأرض. // The shoulder lifting off the floor.
+x: الضغط العنيف على الركبة. // Forcing the knee down.
+b: stretch
+a: hug-knees-to-chest, figure-four-stretch
+
+# kneeling-hip-flexor | t1 | إطالة ثنيات الورك على الركبة | إطالة الورك;هيب فلكسر;hip flexor stretch;kneeling lunge stretch
+p: hip_flexors > quads
+j: hip, knee
+u: 1
+s: وضع ركبة على الأرض والقدم الأخرى للأمام والركبة الأمامية فوق الكاحل. // Put one knee on the floor and the other foot forward, front knee over the ankle.
+s: شد المقعدة ودفع الحوض للأمام مع بقاء الجذع مستقيمًا حتى تمدد مقدمة الورك الخلفي. // Squeeze your glute and push the hips forward with an upright torso until the front of the back hip stretches.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: تقويس أسفل الظهر بدل دفع الحوض. // Arching the lower back instead of pushing the hips.
+x: تقدم الركبة الأمامية كثيرًا أمام الأصابع. // The front knee travelling far past the toes.
+b: stretch
+h: couch-stretch
+a: couch-stretch, standing-hip-flexors
+
++ couch-stretch | t2 | إطالة الكنبة (الأمامية وثنيات الورك) | Couch Stretch | كاوتش ستريتش;إطالة الأمامية على الجدار
+c: stretch
+k: isolation
+v: intermediate
+p: quads, hip_flexors
+q: bodyweight
+l: time
+w: gym, home
+j: knee, hip
+u: 1
+s: الجثو وظهرك للجدار أو البنش، ووضع ركبة قرب الجدار والساق مرفوعة عليه، والقدم الأخرى للأمام. // Kneel facing away from a wall or bench, one knee near the wall with the shin up against it, other foot forward.
+s: رفع الجذع تدريجيًا للأعلى مع شد المقعدة حتى تمدد الأمامية ومقدمة الورك. // Raise your torso gradually, squeezing the glute, until the quad and front of the hip stretch.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: تقويس أسفل الظهر. // Arching the lower back.
+x: الضغط مع ألم حاد في الركبة. // Pushing through sharp knee pain.
+b: stretch
+e: kneeling-hip-flexor
+a: kneeling-hip-flexor, standing-quad-stretch
+
++ standing-quad-stretch | t1 | إطالة الأمامية واقف | Standing Quad Stretch | إطالة الفخذ الأمامي;quad stretch
+c: stretch
+k: isolation
+v: beginner
+p: quads > hip_flexors
+q: bodyweight
+l: time
+w: gym, home, outdoor
+j: knee, hip
+u: 1
+s: الوقوف ومسك دعامة بيد للتوازن. // Stand and hold a support with one hand for balance.
+s: ثني ركبة ومسك القدم باليد من نفس الجهة وسحب الكعب نحو المقعدة والركبتان متقاربتان. // Bend one knee, hold the foot with the same-side hand and pull the heel toward your glute, knees close together.
+s: دفع الحوض للأمام قليلًا والثبات، ثم تبديل الرجل. // Push the hips slightly forward and hold, then switch legs.
+x: فتح الركبة للجانب. // Letting the knee flare out to the side.
+x: تقويس أسفل الظهر. // Arching the lower back.
+b: stretch
+a: couch-stretch, kneeling-hip-flexor
+
+# standing-toe-touches | t1 | إطالة الخلفية واقف (لمس القدمين) | لمس أصابع القدمين;إطالة الخلفية;hamstring stretch;toe touch;forward fold
+p: hamstrings > calves, lower_back
+j: lower_back, hip
+s: الوقوف والقدمان بعرض الحوض والركبتان مرتخيتان قليلًا. // Stand with feet hip-width and knees soft.
+s: الميل من الحوض للأمام وترك الجذع والذراعين يتدليان نحو القدمين. // Fold forward from the hips and let your torso and arms hang toward your feet.
+s: الثبات مع تنفس هادئ، ثم الصعود ببطء. // Hold with calm breathing, then come up slowly.
+x: الارتداد للوصول إلى الأرض. // Bouncing to reach the floor.
+x: قفل الركبتين بقوة. // Locking the knees hard.
+b: stretch
+a: seated-floor-hamstring-stretch, hamstring-stretch
+
+# seated-floor-hamstring-stretch | t2 | إطالة الخلفية جلوس على الأرض | إطالة الخلفية جالس;seated hamstring stretch
+p: hamstrings > calves, lower_back
+j: lower_back, hip, knee
+u: 1
+s: الجلوس ورجل ممدودة للأمام، وثني الأخرى وباطن قدمها على داخل الفخذ. // Sit with one leg straight in front, the other bent with its sole against the inner thigh.
+s: الميل من الحوض للأمام نحو القدم الممدودة والظهر مستقيم قدر الإمكان. // Hinge forward from the hips toward the straight leg, back as flat as possible.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: تدوير الظهر للوصول للقدم. // Rounding the back to reach the foot.
+x: الارتداد. // Bouncing.
+b: stretch
+a: standing-toe-touches, hamstring-stretch
+
++ figure-four-stretch | t1 | إطالة المقعدة (رقم 4) | Figure-Four Stretch | إطالة الأرداف مستلقي;إطالة الكمثرية;piriformis stretch;supine figure 4
+c: stretch
+k: isolation
+v: beginner
+p: glutes > abductors
+q: bodyweight
+l: time
+w: gym, home
+j: hip, knee
+u: 1
+s: الاستلقاء على الظهر والركبتان مثنيتان، ووضع كاحل على الركبة المعاكسة. // Lie on your back with knees bent and cross one ankle over the opposite knee.
+s: مسك الفخذ السفلي من الخلف وسحبه نحو الصدر حتى تمدد المقعدة. // Hold behind the lower thigh and pull it toward your chest until the glute stretches.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: رفع الرأس وشد الرقبة. // Lifting the head and straining the neck.
+x: الضغط على الركبة المثنية بقوة. // Pressing hard on the bent knee.
+b: stretch
+h: pigeon-stretch
+a: pigeon-stretch, knee-across-the-body
+
++ pigeon-stretch | t1 | وضعية الحمامة | Pigeon Stretch | بيجون;إطالة الورك العميقة;pigeon pose
+c: stretch
+k: isolation
+v: intermediate
+p: glutes > hip_flexors, abductors
+q: bodyweight
+l: time
+w: gym, home
+j: hip, knee
+u: 1
+s: من وضع الأربع، تقديم ركبة للأمام ووضعها خلف اليد والساق مائلة أمام الجسم. // From all fours, bring one knee forward behind your hand with the shin angled in front of you.
+s: مد الرجل الأخرى للخلف والحوض متجه للأمام، ثم إنزال الجذع فوق الرجل الأمامية. // Slide the other leg straight back with hips square, then lower your torso over the front leg.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: ميل الحوض لجهة واحدة. // The hips tilting to one side.
+x: الاستمرار مع ألم في الركبة (يُستبدل بإطالة رقم 4). // Continuing with knee pain (switch to the figure-four stretch).
+b: stretch
+e: figure-four-stretch
+a: figure-four-stretch, hip-90-90-stretch
+
++ hip-90-90-stretch | t2 | إطالة الورك 90/90 | 90/90 Hip Stretch | تسعين تسعين;حركة الورك 90 90;90 90 hip switch
+c: mobility
+k: isolation
+v: beginner
+p: glutes, abductors > adductors, hip_flexors
+q: bodyweight
+l: time
+w: gym, home
+j: hip, knee
+s: الجلوس على الأرض ورجل أمام الجسم وأخرى للجانب، والركبتان بزاوية 90 درجة. // Sit on the floor with one leg in front and one to the side, both knees at 90 degrees.
+s: الميل بصدر مرفوع فوق الساق الأمامية والثبات. // Lean over the front shin with a tall chest and hold.
+s: تدوير الركبتين للجهة الأخرى دون رفع القدمين، والتكرار. // Rotate both knees to the other side without lifting the feet, and repeat.
+x: تدوير الظهر عند الميل. // Rounding the back when leaning.
+x: الاتكاء الكامل على اليدين. // Putting all your weight on your hands.
+b: stretch
+a: pigeon-stretch, figure-four-stretch
+
++ butterfly-stretch | t2 | إطالة الفراشة (الضامّة) | Butterfly Stretch | إطالة داخل الفخذ;فراشة جلوس;groin stretch
+c: stretch
+k: isolation
+v: beginner
+p: adductors
+q: bodyweight
+l: time
+w: gym, home
+j: hip, knee
+s: الجلوس وباطنا القدمين متلاصقان والركبتان مفتوحتان للجانبين. // Sit with the soles of your feet together and knees dropped out to the sides.
+s: مسك القدمين والجلوس بظهر مستقيم، ثم الميل للأمام من الحوض قليلًا. // Hold your feet, sit tall, then lean forward slightly from the hips.
+s: ترك الركبتين تنزلان بوزنهما والثبات. // Let the knees sink under their own weight and hold.
+x: الضغط على الركبتين باليدين بقوة. // Pushing the knees down hard with your hands.
+x: تدوير الظهر. // Rounding the back.
+b: stretch
+a: side-lying-groin-stretch, hip-90-90-stretch
+
++ cobra-stretch | t1 | وضعية الكوبرا | Cobra Stretch | كوبرا;إطالة البطن;cobra pose;prone press up
+c: stretch
+k: isolation
+v: beginner
+p: abs > hip_flexors, lower_back
+q: bodyweight
+l: time
+w: gym, home
+j: lower_back
+s: الانبطاح على الأرض واليدان تحت الكتفين والكوعان قريبان من الجسم. // Lie face down with hands under your shoulders and elbows close to your body.
+s: رفع الصدر بدفع اليدين مع بقاء الحوض على الأرض والكتفين بعيدين عن الأذنين. // Lift your chest by pressing through your hands, hips on the floor and shoulders away from the ears.
+s: الثبات عند حد مريح دون ألم في أسفل الظهر، ثم النزول ببطء. // Hold at a comfortable height with no lower-back pain, then lower slowly.
+x: فرد الكوعين بالقوة مع ألم في الظهر. // Forcing the elbows straight despite back pain.
+x: إرجاع الرأس للخلف بشدة. // Throwing the head back.
+b: stretch
+a: childs-pose, cat-stretch
+
++ downward-dog | t2 | وضعية الكلب للأسفل | Downward Dog | داون دوق;إطالة الخلفية والسمانة والكتف;downward facing dog
+c: stretch
+k: isolation
+v: beginner
+p: hamstrings, calves > lats, front_delts
+q: bodyweight
+l: time
+w: gym, home
+j: shoulder, wrist, ankle
+s: من وضع البلانك بذراعين مستقيمتين، رفع الحوض للأعلى والخلف ليصير الجسم بشكل حرف V مقلوب. // From a straight-arm plank, lift your hips up and back so the body forms an inverted V.
+s: دفع الأرض باليدين وإطالة الظهر، مع إنزال الكعبين نحو الأرض قدر الإمكان. // Push the floor away and lengthen your back, lowering the heels toward the floor as far as possible.
+s: الثبات مع ثني خفيف في الركبتين إذا كانت الخلفية مشدودة. // Hold, with knees slightly bent if the hamstrings are tight.
+x: تدوير الظهر لإبقاء الرجلين مستقيمتين. // Rounding the back to keep the legs straight.
+x: هبوط الكتفين نحو الأذنين. // Shoulders sinking toward the ears.
+b: stretch
+a: standing-toe-touches, calf-stretch-hands-against-wall
+
+# calf-stretch-hands-against-wall | t1 | إطالة السمانة واليدان على الجدار | إطالة السمانة;إطالة البطة;calf stretch;wall calf stretch
+p: calves
+j: ankle
+u: 1
+s: الوقوف أمام الجدار واليدان عليه، قدم للأمام وقدم للخلف. // Stand facing a wall with your hands on it, one foot forward and one back.
+s: الميل نحو الجدار مع بقاء الرجل الخلفية مستقيمة وكعبها على الأرض. // Lean toward the wall keeping the back leg straight and its heel on the floor.
+s: الثبات ثم تبديل الرجل. // Hold, then switch legs.
+x: رفع الكعب الخلفي. // The back heel lifting.
+x: لف القدم الخلفية للخارج. // Turning the back foot outward.
+b: stretch
+a: downward-dog, standing-gastrocnemius-calf-stretch
+
++ doorway-chest-stretch | t1 | تمدد الصدر على إطار الباب | Doorway Chest Stretch | إطالة الصدر;إطالة الصدر على الجهاز;pec stretch;doorway pec stretch
+c: stretch
+k: isolation
+v: beginner
+p: chest > front_delts
+q: bodyweight
+l: time
+w: gym, home
+j: shoulder
+u: 1
+s: الوقوف عند إطار باب أو قائم جهاز ووضع الساعد عليه والكوع بمستوى الكتف. // Stand at a doorframe or machine upright and place your forearm on it with the elbow at shoulder height.
+s: التقدم خطوة ولف الجسم قليلًا بعيدًا عن الذراع حتى تمدد الصدر. // Step through and turn your body slightly away from the arm until the chest stretches.
+s: الثبات ثم تبديل الجهة. // Hold, then switch sides.
+x: دفع الكتف للأمام بقوة. // Forcing the shoulder forward.
+x: تقويس أسفل الظهر. // Arching the lower back.
+b: stretch
+a: chest-and-front-of-shoulder-stretch, dynamic-chest-stretch
+
+# shoulder-stretch | t1 | إطالة الكتف (الذراع عبر الصدر) | إطالة الكتف الخلفي;cross body shoulder stretch
+p: rear_delts > upper_back
+j: shoulder
+u: 1
+s: مد ذراع مستقيمة عبر الصدر بمستوى الكتف. // Bring one straight arm across your chest at shoulder height.
+s: سحبها نحو الصدر باليد الأخرى من فوق الكوع والكتف منخفض. // Pull it toward your chest with the other hand above the elbow, shoulder down.
+s: الثبات ثم تبديل الذراع. // Hold, then switch arms.
+x: رفع الكتف نحو الأذن. // Shrugging the shoulder toward the ear.
+x: لف الجذع مع الذراع. // Rotating the torso with the arm.
+b: stretch
+a: thread-the-needle, arm-circles
+
+# triceps-stretch | t2 | إطالة الترايسبس | إطالة خلف الذراع;overhead triceps stretch
+p: triceps > lats
+j: shoulder, elbow
+u: 1
+s: رفع ذراع فوق الرأس وثني الكوع لتنزل اليد خلف الرقبة. // Raise one arm overhead and bend the elbow so the hand drops behind your neck.
+s: مسك الكوع باليد الأخرى وسحبه برفق نحو الرأس. // Hold the elbow with the other hand and pull it gently toward your head.
+s: الثبات ثم تبديل الذراع. // Hold, then switch arms.
+x: إمالة الرأس للأمام. // Pushing the head forward.
+x: تقويس أسفل الظهر. // Arching the lower back.
+b: stretch
+a: overhead-lat, shoulder-stretch
+
++ lat-stretch-hold | t2 | تمدد العضلة العريضة (المجانص) | Standing Lat Stretch | إطالة المجانص;إطالة الظهر على الجهاز;lat stretch
+c: stretch
+k: isolation
+v: beginner
+p: lats > upper_back, rear_delts
+q: bodyweight
+l: time
+w: gym, home
+j: shoulder, lower_back
+s: مسك قائم جهاز أو دعامة ثابتة باليدين بمستوى الخصر. // Hold a machine upright or a fixed support with both hands at waist height.
+s: إرجاع الحوض للخلف وإنزال الصدر بين الذراعين والظهر مستقيم. // Sit your hips back and drop your chest between your arms with a flat back.
+s: الثبات مع الإحساس بالتمدد على جانبي الظهر. // Hold, feeling the stretch down the sides of your back.
+x: تدوير الظهر. // Rounding the back.
+x: ثني الكوعين. // Bending the elbows.
+b: stretch
+a: overhead-lat, childs-pose
+
++ thread-the-needle | t2 | دوران الصدر (الخيط والإبرة) | Thread the Needle | دوران الصدر على أربع;إطالة أعلى الظهر;thoracic rotation
+c: mobility
+k: isolation
+v: beginner
+p: upper_back > rear_delts, obliques
+q: bodyweight
+l: time
+w: gym, home
+j: upper_back, shoulder
+u: 1
+s: الارتكاز على اليدين والركبتين. // Get on your hands and knees.
+s: تمرير ذراع تحت الجسم نحو الجهة المعاكسة حتى ينزل الكتف والرأس على الأرض. // Slide one arm under your body to the opposite side until the shoulder and head rest on the floor.
+s: الرجوع وفتح نفس الذراع للأعلى نحو السقف مع متابعتها بالنظر، ثم التبديل. // Come back and open the same arm up to the ceiling, following it with your eyes, then switch.
+x: تحريك الحوض بدل أعلى الظهر. // Moving the hips instead of the upper back.
+x: الاستعجال. // Rushing.
+b: stretch
+a: side-lying-thoracic-rotation, cat-stretch
+
++ side-lying-thoracic-rotation | t2 | دوران الصدر على الجنب | Side-Lying Thoracic Rotation | فتح الكتاب;دوران الصدر وأنت على جنبك;open book stretch
+c: mobility
+k: isolation
+v: beginner
+p: upper_back > chest, obliques
+q: bodyweight
+l: time
+w: gym, home
+j: upper_back, shoulder
+u: 1
+s: الاستلقاء على الجنب والركبتان مثنيتان 90 درجة والذراعان ممدودتان أمامك والكفان متلاصقان. // Lie on your side with knees bent 90 degrees and arms straight in front, palms together.
+s: فتح الذراع العليا بقوس نحو الجهة الأخرى مع لف الصدر ومتابعتها بالنظر، والركبتان ثابتتان. // Open the top arm in an arc to the other side, rotating your chest and following with your eyes, knees fixed.
+s: الرجوع ببطء، ثم تبديل الجهة بعد التكرارات. // Return slowly, then switch sides after the reps.
+x: ارتفاع الركبة العليا مع الدوران. // The top knee lifting as you rotate.
+x: الضغط بالقوة لتلمس اليد الأرض. // Forcing the hand to the floor.
+b: stretch
+a: thread-the-needle, cat-stretch
+
++ thoracic-extension-foam-roller | t3 | مد أعلى الظهر على الفوم رولر | Thoracic Extension on Foam Roller | فوم رولر أعلى الظهر;فتح الصدر على الرولر;t-spine extension
+c: mobility
+k: isolation
+v: beginner
+p: upper_back > chest
+q: foam_roller
+l: time
+w: gym, home
+j: upper_back
+s: الاستلقاء والرولر عرضيًا تحت أعلى الظهر، والركبتان مثنيتان واليدان تسندان الرأس. // Lie with the roller across your upper back, knees bent and hands supporting your head.
+s: إنزال الرأس والكتفين للخلف فوق الرولر ببطء والحوض على الأرض. // Lower your head and shoulders back over the roller slowly, hips on the floor.
+s: الرجوع، ثم تحريك الرولر قليلًا للأعلى أو الأسفل والتكرار. // Come back, shift the roller slightly up or down and repeat.
+x: وضع الرولر تحت أسفل الظهر. // Placing the roller under the lower back.
+x: ترك الرقبة تتدلى دون سند. // Letting the neck hang unsupported.
+b: stretch
+a: thread-the-needle, cat-stretch
+
+# arm-circles | t2 | دوران الذراعين | إحماء الكتف;تدوير اليدين;arm circles
+c: mobility
+p: front_delts, side_delts > traps
+j: shoulder
+s: الوقوف والذراعان ممدودتان للجانبين بمستوى الكتفين. // Stand with arms stretched out to the sides at shoulder height.
+s: رسم دوائر صغيرة للأمام ثم تكبيرها تدريجيًا. // Draw small circles forward, gradually making them bigger.
+s: عكس الاتجاه بعد نصف المدة. // Reverse direction halfway through.
+x: رفع الكتفين نحو الأذنين. // Shrugging the shoulders toward the ears.
+x: حركة سريعة عنيفة والكتف بارد. // Fast, forceful swings on a cold shoulder.
+b: stretch
+a: shoulder-circles, band-shoulder-dislocates
+
++ band-shoulder-dislocates | t3 | تمرير المطاط فوق الرأس (للكتفين) | Band Shoulder Pass-Through | باس ثرو;تمرير العصا;shoulder dislocates;pass throughs
+c: mobility
+k: isolation
+v: beginner
+p: front_delts, chest > rear_delts
+q: band
+l: time
+w: gym, home
+j: shoulder
+s: مسك مطاط أو عصا بقبضة واسعة جدًا أمام الفخذين وذراعين مستقيمتين. // Hold a band or stick with a very wide grip in front of your thighs, arms straight.
+s: رفعه فوق الرأس ثم إنزاله خلف الظهر دون ثني الكوعين. // Raise it overhead and down behind your back without bending the elbows.
+s: الرجوع بنفس المسار ببطء. // Return slowly along the same path.
+x: قبضة ضيقة تجبر الكتف على الالتواء. // A grip so narrow the shoulders are forced to twist.
+x: تقويس أسفل الظهر. // Arching the lower back.
+b: stretch
+a: arm-circles, doorway-chest-stretch
+
+# side-neck-stretch | t2 | إطالة جانب الرقبة | إطالة الرقبة;neck stretch
+p: neck > traps
+j: neck
+u: 1
+s: الجلوس أو الوقوف باستقامة والكتفان مرتخيان. // Sit or stand tall with relaxed shoulders.
+s: إمالة الرأس برفق نحو كتف واحد، مع مساعدة خفيفة باليد إن لزم. // Tilt your head gently toward one shoulder, with light help from your hand if needed.
+s: الثبات ثم تبديل الجهة. // Hold, then switch sides.
+x: سحب الرأس بقوة. // Pulling the head hard.
+x: رفع الكتف المعاكس. // The opposite shoulder rising.
+b: stretch
+a: chin-to-chest-stretch
+
+# worlds-greatest-stretch | t2 | أعظم إطالة في العالم | ورلدز قريتست;إطالة شاملة;world's greatest stretch
+c: mobility
+p: hip_flexors, hamstrings > glutes, upper_back, adductors
+j: hip, knee, upper_back
+u: 1
+s: خطوة طعن واسعة للأمام ووضع اليدين على الأرض بجانب القدم الأمامية من الداخل. // Take a long lunge step and place both hands on the floor inside the front foot.
+s: إنزال الكوع القريب نحو كعب القدم الأمامية، ثم فتح نفس الذراع نحو السقف مع لف الصدر. // Drop the near elbow toward the front heel, then open that arm to the ceiling, rotating your chest.
+s: إرجاع اليد وفرد الرجل الأمامية لإطالة الخلفية، ثم تبديل الجهة. // Bring the hand back, straighten the front leg to stretch the hamstring, then switch sides.
+x: هبوط الركبة الخلفية وارتخاء الحوض. // The back knee and hips collapsing.
+x: الاستعجال بين المراحل. // Rushing between the stages.
+b: stretch
+a: kneeling-hip-flexor, thread-the-needle
+
++ hip-and-ankle-circles | t3 | حركات دائرية للورك والكاحل | Hip and Ankle Circles | إحماء الورك والكاحل;تدوير الورك;hip circles;ankle circles
+c: mobility
+k: isolation
+v: beginner
+p: abductors, calves > hip_flexors, glutes
+q: bodyweight
+l: time
+w: gym, home, outdoor
+j: hip, ankle
+s: الوقوف ومسك دعامة للتوازن، ورفع ركبة ورسم دوائر واسعة بها من الورك في الاتجاهين. // Stand holding a support, lift one knee and draw wide circles from the hip in both directions.
+s: إنزال القدم على أصابعها وتدوير الكاحل في الاتجاهين. // Put the toes down and circle the ankle in both directions.
+s: تبديل الرجل. // Switch legs.
+x: لف الجذع بدل تحريك الورك. // Rotating the torso instead of the hip.
+x: حركة سريعة. // Moving fast.
+b: stretch
+a: standing-hip-circles, ankle-circles
+
+# quadriceps-smr | t3 | تدليك الأمامية بالفوم رولر | فوم رولر الفخذ;رولر الأمامية;quad foam rolling
+v: beginner
+p: quads
+j: knee, hip
+s: الانبطاح والرولر تحت مقدمة الفخذين والارتكاز على الساعدين. // Lie face down with the roller under the front of your thighs, propped on your forearms.
+s: التحرك ببطء من فوق الركبة إلى أسفل الحوض. // Roll slowly from just above the knee to just below the hip.
+s: التوقف عند النقاط المشدودة عشرين إلى ثلاثين ثانية مع تنفس هادئ. // Pause on tight spots for twenty to thirty seconds, breathing calmly.
+x: التدحرج فوق مفصل الركبة. // Rolling over the knee joint.
+x: حركة سريعة. // Rolling fast.
+b: stretch
+a: standing-quad-stretch, couch-stretch

@@ -1,0 +1,533 @@
+# rowing-stationary | t1 | جهاز التجديف | تجديف;روينق;جهاز تجديف;rower;rowing machine;erg
+v: beginner
+c: conditioning
+p: lats, quads > glutes, hamstrings, upper_back, biceps
+q: rower
+l: distance
+j: lower_back, knee, hip
+s: تثبيت القدمين بالأحزمة ومسك المقبض بذراعين مستقيمتين والركبتان مثنيتان والظهر مستقيم. // Strap your feet in and hold the handle with straight arms, knees bent and back flat.
+s: دفع الرجلين أولًا، ثم ميل الظهر للخلف قليلًا، ثم سحب المقبض إلى أسفل الصدر. // Push with the legs first, then lean back slightly, then pull the handle to your lower chest.
+s: الرجوع بالترتيب المعاكس: الذراعان، ثم الجذع، ثم ثني الركبتين. // Return in reverse order: arms, then torso, then bend the knees.
+x: السحب بالذراعين قبل دفع الرجلين. // Pulling with the arms before pushing with the legs.
+x: تدوير الظهر عند الرجوع للأمام. // Rounding the back on the way forward.
+b: cardio
+a: skierg, bicycling-stationary, elliptical-trainer
+
++ row-intervals | t1 | فترات تجديف | Row Intervals | فترات على جهاز التجديف;تجديف سريع;rower intervals;rowing intervals
+c: conditioning
+k: compound
+v: intermediate
+p: lats, quads > glutes, hamstrings, biceps
+q: rower
+l: distance
+j: lower_back, knee, hip
+s: تثبيت القدمين وضبط المقاومة على مستوى متوسط، وتسخين دقيقتين بتجديف خفيف. // Strap in, set a moderate damper, and warm up with two minutes of easy rowing.
+s: تجديف المسافة المحددة بجهد قوي بنفس ترتيب الحركة: رجل، ثم ظهر، ثم ذراع. // Row the set distance hard with the same sequence: legs, then back, then arms.
+s: راحة أو تجديف خفيف جدًا بين الجولات حتى يهدأ النفس. // Rest or row very lightly between rounds until your breathing settles.
+x: الانطلاق بأقصى سرعة في أول جولة ثم الانهيار. // Going all-out on the first round and fading.
+x: تقصير السحبة مع التعب. // Shortening the stroke as you tire.
+b: cardio
+e: easy-row
+a: skierg-intervals, air-bike-intervals
+
++ easy-row | t2 | تجديف خفيف | Easy Row | تجديف إحماء;easy rowing;rowing warm up
+c: conditioning
+k: compound
+v: beginner
+p: lats, quads > glutes, hamstrings, biceps
+q: rower
+l: time
+j: lower_back, knee, hip
+i: rowing-stationary
+h: row-intervals
+a: easy-bike, brisk-walk
+
++ skierg | t2 | جهاز التزلج | SkiErg | سكي ايرق;تزلج;ski erg;ski machine
+c: conditioning
+k: compound
+v: beginner
+p: lats, triceps, abs > glutes, hamstrings
+q: other
+l: distance
+w: gym
+j: shoulder, lower_back, hip
+s: الوقوف أمام الجهاز والقدمان بعرض الحوض ومسك المقبضين فوق مستوى الرأس. // Stand facing the machine, feet hip-width, holding the handles above head height.
+s: سحب المقبضين للأسفل بالجسم كله: ثني الحوض والبطن ثم الذراعين حتى تمر اليدان بجانب الفخذين. // Pull the handles down with the whole body: hinge the hips and crunch, then the arms, until your hands pass your thighs.
+s: الرجوع للوقوف ورفع اليدين للأعلى بسلاسة للسحبة التالية. // Stand back up and bring your hands up smoothly for the next pull.
+x: السحب بالذراعين فقط. // Pulling with the arms only.
+x: تدوير الظهر بدل الميل من الحوض. // Rounding the back instead of hinging at the hips.
+b: cardio
+a: rowing-stationary, battling-ropes
+
++ skierg-intervals | t1 | فترات على جهاز التزلج | SkiErg Intervals | فترات جهاز التزلج;سكي ايرق فترات;ski erg intervals
+c: conditioning
+k: compound
+v: intermediate
+p: lats, triceps, abs > glutes, hamstrings
+q: other
+l: time
+w: gym
+j: shoulder, lower_back, hip
+i: skierg
+s3: الاستمرار بجهد قوي للمدة المحددة، ثم سحب خفيف أو وقوف في فترة الراحة. // Keep a hard effort for the set time, then pull easily or stand during the rest.
+a: row-intervals, air-bike-intervals, battling-ropes
+
+# fan-bike | t2 | دراجة الهواء (أسولت بايك) | اير بايك;اسولت بايك;الدراجة الهوائية;assault bike;air bike;echo bike
+p: quads, glutes > calves, hamstrings, front_delts, triceps
+q: bike
+l: time
+j: knee, hip
+s: ضبط المقعد بحيث تبقى الركبة مثنية قليلًا في أسفل الدورة. // Set the seat so your knee stays slightly bent at the bottom of the stroke.
+s: التبديل بالرجلين مع دفع وسحب المقبضين بالذراعين في نفس الوقت. // Pedal while pushing and pulling the handles with your arms.
+s: المحافظة على إيقاع ثابت؛ المقاومة تزيد كلما زادت السرعة. // Keep a steady rhythm; resistance rises the faster you go.
+x: مقعد منخفض يضغط على الركبة. // A seat so low it loads the knee.
+x: الاعتماد على الرجلين فقط. // Using only the legs.
+b: cardio
+h: air-bike-intervals
+a: bicycling-stationary, rowing-stationary
+
++ air-bike-intervals | t1 | فترات على الدراجة الهوائية | Air Bike Intervals | فترات اسولت بايك;سبرنت دراجة هواء;assault bike intervals;air bike sprints
+c: conditioning
+k: compound
+v: intermediate
+p: quads, glutes > calves, hamstrings, front_delts
+q: bike
+l: time
+j: knee, hip
+s: ضبط المقعد وتسخين دقيقتين إلى ثلاث بتبديل خفيف. // Set the seat and warm up with two to three minutes of easy pedalling.
+s: فترة سريعة بقوة بالرجلين والذراعين معًا للمدة المحددة. // Go hard with legs and arms together for the set work time.
+s: تبديل خفيف جدًا في فترة الراحة دون توقف مفاجئ. // Pedal very lightly during the rest without stopping abruptly.
+x: التوقف التام فجأة بعد الفترة السريعة. // Stopping dead right after the hard interval.
+x: جهد أقصى في أول جولة يضيّع باقي الجولات. // An all-out first round that ruins the rest.
+b: cardio
+e: fan-bike
+a: bike-sprints, upright-bike-high-resistance, row-intervals
+
+# bicycling-stationary | t1 | الدراجة الثابتة | دراجة;سيكل;دراجة النادي;stationary bike;exercise bike;upright bike
+p: quads > glutes, hamstrings, calves
+q: bike
+l: time
+j: knee, hip
+s: ضبط المقعد بحيث تبقى الركبة مثنية قليلًا في أسفل الدورة. // Set the seat so the knee stays slightly bent at the bottom of the stroke.
+s: التبديل بإيقاع ثابت والظهر مستقيم واليدان مرتخيتان على المقود. // Pedal at a steady cadence with a straight back and relaxed hands on the bars.
+s: ضبط المقاومة حسب الجهد المطلوب. // Adjust the resistance to match the target effort.
+x: مقعد منخفض جدًا أو مرتفع جدًا. // A seat set too low or too high.
+x: مقاومة ضعيفة جدًا مع دوران سريع بلا تحكم. // Very light resistance with fast, uncontrolled spinning.
+b: cardio
+a: elliptical-trainer, walking-treadmill, rowing-stationary
+
++ easy-bike | t2 | دراجة خفيفة | Easy Bike | دراجة إحماء;سيكل خفيف;easy cycling;bike warm up
+c: conditioning
+k: compound
+v: beginner
+p: quads > glutes, hamstrings, calves
+q: bike
+l: time
+j: knee, hip
+i: bicycling-stationary
+s3: مقاومة خفيفة وجهد مريح يسمح بالكلام بسهولة. // Light resistance and an easy effort that lets you talk comfortably.
+a: brisk-walk, easy-row, cool-down-walk
+
++ upright-bike-high-resistance | t3 | دراجة عادية بمقاومة عالية | Upright Bike (High Resistance) | دراجة مقاومة عالية;upright bike;bike high resistance
+c: conditioning
+k: compound
+v: beginner
+p: quads, glutes > hamstrings, calves
+q: bike
+l: time
+j: knee, hip
+i: bicycling-stationary
+s3: رفع المقاومة حتى يصير التبديل ثقيلًا مع إيقاع ثابت للمدة المحددة. // Raise the resistance until pedalling feels heavy and hold a steady cadence for the set time.
+a: air-bike-intervals, bike-sprints
+
++ bike-sprints | t3 | فترات دراجة | Bike Sprints | سبرنت دراجة;فترات دراجة 20 ثانية;bike intervals;cycle sprints
+c: conditioning
+k: compound
+v: intermediate
+p: quads, glutes > hamstrings, calves
+q: bike
+l: time
+j: knee, hip
+i: air-bike-intervals
+s2: فترة سريعة بمقاومة متوسطة إلى عالية للمدة المحددة. // Sprint against moderate-to-high resistance for the set work time.
+a: strides, air-bike-intervals
+
+# elliptical-trainer | t1 | جهاز الإليبتكال | اوربتراك;اليبتيكال;كروس ترينر;elliptical;cross trainer
+v: beginner
+p: quads, glutes > hamstrings, calves
+q: machine
+l: time
+j: knee, hip
+s: الصعود على الدواستين ومسك المقابض المتحركة والوقوف باستقامة. // Step onto the pedals, hold the moving handles and stand tall.
+s: تحريك الرجلين والذراعين بإيقاع ثابت والقدمان كاملتان على الدواستين. // Move legs and arms at a steady rhythm with your feet flat on the pedals.
+s: ضبط المقاومة والميلان حسب الجهد المطلوب. // Adjust resistance and incline to match the target effort.
+x: الاتكاء على المقابض. // Leaning on the handles.
+x: مقاومة ضعيفة جدًا. // Very light resistance.
+b: cardio
+a: bicycling-stationary, incline-treadmill-walk, walking-treadmill
+
+# stairmaster | t1 | جهاز الدرج | ستير ماستر;درج;سلم;stair climber;stairmaster;step mill
+v: beginner
+p: glutes, quads > calves, hamstrings
+q: machine
+l: time
+j: knee, hip, ankle
+s: الصعود على الجهاز واختيار سرعة مريحة، والوقوف باستقامة. // Step on, choose a comfortable speed and stand tall.
+s: الصعود بوضع القدم كاملة على كل درجة والدفع بالكعب. // Climb placing the whole foot on each step and pushing through the heel.
+s: مسك الدرابزين بخفة للتوازن فقط. // Hold the rails lightly, for balance only.
+x: الاتكاء بوزن الجسم على الدرابزين. // Leaning your bodyweight on the rails.
+x: الانحناء للأمام. // Hunching forward.
+b: cardio
+a: incline-treadmill-walk, elliptical-trainer
+
+# walking-treadmill | t1 | مشي على السير | مشي;سير;تريدمل مشي;treadmill walk;walking
+p: calves, quads > glutes, hamstrings
+q: treadmill
+l: time
+j: knee, ankle, hip
+s: الوقوف على جانبي السير، تشغيله بسرعة منخفضة ثم الصعود عليه. // Stand on the side rails, start the belt slow, then step on.
+s: المشي بخطوة طبيعية والجذع مستقيم والذراعان تتحركان بحرية. // Walk with a natural stride, torso upright and arms swinging freely.
+s: إنقاص السرعة تدريجيًا قبل النزول. // Slow down gradually before stepping off.
+x: مسك الدرابزين طوال الوقت. // Holding the rails the whole time.
+x: النظر للأسفل وانحناء الظهر. // Looking down and hunching.
+b: cardio
+h: incline-treadmill-walk
+a: walking-outdoor, bicycling-stationary, elliptical-trainer
+
++ incline-treadmill-walk | t1 | مشي على السير بميلان | Incline Treadmill Walk | مشي بميلان;مشي مائل;مشي سريع على السير بميلان;incline walk;incline treadmill power walk;12-3-30
+c: conditioning
+k: compound
+v: beginner
+p: glutes, calves > hamstrings, quads
+q: treadmill
+l: time
+j: knee, ankle, hip
+s: تشغيل السير بسرعة مشي ثم رفع الميلان تدريجيًا إلى الدرجة المطلوبة. // Start the belt at walking speed, then raise the incline gradually to the target.
+s: المشي بخطوات كاملة والجذع مائل قليلًا مع الميلان دون انحناء. // Walk with full strides, torso leaning slightly with the slope without hunching.
+s: إنزال الميلان والسرعة تدريجيًا في آخر دقيقتين. // Bring the incline and speed down gradually over the last two minutes.
+x: مسك الجهاز، وهذا يلغي أثر الميلان. // Holding on to the machine, which cancels the incline.
+x: سرعة تمنع الكلام بجمل كاملة. // A pace too fast to speak in full sentences.
+b: cardio
+e: walking-treadmill
+a: stairmaster, elliptical-trainer, walking-treadmill
+
++ brisk-walk | t1 | مشي سريع | Brisk Walk | مشي إحماء;مشي نشيط;fast walk;power walk
+c: conditioning
+k: compound
+v: beginner
+p: calves > quads, glutes
+q: bodyweight
+l: time
+w: gym, home, outdoor
+j: knee, ankle, hip
+s: المشي بخطوات أسرع من المعتاد والجذع مستقيم والنظر للأمام. // Walk faster than usual with an upright torso, looking ahead.
+s: تحريك الذراعين مع الخطوات والهبوط على الكعب ثم الدفع بمقدمة القدم. // Swing your arms with the steps, landing on the heel and pushing off the forefoot.
+s: المحافظة على سرعة ترفع النفس قليلًا مع القدرة على الكلام. // Hold a pace that raises your breathing slightly while you can still talk.
+x: خطوات طويلة جدًا تضرب الكعب بقوة. // Overstriding and slamming the heel.
+x: انحناء الكتفين للأمام. // Rounding the shoulders forward.
+b: cardio
+a: easy-bike, walking-treadmill
+
++ cool-down-walk | t2 | مشي خفيف | Cool-down Walk | مشي تهدئة;مشي هادي;cooldown walk;easy walk
+c: conditioning
+k: compound
+v: beginner
+p: calves > quads, glutes
+q: bodyweight
+l: time
+w: gym, home, outdoor
+j: knee, ankle, hip
+s: بعد آخر تمرين، مشي بسرعة مريحة دون توقف مفاجئ. // After the last exercise, walk at a comfortable pace instead of stopping abruptly.
+s: تنفس عميق من الأنف وإرخاء الكتفين والذراعين. // Breathe deeply through the nose and relax your shoulders and arms.
+s: الاستمرار حتى يرجع النفس ونبض القلب قريبًا من الطبيعي. // Continue until your breathing and heart rate are near normal.
+x: الجلوس مباشرة بعد جهد عالٍ. // Sitting down right after a hard effort.
+x: الاستعجال وتحويله إلى مشي سريع. // Rushing it into a brisk walk.
+b: cardio
+a: easy-bike, brisk-walk
+
+# running-treadmill | t1 | جري على السير | جري;ركض;سير;treadmill run;running
+p: quads, calves > glutes, hamstrings, abs
+q: treadmill
+l: time
+j: knee, ankle, hip
+s: البدء بمشي سريع دقيقتين ثم رفع السرعة تدريجيًا إلى الجري. // Start with two minutes of brisk walking, then raise the speed gradually to a run.
+s: الجري بخطوات قصيرة وسريعة والهبوط تحت الجسم والجذع مستقيم. // Run with short, quick strides, landing under your body with an upright torso.
+s: إنقاص السرعة تدريجيًا والمشي دقيقتين قبل النزول. // Slow down gradually and walk two minutes before stepping off.
+x: خطوات طويلة تهبط على الكعب أمام الجسم. // Overstriding and landing on the heel in front of the body.
+x: مسك الدرابزين أثناء الجري. // Holding the rails while running.
+b: cardio
+e: walking-treadmill
+a: running-outdoor, elliptical-trainer, bicycling-stationary
+
+# running-outdoor | t1 | جري في الهواء الطلق | جري برا;ركض خارجي;outdoor run;jogging
+p: quads, calves > glutes, hamstrings, abs
+l: time
+j: knee, ankle, hip
+i: running-treadmill
+s1: البدء بمشي سريع أو هرولة خفيفة خمس دقائق على أرض مستوية. // Start with five minutes of brisk walking or easy jogging on level ground.
+s3: إنهاء الجري بمشي خفيف عدة دقائق. // Finish with a few minutes of easy walking.
+x: خطوات طويلة تهبط على الكعب أمام الجسم. // Overstriding and landing on the heel in front of the body.
+x: البدء بسرعة أعلى من المطلوب. // Starting faster than planned.
+e: walking-outdoor
+a: running-treadmill, elliptical-trainer
+
++ run-walk-progression | t1 | جري متدرج | Run-Walk Progression | جري ومشي;جري بالتدريج;run walk;couch to 5k
+c: conditioning
+k: compound
+v: beginner
+p: quads, calves, glutes > hamstrings, abs
+q: bodyweight
+l: time
+w: gym, outdoor
+j: knee, ankle, hip
+s: خمس دقائق مشي سريع للإحماء. // Five minutes of brisk walking to warm up.
+s: تبديل بين فترات جري خفيف وفترات مشي حسب خطة الأسبوع، بجهد يسمح بالكلام. // Alternate easy running and walking intervals per the week's plan, at an effort that lets you talk.
+s: زيادة وقت الجري وتقليل المشي أسبوعًا بعد أسبوع، وإنهاء الحصة بمشي خفيف. // Extend the running and shorten the walking week by week, and finish with easy walking.
+x: الجري بسرعة عالية تقطع النفس. // Running so fast you are out of breath.
+x: زيادة المدة بقفزات كبيرة بين الأسابيع. // Jumping the duration too much between weeks.
+b: cardio
+e: brisk-walk
+h: running-treadmill
+a: elliptical-trainer, bicycling-stationary, incline-treadmill-walk
+
++ strides | t2 | انطلاقات قصيرة | Strides | سترايدز;انطلاقات;تسارعات;accelerations;stride outs
+c: conditioning
+k: compound
+v: intermediate
+p: quads, hamstrings, calves > glutes
+q: bodyweight
+l: time
+w: gym, outdoor
+j: knee, ankle, hip
+s: بعد الجري والجسم دافئ، اختيار مسافة مستوية وآمنة. // After your run, once warm, pick a flat, safe stretch.
+s: تسارع تدريجي حتى سرعة قوية ومريحة مع خطوات خفيفة وجذع مستقيم. // Build up gradually to a fast but relaxed speed with light steps and a tall torso.
+s: التهدئة تدريجيًا ثم مشي حتى يهدأ النفس قبل الانطلاقة التالية. // Ease off gradually, then walk until your breathing settles before the next one.
+x: الانطلاق بأقصى سرعة من أول خطوة. // Sprinting flat out from the first step.
+x: أداؤها والعضلات باردة. // Doing them with cold muscles.
+b: cardio
+a: bike-sprints, sprints
+
+# rope-jumping | t1 | نط الحبل | حبل;قفز الحبل;جمب روب;jump rope;skipping
+p: calves > quads, front_delts, forearms
+q: rope
+l: time
+j: ankle, knee
+s: مسك طرفي الحبل والكوعان قريبان من الجسم والحبل خلف القدمين. // Hold the handles with elbows close to your body and the rope behind your feet.
+s: تدوير الحبل بالرسغين والقفز قفزات صغيرة على مشطي القدمين. // Turn the rope with your wrists and make small jumps on the balls of your feet.
+s: المحافظة على إيقاع ثابت والركبتان مرتخيتان. // Keep a steady rhythm with soft knees.
+x: القفز عاليًا. // Jumping too high.
+x: تدوير الحبل بالذراعين كاملتين. // Turning the rope with the whole arms.
+b: cardio
+a: jumping-jacks, high-knees
+
+# jumping-jacks | t1 | قفز فتح وضم (جمبنق جاك) | جمبنق جاك;قفز النجمة;jumping jacks;star jumps
+p: calves, quads > side_delts, abductors
+l: time
+j: ankle, knee, shoulder
+s: الوقوف والقدمان متلاصقتان والذراعان بجانب الجسم. // Stand with feet together and arms at your sides.
+s: القفز مع فتح الرجلين ورفع الذراعين فوق الرأس. // Jump while spreading your legs and raising your arms overhead.
+s: القفز للرجوع إلى وضع البداية والتكرار بإيقاع ثابت. // Jump back to the start and repeat at a steady rhythm.
+x: الهبوط القاسي على الكعبين. // Landing hard on the heels.
+x: نصف حركة بالذراعين. // Half-range arm movement.
+b: cardio
+a: rope-jumping, high-knees
+
+# high-knees | t2 | جري برفع الركبتين | هاي نيز;رفع الركب;high knees
+p: quads, hip_flexors > calves, abs
+l: time
+j: knee, ankle, hip
+s: الوقوف باستقامة والقدمان بعرض الحوض. // Stand tall with feet hip-width.
+s: الجري في المكان مع رفع كل ركبة إلى مستوى الحوض والهبوط على مشط القدم. // Run in place lifting each knee to hip height and landing on the ball of the foot.
+s: تحريك الذراعين مع الرجلين والجذع مستقيم. // Pump your arms with your legs, torso upright.
+x: الميل للخلف. // Leaning back.
+x: رفع منخفض للركبتين مع التعب. // Knees dropping low as you tire.
+b: cardio
+a: jumping-jacks, rope-jumping, mountain-climbers
+
+# burpees | t1 | بيربي | بربي;بوربي;burpee
+p: chest, quads > triceps, front_delts, abs, glutes
+l: bodyweight
+j: shoulder, wrist, knee, hip, ankle, lower_back
+s: من الوقوف، النزول ووضع اليدين على الأرض ثم إرجاع القدمين للخلف إلى وضع الضغط. // From standing, squat down, place your hands on the floor and kick your feet back to a push-up position.
+s: إنزال الصدر إلى الأرض ثم دفع الجسم للأعلى. // Lower your chest to the floor, then push back up.
+s: سحب القدمين نحو اليدين والقيام بقفزة صغيرة مع رفع الذراعين. // Jump your feet to your hands and stand up with a small jump, arms overhead.
+x: هبوط الحوض وتقويس الظهر في وضع الضغط. // Hips sagging and the back arching in the push-up position.
+x: الاستعجال ثم التوقف بدل إيقاع ثابت. // Sprinting then stopping instead of a steady rhythm.
+b: cardio
+e: step-back-burpees
+a: step-back-burpees, mountain-climbers
+
++ step-back-burpees | t2 | بيربي بدون قفزة | Step-back Burpees | بيربي خفيف;بيربي مبتدئين;no jump burpee;walk out burpee
+c: conditioning
+k: compound
+v: beginner
+p: chest, quads > triceps, front_delts, abs, glutes
+q: bodyweight
+l: bodyweight
+j: shoulder, wrist, knee, hip, lower_back
+s: من الوقوف، النزول ووضع اليدين على الأرض ثم إرجاع قدم بعد قدم إلى وضع البلانك. // From standing, squat down, place your hands on the floor and step one foot back at a time to a plank.
+s: الثبات لحظة والجسم مستقيم (مع ضغطة اختيارية). // Hold for a moment with a straight body (push-up optional).
+s: تقديم قدم بعد قدم نحو اليدين ثم الوقوف باستقامة دون قفز. // Step your feet back in one at a time and stand tall without jumping.
+x: هبوط الحوض في وضع البلانك. // Hips sagging in the plank.
+x: تدوير الظهر عند القيام. // Rounding the back when standing up.
+b: cardio
+h: burpees
+a: burpees, mountain-climbers
+
+# battling-ropes | t2 | حبال المعركة | حبال القتال;باتل روب;حبال;battle ropes;battling ropes
+c: conditioning
+p: front_delts, forearms > abs, lats, quads
+q: rope
+l: time
+w: gym
+j: shoulder, lower_back
+s: مسك طرف حبل في كل يد والوقوف في نصف سكوات والظهر مستقيم. // Hold one rope end in each hand and stand in a half squat with a flat back.
+s: رفع وإنزال الذراعين بالتبادل بسرعة لصنع أمواج تصل لنهاية الحبل. // Raise and lower your arms alternately and fast to send waves to the end of the rope.
+s: المحافظة على الإيقاع ونصف السكوات للمدة المحددة. // Keep the rhythm and the half squat for the set time.
+x: الوقوف باستقامة والحركة من الذراعين فقط. // Standing upright and moving only the arms.
+x: تدوير الظهر. // Rounding the back.
+b: cardio
+a: skierg-intervals, sled-pull-rope
+
+# sled-push | t2 | دفع الزلاجة | سليد;برولر;دفع السليد;sled push;prowler push
+c: conditioning
+p: quads, glutes > calves, triceps, front_delts
+q: sled
+l: distance
+v: beginner
+w: gym, outdoor
+j: knee, hip, ankle
+s: تحميل الزلاجة ومسك القائمين بذراعين ممدودتين والجسم مائل للأمام والظهر مستقيم. // Load the sled, hold the uprights with arms extended, body leaning forward and back flat.
+s: دفع الأرض بخطوات قصيرة وقوية على مقدمة القدم. // Drive the floor with short, powerful steps on the balls of your feet.
+s: الاستمرار دون توقف حتى نهاية المسافة. // Keep going without stopping to the end of the distance.
+x: رفع الحوض وتدوير الظهر. // Hips rising and the back rounding.
+x: خطوات طويلة بطيئة. // Long, slow strides.
+b: cardio
+a: incline-treadmill-walk, sled-pull-rope, dumbbell-walking-lunge
+
++ sled-pull-rope | t2 | سحب الزلاجة بالحبل | Sled Pull (Rope) | سحب السليد;سليد بالحبل;rope sled pull;hand over hand sled pull
+c: conditioning
+k: compound
+v: beginner
+p: lats, biceps, upper_back > forearms, hamstrings, glutes
+q: sled, rope
+l: distance
+w: gym, outdoor
+j: lower_back, shoulder, elbow
+s: ربط الحبل بالزلاجة ومدّه كاملًا، ثم الوقوف في نصف سكوات والقدمان ثابتتان والظهر مستقيم. // Attach the rope to the sled and lay it out fully, then stand in a half squat with feet planted and back flat.
+s: سحب الحبل يدًا بعد يد نحو الحوض دون أن يرتفع الجسم. // Pull the rope hand over hand toward your hips without standing up.
+s: الاستمرار حتى تصل الزلاجة إلى القدمين. // Continue until the sled reaches your feet.
+x: تدوير الظهر والسحب بأسفل الظهر. // Rounding the back and pulling with the lower back.
+x: الوقوف باستقامة فتسحبك الزلاجة للأمام. // Standing upright so the sled pulls you forward.
+b: cardio
+a: battling-ropes, seated-cable-rows
+
++ wall-balls | t2 | رمي الكرة على الحائط | Wall Balls | وول بول;كرة الحائط;wall ball shots
+c: conditioning
+k: compound
+v: beginner
+p: quads, glutes, front_delts > triceps, side_delts, abs
+q: medicine_ball
+l: dumbbell_each
+w: gym
+j: knee, hip, ankle, shoulder
+s: الوقوف أمام الحائط بذراع تقريبًا ومسك الكرة عند الصدر والقدمان بعرض الكتفين. // Stand about an arm's length from the wall, ball at your chest, feet shoulder-width.
+s: النزول في سكوات كامل والصدر مرفوع. // Drop into a full squat with your chest up.
+s: القيام بقوة ورمي الكرة للهدف بحركة واحدة، ثم استقبالها والنزول مباشرة. // Stand up hard and throw the ball to the target in one motion, then catch it and descend again.
+x: فصل السكوات عن الرمية. // Separating the squat from the throw.
+x: هبوط الكوعين وسقوط الصدر مع استقبال الكرة. // Elbows and chest dropping when catching the ball.
+b: explosive
+a: dumbbell-thruster, goblet-squat
+
++ dumbbell-thruster | t2 | سكوات بدمبل عند الصدر ثم ضغط لفوق | Dumbbell Thruster | ثرستر;ثرستر دمبل;squat to press
+c: conditioning
+k: compound
+v: beginner
+p: quads, glutes, front_delts > triceps, side_delts, abs
+q: dumbbell
+l: dumbbell_each
+j: knee, hip, ankle, shoulder
+s: الوقوف ومسك دمبلين عند الكتفين (أو دمبل واحد عند الصدر) والقدمان بعرض الكتفين. // Stand holding two dumbbells at your shoulders (or one at your chest), feet shoulder-width.
+s: النزول في سكوات كامل والصدر مرفوع. // Drop into a full squat with your chest up.
+s: القيام بقوة واستخدام الدفعة لضغط الوزن فوق الرأس، ثم إنزاله والنزول مباشرة. // Stand up hard and use the drive to press the weight overhead, then lower it and descend again.
+x: ضغط الوزن بالذراعين بعد التوقف. // Pressing with the arms after pausing.
+x: تقويس أسفل الظهر عند الضغط. // Arching the lower back on the press.
+b: explosive
+a: wall-balls, goblet-squat
+
+# sprints | t3 | عدو سريع (سبرنت) | سبرنت;عدو;sprint
+w: gym, outdoor
+p: quads, hamstrings, glutes > calves, abs
+l: distance
+v: intermediate
+j: knee, ankle, hip
+s: إحماء كامل: جري خفيف ثم انطلاقات متدرجة. // Warm up fully: easy running, then build-up strides.
+s: الانطلاق بميل للأمام ودفع قوي، ثم الاستقامة تدريجيًا والركبتان مرتفعتان. // Start with a forward lean and a hard push, then rise gradually with high knees.
+s: التهدئة تدريجيًا بعد المسافة والمشي حتى يهدأ النفس. // Slow down gradually after the distance and walk until your breathing settles.
+x: العدو بأقصى سرعة دون إحماء. // Sprinting flat out without a warm-up.
+x: شد الكتفين والوجه. // Tensing the shoulders and face.
+b: cardio
+e: strides
+a: strides, bike-sprints
+
+# walking-outdoor | t1 | مشي في الهواء الطلق | مشي برا;مشي خارجي;outdoor walk
+p: calves, quads > glutes, hamstrings
+l: time
+j: knee, ankle, hip
+i: brisk-walk
+s1: المشي بخطوة طبيعية مريحة والجذع مستقيم والنظر للأمام. // Walk with a natural, comfortable stride, torso upright, looking ahead.
+h: brisk-walk
+a: walking-treadmill, bicycling-stationary
+
++ fitness-test-walk-1600m | t3 | اختبار المشي السريع 1600 متر | 1600 m Brisk Walk Test | اختبار المشي;اختبار روكبورت;rockport walk test;one mile walk test
+c: conditioning
+k: compound
+v: beginner
+p: calves, quads > glutes, hamstrings
+q: bodyweight
+l: distance
+w: gym, outdoor
+j: knee, ankle, hip
+s: إحماء خمس دقائق بمشي عادي، ثم تجهيز المؤقت ومسار مستوٍ أو سير بميلان صفر. // Warm up with five minutes of normal walking, then set a timer and use a flat course or a treadmill at zero incline.
+s: مشي 1600 متر بأسرع ما يمكن دون جري. // Walk 1600 metres as fast as you can without running.
+s: تسجيل الوقت ونبض القلب مباشرة عند النهاية. // Record your time and heart rate right at the finish.
+x: التحول إلى هرولة. // Breaking into a jog.
+x: البدء بسرعة لا يمكن المحافظة عليها. // Starting at a pace you cannot hold.
+b: cardio
+h: fitness-test-run-2400m
+a: brisk-walk
+
++ fitness-test-run-2400m | t3 | اختبار الجري 2400 متر | 2400 m Run Test | اختبار الجري;اختبار اللياقة جري;1.5 mile run test
+c: conditioning
+k: compound
+v: intermediate
+p: quads, calves, glutes > hamstrings, abs
+q: bodyweight
+l: distance
+w: gym, outdoor
+j: knee, ankle, hip
+s: إحماء عشر دقائق: مشي سريع ثم جري خفيف. // Warm up for ten minutes: brisk walking, then easy running.
+s: جري 2400 متر بأسرع وتيرة ثابتة يمكن المحافظة عليها. // Run 2400 metres at the fastest steady pace you can hold.
+s: تسجيل الوقت، ثم مشي خمس دقائق للتهدئة. // Record your time, then walk five minutes to cool down.
+x: انطلاقة سريعة جدًا في أول 400 متر. // Going out too fast in the first 400 metres.
+x: أداء الاختبار مع ألم أو إصابة. // Testing while injured or in pain.
+b: cardio
+e: fitness-test-walk-1600m
+a: run-walk-progression
+
++ cooper-12-minute-run | t3 | اختبار كوبر (جري 12 دقيقة) | Cooper 12-Minute Run Test | كوبر;اختبار 12 دقيقة;cooper test
+c: conditioning
+k: compound
+v: intermediate
+p: quads, calves, glutes > hamstrings, abs
+q: bodyweight
+l: time
+w: gym, outdoor
+j: knee, ankle, hip
+s: إحماء عشر دقائق: مشي سريع ثم جري خفيف. // Warm up for ten minutes: brisk walking, then easy running.
+s: جري (مع مشي عند الحاجة) لمدة 12 دقيقة لقطع أكبر مسافة ممكنة. // Run (walking if needed) for 12 minutes to cover as much distance as possible.
+s: تسجيل المسافة المقطوعة، ثم مشي خمس دقائق للتهدئة. // Record the distance covered, then walk five minutes to cool down.
+x: انطلاقة أسرع من القدرة. // Starting faster than you can sustain.
+x: التوقف التام فجأة عند النهاية. // Stopping dead at the finish.
+b: cardio
+a: fitness-test-run-2400m, run-walk-progression
