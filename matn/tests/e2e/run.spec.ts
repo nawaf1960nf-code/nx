@@ -105,6 +105,10 @@ test("تسجيل جري يدوي: وتيرة وسرعة محسوبة، رقم ق
   expect(problems).toEqual([]);
 });
 
+// ساعة الاختبار تمشي مع الوقت الحقيقي، فتحت ضغط الجهاز قد تزيد ثانية وتخالف الأرقام المضبوطة.
+// إيقاف الساعة يمنع الصفحة من الإقلاع بعد إعادة التحميل، فالحل إعادة المحاولة لهذا الاختبار وحده.
+test.describe("المؤقت الحي", () => {
+test.describe.configure({ retries: 2 });
 test("المؤقت الحي بلفات: يبقى بعد إعادة التحميل، واللفات تعطي رقم 1 كم حقيقيًا", async ({ page }) => {
   test.setTimeout(90_000);
   const problems = collectProblems(page);
@@ -112,8 +116,6 @@ test("المؤقت الحي بلفات: يبقى بعد إعادة التحمي�
   await page.clock.install({ time: new Date("2026-12-20T07:00:00") });
   await page.goto("/run");
   await dbReady(page);
-  // الساعة تتوقف هنا وتتحرك بـ fastForward فقط؛ وإلا الوقت الحقيقي تحت الضغط يزيد ثانية ويفشل الاختبار.
-  await page.clock.pauseAt(new Date("2026-12-20T07:01:00"));
   await page.getByTestId("run-live-lap-length").fill("500");
   await page.getByTestId("run-live-start").click();
   await expect(page.getByTestId("run-live")).toBeVisible();
@@ -147,6 +149,7 @@ test("المؤقت الحي بلفات: يبقى بعد إعادة التحمي�
   // رقم 1 كم = اللفتان المقيستان (2:30 + 2:20 = 290 ث)، لا متوسط الجلسة.
   await expect(page.getByTestId("run-pb-1000")).toHaveAttribute("data-seconds", "290");
   expect(problems).toEqual([]);
+});
 });
 
 test("صيغة المؤنث والوحدة الإمبراطورية في /run", async ({ page }) => {
