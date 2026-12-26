@@ -112,6 +112,8 @@ test("المؤقت الحي بلفات: يبقى بعد إعادة التحمي�
   await page.clock.install({ time: new Date("2026-12-20T07:00:00") });
   await page.goto("/run");
   await dbReady(page);
+  // الساعة تتوقف هنا وتتحرك بـ fastForward فقط؛ وإلا الوقت الحقيقي تحت الضغط يزيد ثانية ويفشل الاختبار.
+  await page.clock.pauseAt(new Date("2026-12-20T07:01:00"));
   await page.getByTestId("run-live-lap-length").fill("500");
   await page.getByTestId("run-live-start").click();
   await expect(page.getByTestId("run-live")).toBeVisible();
