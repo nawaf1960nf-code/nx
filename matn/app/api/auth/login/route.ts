@@ -1,6 +1,6 @@
 import { RATE_RULES } from "@/lib/auth/rate-limit";
 import { loginSchema } from "@/lib/auth/schemas";
-import { clientIp, countFailure, fail, ok, peekLimit, rateLimited, readJson } from "@/lib/server/api";
+import { clientIp, countFailure, fail, hitLimit, ok, peekLimit, rateLimited, readJson, sharedBucketNeedsHuman } from "@/lib/server/api";
 import { captcha, publicRoute } from "@/lib/server/guards";
 import { serverEnv } from "@/lib/env/server";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -13,20 +13,31 @@ import { getServerSupabase } from "@/lib/supabase/server";
  * 1. لكل عنوان: 20 محاولة / 15 دقيقة (قبل قراءة الجسم).
  * 2. لكل زوج (إيميل + عنوان): 10 محاولات فاشلة / 15 دقيقة ثم رفض. يوقف المخمِّن من عنوانه، ولا يمس صاحب الحساب من عنوان آخر.
  * 3. لكل إيميل من كل العناوين: بعد 30 محاولة فاشلة يُطلب فحص الإنسان مع كل محاولة (لا رفض): الهجوم الموزع يتعطل وصاحب الحساب يدخل.
+ *
+ * RL-01: طلب بلا ترويسة الوسيط الموثوق يقع في عدّاد يتشاركه كل من مثله. هناك امتلاء (1) أو (2) لا يرفض أحدًا:
+ * يُطلب فحص الإنسان مع كل محاولة (الرد 429 برمز captcha_required إلى أن يُرسل رمز الفحص). زائر واحد لا يقفل الدخول على الباقين.
  */
 export function POST(request: Request) {
-  return publicRoute("auth/login", request, [{ rule: RATE_RULES.loginIp }], async () => {
+  return publicRoute("auth/login", request, [], async () => {
+    const shared = sharedBucketNeedsHuman(request);
+    const ipState = await hitLimit(RATE_RULES.loginIp, clientIp(request));
+    if (!ipState.allowed && !shared) return rateLimited(ipState);
+
     const body = await readJson(request, loginSchema);
     if ("response" in body) return body.response;
     const { email, password, turnstileToken } = body.data;
     const pair = `${email}\n${clientIp(request)}`;
 
     const pairState = await peekLimit(RATE_RULES.loginPairFail, pair);
-    if (!pairState.allowed) return rateLimited(pairState);
+    if (!pairState.allowed && !shared) return rateLimited(pairState);
+    const sharedFull = shared && (!ipState.allowed || !pairState.allowed);
 
     const emailState = await peekLimit(RATE_RULES.loginEmailFail, email);
-    if (!emailState.allowed && serverEnv().turnstileSecret) {
-      if (!turnstileToken) return fail("captcha_required", 401);
+    if (sharedFull || (!emailState.allowed && serverEnv().turnstileSecret)) {
+      if (!turnstileToken) {
+        const wait = Math.max(ipState.retryAfterSeconds, pairState.retryAfterSeconds, 1);
+        return sharedFull ? fail("captcha_required", 429, { retryAfter: wait }, { "Retry-After": String(wait) }) : fail("captcha_required", 401);
+      }
       const human = await captcha(request, turnstileToken);
       if ("response" in human) return human.response;
     }

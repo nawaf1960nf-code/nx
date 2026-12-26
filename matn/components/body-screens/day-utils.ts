@@ -3,6 +3,7 @@ import type { Level, Localized, MuscleId, Program, ProgramDay, ProgramItem, Targ
 import { WARMUP_MINUTES, itemMinutes } from "@/lib/engine";
 import type { ExerciseIndexEntry } from "@/lib/exercises";
 import { getTranslator } from "@/lib/i18n";
+import { isUsableProgram } from "@/lib/programs/stored-schema";
 
 /** بادئة معرّف البرنامج المحفوظ من شاشة الجسم (تمرين يوم واحد من اختيار المستخدم). */
 export const ADHOC_PREFIX = "adhoc-";
@@ -76,5 +77,6 @@ export function programFromDay(day: ProgramDay, level: Level): Program {
 }
 
 export function isAdhocProgram(record: UserProgram): boolean {
-  return record.program.id.startsWith(ADHOC_PREFIX) && record.program.days.length === 1;
+  // سجل وصل بشكل خاطئ (استيراد قديم أو جهاز آخر) لا يُعرض ولا يُسقط القائمة.
+  return isUsableProgram(record.program) && record.program.id.startsWith(ADHOC_PREFIX) && record.program.days.length === 1;
 }

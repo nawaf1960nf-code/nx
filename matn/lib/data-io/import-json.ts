@@ -8,6 +8,7 @@
  * - ملف من حساب آخر: كل المعرّفات تُشتق من جديد (معرّفات السيرفر فريدة بين الحسابات).
  * - المعرّف الجديد مشتق من (المستخدم + المعرّف القديم + المحتوى) فإعادة استيراد نفس الملف لا تكرر شيئًا.
  * - الإعدادات: تُستورد فقط إذا لا توجد إعدادات محفوظة؛ غير ذلك تبقى إعداداتك.
+ * - rev و baseServerRev من الملف يُهملان دائمًا (I-8): المستورَد يُرفع كسجل جديد، والتصادم مع السيرفر يظهر تعارضًا.
  * الكتابة نفسها عبر repo.importData (سجل + صندوق صادر في معاملة واحدة).
  */
 import type { Repo } from "@/lib/db";
@@ -209,7 +210,9 @@ export async function planImport(
         if (name !== "settings") plan.conflict++;
         continue;
       }
-      const rec: AnyImportRecord = { ...d.rec, id: d.newId, userId, baseServerRev: foreign || d.action === "conflict" ? null : d.rec.baseServerRev, sync: "local" };
+      // I-8: رقم النسخة ونسخة السيرفر في الملف لا يُصدَّقان أبدًا، حتى لملفنا نحن: السجل يدخل كسجل جديد من هذا الجهاز
+      // (rev يبدأ من 1 وبلا أساس سيرفر)، فإن كان عند السيرفر سجل بنفس المعرّف يظهر تعارض بدل كتابة صامتة فوقه.
+      const rec: AnyImportRecord = { ...d.rec, id: d.newId, userId, rev: 0, baseServerRev: null, sync: "local" };
       for (const ref of REFS[name] ?? []) {
         const value = rec[ref.field];
         if (typeof value === "string") rec[ref.field] = remap.get(`${ref.table}:${value}`) ?? value;

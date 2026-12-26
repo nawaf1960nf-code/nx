@@ -63,7 +63,7 @@ describe.skipIf(!hasPg)("partner sharing", () => {
               has_function_privilege('anon', p.oid, 'execute') as anon, has_function_privilege('authenticated', p.oid, 'execute') as auth
        from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'partner\\_%' or p.proname like 'trainer\\_%')`,
     );
-    expect(rows.length).toBe(22);
+    expect(rows.length).toBe(24); // +partner_peek_invite و trainer_disable (ترحيل 000800)
     for (const r of rows) {
       expect(r.prosecdef, r.proname).toBe(true);
       expect(r.proconfig, r.proname).toContain('search_path=""');
@@ -190,7 +190,9 @@ describe.skipIf(!hasPg)("partner sharing", () => {
     const one = await invite(A, [true, true, false, false]);
     expect((await accept(B, one.code as string, [true, false, false, false])).status).toBe("ok");
     const back = await invite(B);
-    expect((await accept(A, back.code as string)).status).toBe("already_linked");
+    // الرد لا يكشف أن الرمز صحيح (I-2): «مرتبطان أصلًا» ترجع مثل الرمز الخاطئ، والرمز لا يُستهلك.
+    expect((await accept(A, back.code as string)).status).toBe("invalid");
+    expect((await db.admin.query("select used_at from public.partner_invites where inviter = $1 and used_at is null and revoked_at is null", [B])).rows.length).toBe(1);
 
     await db.admin.query("update public.profiles set disabled_at = now() where id = $1", [B]);
     expect(await db.denied(B, "select public.partner_overview(0)")).toBe(DENIED);

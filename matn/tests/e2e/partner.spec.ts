@@ -77,6 +77,22 @@ test.describe("partner between two browsers", () => {
     /* نورة تقبل بالرمز، ولا تشارك شيئًا من عندها. */
     await noura.goto("/partner");
     await noura.getByTestId("partner-accept-code").fill(code!.toLowerCase().replace(/(.{4})/g, "$1 ").trim());
+    // قبل القبول: من صاحبة الدعوة (الاسم الأول فقط) وما ستشاركه. لا رابط بعد، والرمز لم يُستهلك.
+    await noura.getByTestId("partner-accept-check").click();
+    const peek = noura.getByTestId("partner-accept-peek");
+    await expect(peek).toBeVisible();
+    await expect(noura.getByTestId("partner-accept-name")).toHaveText("سارة");
+    await expect(peek).not.toContainText("القحطاني");
+    await expect(noura.getByTestId("partner-accept-their-shares")).toContainText("سلسلة أيام التمرين");
+    expect(await p8Table(noura, "partner_links")).toHaveLength(0);
+    await expect(peek).not.toContainText(MASCULINE);
+    await shots(noura, SHOTS, "partner-accept-peek", info.project.name);
+    await checkNarrow(noura, "/partner peek");
+    // التراجع لا يربط ولا يستهلك الرمز.
+    await noura.getByTestId("partner-accept-cancel").click();
+    expect(await p8Table(noura, "partner_links")).toHaveLength(0);
+    await noura.getByTestId("partner-accept-check").click();
+    await expect(peek).toBeVisible();
     await noura.getByTestId("partner-accept-submit").click();
     const link = noura.getByTestId("partner-link");
     await expect(link).toHaveCount(1);
@@ -101,7 +117,7 @@ test.describe("partner between two browsers", () => {
     const other = await signIn(otherCtx, P8_USERS.other, { ip: `10.${net}.0.3` });
     await other.goto("/partner");
     await other.getByTestId("partner-accept-code").fill(code!);
-    await other.getByTestId("partner-accept-submit").click();
+    await other.getByTestId("partner-accept-check").click();
     await expect(other.getByRole("alert").first()).toBeVisible();
     await expect(other.getByTestId("partner-link")).toHaveCount(0);
     expectNoSecrets(await apiText(other, "/api/partner?offset=0"), "third party");
@@ -113,7 +129,7 @@ test.describe("partner between two browsers", () => {
     await sara.getByTestId("partner-invite-revoke").click();
     await expect(sara.getByTestId("partner-invite-row")).toHaveCount(0);
     await other.getByTestId("partner-accept-code").fill(revoked!);
-    await other.getByTestId("partner-accept-submit").click();
+    await other.getByTestId("partner-accept-check").click();
     await expect(other.getByRole("alert").first()).toBeVisible();
     await expect(other.getByTestId("partner-link")).toHaveCount(0);
 

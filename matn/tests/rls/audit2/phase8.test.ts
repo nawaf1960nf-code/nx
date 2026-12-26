@@ -185,9 +185,9 @@ describe.skipIf(!hasPg)("audit2: phase 8 database", () => {
     await db.admin.query("delete from private.invite_attempts");
   });
 
-  // ---------- findings (current behaviour) ----------
+  // ---------- findings: fixed by migration 000800, each proof inverted to assert the secure behaviour ----------
 
-  it("[OPEN P8-01] the trainer receives the client's WHOLE stored program object verbatim, including free-text fields and any extra keys the device uploaded — not just the outline the UI shows", async () => {
+  it("[FIXED P8-01] the trainer receives only an explicit outline of the program: free-text fields and any extra keys the device uploaded never leave the database", async () => {
     await db.admin.query(
       `insert into public.user_records (id, user_id, device_id, client_rev, server_rev, created_at, updated_at, server_updated_at, kind, data)
        values ($1, $2, 'dev', 1, 0, now(), now(), now(), 'userPrograms', $3)`,
@@ -195,14 +195,15 @@ describe.skipIf(!hasPg)("audit2: phase 8 database", () => {
     );
     const l = await link(T, C);
     const view = JSON.stringify(await rpc(db, T, "trainer_client_view($1)", [l]));
-    expect(view).toContain("FREE-TEXT-ITEM-NOTE");
-    expect(view).toContain("FREE-TEXT-TIP");
-    expect(view).toContain("EXTRA-KEY-FROM-DEVICE");
+    expect(view).not.toContain("FREE-TEXT-ITEM-NOTE");
+    expect(view).not.toContain("FREE-TEXT-TIP");
+    expect(view).not.toContain("EXTRA-KEY-FROM-DEVICE");
+    expect(view).toMatch(/"id": ?"mine"/);
     await rpc(db, C, "trainer_end_link($1)", [l]);
     await db.admin.query("delete from private.invite_attempts");
   });
 
-  it("[OPEN P8-02] the audit trail a client sees is a fixed window of 100 rows that the trainer can push older entries out of (comment add/delete loop), and rows have no retention floor", async () => {
+  it("[FIXED P8-02] the trainer cannot push consent/view entries out of the audit trail the client sees (comment add/delete loop): noisy events have their own capped window", async () => {
     const l = await link(T, C);
     await rpc(db, T, "trainer_client_view($1)", [l]); // 'viewed' is logged
     const mine0 = await rpc<{ events: { event: string }[] }>(db, C, "trainer_mine()");
@@ -212,39 +213,45 @@ describe.skipIf(!hasPg)("audit2: phase 8 database", () => {
       await rpc(db, T, "trainer_delete_comment($1)", [c.id]);
     }
     const mine1 = await rpc<{ events: { event: string }[] }>(db, C, "trainer_mine()");
-    expect(mine1.events.length).toBe(100);
-    expect(mine1.events.some((e) => e.event === "viewed"), "the 'viewed' and 'consented' entries are no longer visible to the client").toBe(false);
-    expect(mine1.events.some((e) => e.event === "consented")).toBe(false);
+    expect(mine1.events.filter((e) => e.event === "comment_added" || e.event === "comment_deleted").length).toBe(60);
+    expect(mine1.events.some((e) => e.event === "viewed"), "the 'viewed' and 'consented' entries stay visible to the client").toBe(true);
+    expect(mine1.events.some((e) => e.event === "consented")).toBe(true);
     await rpc(db, C, "trainer_end_link($1)", [l]);
     await db.admin.query("delete from private.invite_attempts");
   });
 
-  it("[OPEN P8-03] no database-side ceiling on rows a single account can create by calling the RPCs directly (trainer_enable, invite create/revoke loops): route rate limits do not apply to PostgREST", async () => {
+  it("[FIXED P8-03] database-side ceilings on rows a single account can create by calling the RPCs directly (trainer_enable, invite create/revoke loops), independent of route rate limits", async () => {
     const n0 = (await db.admin.query("select count(*)::int as n from public.trainer_events where trainer = $1 and event = 'trainer_enabled'", [X])).rows[0].n;
     for (let i = 0; i < 300; i++) await rpc(db, X, "trainer_enable($1)", [`Coach ${i}`]);
     const n1 = (await db.admin.query("select count(*)::int as n from public.trainer_events where trainer = $1 and event = 'trainer_enabled'", [X])).rows[0].n;
-    expect(n1 - n0).toBe(300);
+    expect(n1 - n0).toBeLessThanOrEqual(1);
+    expect((await db.admin.query("select count(*)::int as n from public.trainer_events where trainer = $1", [X])).rows[0].n).toBeLessThanOrEqual(20);
     for (let i = 0; i < 100; i++) {
       const inv = await rpc<J>(db, X, "partner_create_invite(false, false, false, false)");
-      await rpc(db, X, "partner_revoke_invite($1)", [inv.invite_id]);
+      if (inv.status === "ok") await rpc(db, X, "partner_revoke_invite($1)", [inv.invite_id]);
+      else expect(inv.status).toBe("too_many_invites");
     }
-    expect((await db.admin.query("select count(*)::int as n from public.partner_invites where inviter = $1 and revoked_at is not null", [X])).rows[0].n).toBe(100);
-    expect((await db.admin.query("select count(*)::int as n from public.partner_events where user_id = $1 and event in ('invite_created', 'invite_revoked')", [X])).rows[0].n).toBe(200);
+    expect((await db.admin.query("select count(*)::int as n from public.partner_invites where inviter = $1 and revoked_at is not null", [X])).rows[0].n).toBeLessThanOrEqual(20);
+    expect((await db.admin.query("select count(*)::int as n from public.partner_events where user_id = $1 and event in ('invite_created', 'invite_revoked')", [X])).rows[0].n).toBeLessThanOrEqual(40);
   });
 
-  it("[OPEN P8-04] a trainer can rename themselves at any time after consent (and to anything, incl. bidi/zero-width characters); the client's page then shows the new name with no event", async () => {
+  it("[FIXED P8-04] a trainer cannot rename themselves to a name with bidi/zero-width characters, and a rename after consent is logged as an event the client sees", async () => {
     const l = await link(T, C);
     const evBefore = (await rpc<{ events: unknown[] }>(db, C, "trainer_mine()")).events.length;
-    expect((await rpc<J>(db, T, "trainer_enable($1)", ["Matn Support \u202e\u200b"])).status).toBe("ok");
-    const mine = await rpc<{ links: { trainer_name: string }[]; events: unknown[] }>(db, C, "trainer_mine()");
-    expect(mine.links[0].trainer_name).toBe("Matn Support \u202e\u200b");
-    expect(mine.events.length, "no event tells the client the name changed").toBe(evBefore);
-    await rpc(db, T, "trainer_enable($1)", ["Coach T"]);
+    const nameBefore = (await rpc<{ links: { trainer_name: string }[] }>(db, C, "trainer_mine()")).links[0].trainer_name;
+    for (const bad of ["Matn Support \u202e\u200b", "Matn\u200f Support", "Matn\u200e Support", "Matn\u061c Support", "Matn\u200b Support", "Matn\u2028 Support"]) expect((await rpc<J>(db, T, "trainer_enable($1)", [bad])).status).toBe("invalid_name");
+    expect((await rpc<{ links: { trainer_name: string }[] }>(db, C, "trainer_mine()")).links[0].trainer_name).toBe(nameBefore);
+    expect((await rpc<J>(db, T, "trainer_enable($1)", ["Matn Support"])).status).toBe("ok");
+    const mine = await rpc<{ links: { trainer_name: string }[]; events: { event: string; by: string; details: { from?: string; to?: string } }[] }>(db, C, "trainer_mine()");
+    expect(mine.links[0].trainer_name).toBe("Matn Support");
+    expect(mine.events.length, "an event tells the client the name changed").toBe(evBefore + 1);
+    expect(mine.events[0]).toMatchObject({ event: "trainer_renamed", by: "trainer", details: { from: nameBefore, to: "Matn Support" } });
+    await rpc(db, T, "trainer_enable($1)", [nameBefore]);
     await rpc(db, C, "trainer_end_link($1)", [l]);
     await db.admin.query("delete from private.invite_attempts");
   });
 
-  it("[OPEN P8-05] the partner chooses the time-zone offset used for the other side's 'trained today' flag, so one consented boolean becomes a ~26-hour sliding probe of when the session happened", async () => {
+  it("[FIXED P8-05] the offset a partner sends has no effect on the other side's 'trained today' flag (it is computed in the data owner's own time zone), so the boolean cannot be swept into a time probe", async () => {
     const Y = await db.createUser("y@example.com", { meta: { full_name: "Y" } });
     await seedSession(db, Y, 60, { hoursAgo: 20 });
     const inv = await rpc<J>(db, Y, "partner_create_invite(true, false, false, false)");
@@ -255,18 +262,20 @@ describe.skipIf(!hasPg)("audit2: phase 8 database", () => {
       const o = await rpc<{ links: { theirs: { today_done?: boolean } }[] }>(db, X, "partner_overview($1)", [off]);
       seen.add(o.links[0].theirs.today_done === true);
     }
-    expect([...seen].sort()).toEqual([false, true]);
+    expect(seen.size).toBe(1);
     await rpc(db, X, "partner_end_link($1)", [acc.link_id]);
   });
 
-  it("[OPEN P8-06] a client disabled by the owner (disabled_at) stays fully readable by trainer and partner; only the disabled account itself is locked out", async () => {
+  it("[FIXED P8-06] while a client is disabled by the owner (disabled_at) the trainer's access to that client is suspended; it resumes when the account is re-enabled", async () => {
     const l = await link(T, C);
     await db.admin.query("update public.profiles set disabled_at = now() where id = $1", [C]);
     expect(await db.denied(C, "select public.trainer_mine()")).toBe("42501"); // she can no longer revoke
+    expect((await rpc<J>(db, T, "trainer_client_view($1)", [l])).status).toBe("not_found");
+    expect(((await rpc<{ clients: unknown[] }>(db, T, "trainer_state()")).clients).length).toBe(0);
+    await db.admin.query("update public.profiles set disabled_at = null where id = $1", [C]);
     const view = await rpc<J>(db, T, "trainer_client_view($1)", [l]);
     expect(view.status).toBe("ok");
     expect((view.sessions as unknown[]).length).toBeGreaterThan(0);
-    await db.admin.query("update public.profiles set disabled_at = null where id = $1", [C]);
     await rpc(db, C, "trainer_end_link($1)", [l]);
   });
 });

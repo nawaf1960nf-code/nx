@@ -6,7 +6,7 @@ import { useState } from "react";
 import { InviteCodeCard, LoadError, Section } from "@/components/partner/parts";
 import { useRemote, type Remote } from "@/components/partner/use-remote";
 import { PageHeader } from "@/components/shell/page-header";
-import { Button, EmptyState, Input, Skeleton, Tag } from "@/components/ui";
+import { Button, Dialog, EmptyState, Input, Skeleton, Tag, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n/react";
 import { hoursLeft } from "@/lib/partner";
 import { adherence, type TrainerState } from "@/lib/trainer";
@@ -45,6 +45,19 @@ function Dashboard({ state, remote, onOpen }: { state: Extract<TrainerState, { i
   const now = useNow(false);
   const [fresh, setFresh] = useState<{ code: string; expiresAt: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
+  const [confirmOff, setConfirmOff] = useState(false);
+  const [turningOff, setTurningOff] = useState(false);
+  const suspended = state.suspended_clients ?? 0;
+
+  const disable = async () => {
+    setTurningOff(true);
+    const res = await act("/api/trainer", "DELETE", { confirm: true });
+    setTurningOff(false);
+    setConfirmOff(false);
+    if (res) toast.show({ tone: "success", message: t("trainer.disable.done") });
+    await remote.reload();
+  };
 
   const create = async () => {
     setBusy(true);
@@ -96,6 +109,11 @@ function Dashboard({ state, remote, onOpen }: { state: Extract<TrainerState, { i
             })}
           </ul>
         )}
+        {suspended > 0 && (
+          <p className="mt-3 text-sm text-muted" data-testid="trainer-clients-suspended" data-count={suspended}>
+            {t("trainer.clients.suspended")} <bdi dir="ltr">{num(suspended)}</bdi>
+          </p>
+        )}
       </Section>
       <Section id="invite" title={t("trainer.invite.title")} hint={t("trainer.invite.hint")}>
         {fresh ? (
@@ -117,6 +135,28 @@ function Dashboard({ state, remote, onOpen }: { state: Extract<TrainerState, { i
             ))}
           </ul>
         )}
+      </Section>
+      <Section id="disable" title={t("trainer.disable.action")}>
+        <Button variant="secondary" size="md" onClick={() => setConfirmOff(true)} data-testid="trainer-disable">
+          {t("trainer.disable.action")}
+        </Button>
+        <Dialog
+          open={confirmOff}
+          onClose={() => setConfirmOff(false)}
+          title={t("trainer.disable.title")}
+          description={t("trainer.disable.body")}
+          alert
+          actions={
+            <>
+              <Button variant="secondary" onClick={() => setConfirmOff(false)}>
+                {t("action.cancel")}
+              </Button>
+              <Button variant="danger" loading={turningOff} onClick={() => void disable()} data-testid="trainer-disable-confirm">
+                {t("trainer.disable.action")}
+              </Button>
+            </>
+          }
+        />
       </Section>
     </>
   );

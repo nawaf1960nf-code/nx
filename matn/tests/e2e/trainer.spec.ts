@@ -11,25 +11,40 @@ mkdirSync(SHOTS, { recursive: true });
 
 const apiText = async (page: Page, url: string) => JSON.stringify(await (await page.request.get(url)).json());
 
-// نفس البرنامج المزروع لسارة على السيرفر، كما هو محفوظ على جهازها.
+// برنامج سارة كما هو محفوظ على جهازها: برنامج كامل الشكل (القارئ يتجاهل البرنامج الناقص منذ إصلاح D-01)،
+// بنفس معرّفات الأيام والبنود المزروعة لها على السيرفر، ومعه حقول نصية لا يجوز أن تصل للمدرب.
 const PROGRAM = {
   id: "e2e-prog",
-  daysPerWeek: 3,
+  version: 1,
   title: { ar: "برنامج سارة", en: "Sara's program" },
+  summary: { ar: "SECRET-SUMMARY ملخص خاص", en: "" },
+  audience: "any",
+  goal: "general",
+  level: "beginner",
+  place: "gym",
+  weeks: 4,
+  daysPerWeek: 3,
+  phases: [],
   days: [
     {
       id: "day-a",
       name: { ar: "اليوم أ", en: "Day A" },
+      focus: [],
+      estMinutes: 45,
       blocks: [
         {
+          id: "b1",
+          type: "straight",
           items: [
-            { id: "it-bench", exerciseId: "barbell-bench-press-medium-grip", sets: 3, target: { kind: "reps", min: 6, max: 8 } },
-            { id: "it-squat", exerciseId: "barbell-squat", sets: 3, target: { kind: "reps", min: 5, max: 5 } },
+            { id: "it-bench", exerciseId: "barbell-bench-press-medium-grip", sets: 3, target: { kind: "reps", min: 6, max: 8 }, restSec: 120, alternativeIds: [], note: { ar: "SECRET-ITEM-NOTE كتفي يؤلمني", en: "" } },
+            { id: "it-squat", exerciseId: "barbell-squat", sets: 3, target: { kind: "reps", min: 5, max: 5 }, restSec: 150, alternativeIds: [] },
           ],
         },
       ],
     },
   ],
+  defaultWeek: ["day-a", null, "day-a", null, "day-a", null, null],
+  source: "user",
 };
 
 test.describe("human trainer", () => {
@@ -124,6 +139,10 @@ test.describe("human trainer", () => {
     let view = await apiText(coach, `/api/trainer/client?link=${linkId}`);
     expectNoSecrets(view, "client view");
     for (const word of ["body_weights", "note", "machine_label", "onboarding", "sara@matn.test", "القحطاني", "61500"]) expect(view.includes(word), word).toBe(false);
+    // البرنامج يصل كمخطط بحقول محددة فقط (P8-01): لا ملخص ولا ملاحظات بنود ولا راحة ولا أي مفتاح آخر.
+    const sent = (JSON.parse(view) as { program: { program: Record<string, unknown> } }).program.program;
+    expect(Object.keys(sent).sort()).toEqual(["days", "daysPerWeek", "id", "title"]);
+    for (const word of ["SECRET-SUMMARY", "SECRET-ITEM-NOTE", "SECRET-TIP", "SECRET-DAY-NOTE", "SECRET-EXTRA-KEY", "restSec", "alternativeIds", "summary", "extraFromDevice"]) expect(view.includes(word), word).toBe(false);
     await expect(coach.locator("main")).not.toContainText("SECRET");
     // مستخدم لم يوافق: لا يظهر، ومعرّف عشوائي = 404.
     expect((await coachCtx.request.get("/api/trainer/client?link=0e000000-0000-4000-8000-000000000009")).status()).toBe(404);
@@ -228,6 +247,79 @@ test.describe("human trainer", () => {
     await expect(coach.getByTestId("trainer-client")).toHaveCount(0);
     // البرنامج الذي قبلته يبقى عندها بعد الإلغاء.
     expect((await allRows(sara, "userPrograms")).filter((p) => p.active)).toHaveLength(1);
+
+    expect(await cspViolations(coach)).toEqual([]);
+    expect(await cspViolations(sara)).toEqual([]);
+    expect(problemsC).toEqual([]);
+    expect(problemsS).toEqual([]);
+    await Promise.all([coachCtx.close(), saraCtx.close()]);
+  });
+
+  test("المدرب يغيّر اسمه ← المتدربة ترى التغيير في سجلها؛ ثم يوقف وضع المدرب ← تنتهي المتابعة فورًا ويظهر ذلك عندها", async ({ browser }, info) => {
+    test.setTimeout(180_000);
+    const use = { ...info.project.use, baseURL: info.project.use.baseURL };
+    const net = info.project.name === "mobile" ? 23 : 24;
+    const origin = { origin: use.baseURL! };
+    const coachCtx = await browser.newContext(use);
+    const saraCtx = await browser.newContext(use);
+    const coach = await signIn(coachCtx, P8_USERS.coach, { ip: `10.${net}.0.1` });
+    await p8Reset(coach);
+    const problemsC = collectProblems(coach);
+    const sara = await signIn(saraCtx, P8_USERS.sara, { voice: "ar-f", ip: `10.${net}.0.2` });
+    const problemsS = collectProblems(sara);
+
+    await coach.goto("/trainer");
+    await coach.getByTestId("trainer-name").fill("كابتن خالد");
+    await coach.getByTestId("trainer-enable").click();
+    await coach.getByTestId("trainer-invite-create").click();
+    const code = await coach.getByTestId("invite-code").getAttribute("data-code");
+    await sara.goto("/trainer/mine");
+    await sara.getByTestId("trainer-accept-code").fill(code!);
+    await sara.getByTestId("trainer-accept-check").click();
+    await sara.getByTestId("trainer-consent-agree").click();
+    await expect(sara.getByTestId("my-trainer")).toContainText("كابتن خالد");
+
+    // تاريخ غير موجود في مشاركة الوزن = 422 (كان 502)، ولا يُحفظ شيء.
+    const linkId = (await sara.getByTestId("my-trainer").getAttribute("data-link"))!;
+    expect((await saraCtx.request.patch("/api/trainer/mine", { headers: origin, data: { linkId, shareBodyWeight: true } })).status()).toBe(200);
+    for (const date of ["2026-02-30", "2026-13-01", "0000-00-00"]) {
+      expect((await saraCtx.request.put("/api/trainer/mine", { headers: origin, data: { linkId, rows: [{ date, weightG: 61000 }] } })).status(), date).toBe(422);
+    }
+    expect(await p8Table(sara, "trainer_shared_weights")).toHaveLength(0);
+    // إيقاف وضع المدرب بلا تأكيد صريح مرفوض.
+    expect((await coachCtx.request.delete("/api/trainer", { headers: origin, data: {} })).status()).toBe(422);
+
+    // اسم بعلامة اتجاه أو محرف عديم العرض يُرفض (من المسار ومن القاعدة)، والاسم عند المتدربة لا يتغير.
+    for (const bad of ["دعم مَتن \u202e", "كابتن\u200b خالد", "كابتن\u200f خالد"]) {
+      expect((await coachCtx.request.post("/api/trainer", { headers: origin, data: { name: bad } })).status(), bad).toBe(422);
+    }
+    // تغيير عادي: يُقبل ويُسجَّل عند المتدربة بالاسمين.
+    const renamed = await coachCtx.request.post("/api/trainer", { headers: origin, data: { name: "كابتن خالد العمري" } });
+    expect((await renamed.json()).status).toBe("ok");
+    await sara.reload();
+    await expect(sara.getByTestId("my-trainer")).toContainText("كابتن خالد العمري");
+    const renameRow = sara.locator('[data-testid="my-trainer-log-row"][data-event="trainer_renamed"]');
+    await expect(renameRow).toHaveCount(1);
+    await expect(renameRow.getByTestId("my-trainer-renamed-to")).toHaveText("كابتن خالد العمري");
+    await expect(renameRow).toContainText("كابتن خالد");
+    await shots(sara, SHOTS, "trainer-mine-renamed", info.project.name);
+
+    // إيقاف وضع المدرب: تأكيد صريح، ثم تنتهي كل الروابط.
+    await coach.reload();
+    await expect(coach.getByTestId("trainer-client")).toHaveCount(1);
+    await coach.getByTestId("trainer-disable").click();
+    await expect(coach.getByTestId("trainer-disable-confirm")).toBeVisible();
+    await shots(coach, SHOTS, "trainer-disable", info.project.name);
+    await coach.getByTestId("trainer-disable-confirm").click();
+    await expect(coach.getByTestId("trainer-enable")).toBeVisible();
+    await expect(coach.getByTestId("trainer-client")).toHaveCount(0);
+    expect(await p8Table(coach, "trainer_profiles")).toHaveLength(0);
+    expect(await p8Table(coach, "trainer_invites")).toHaveLength(0);
+    expect((await p8Table(coach, "trainer_links")).every((l) => l.ended_at !== null)).toBe(true);
+    await sara.reload();
+    await expect(sara.getByTestId("my-trainer")).toHaveCount(0);
+    await expect(sara.locator('[data-testid="my-trainer-log-row"][data-event="link_ended"]')).toHaveCount(1);
+    await checkNarrow(coach, "/trainer disabled");
 
     expect(await cspViolations(coach)).toEqual([]);
     expect(await cspViolations(sara)).toEqual([]);

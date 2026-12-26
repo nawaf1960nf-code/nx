@@ -30,7 +30,7 @@ export interface ServerEnv {
   rateLimitSalt: string;
   /**
    * الترويسة التي يكتب فيها الوسيط الموثوق عنوان العميل (صغيرة الحروف)، أو null = لا ترويسة موثوقة:
-   * كل العملاء يُحسبون عنوانًا واحدًا (فشل مغلق) بدل تصديق ترويسة يكتبها العميل نفسه.
+   * كل العملاء يُحسبون عنوانًا واحدًا بدل تصديق ترويسة يكتبها العميل نفسه. في الإنتاج null يمنع التشغيل (envProblems).
    */
   trustedIpHeader: string | null;
 }
@@ -107,7 +107,8 @@ const ACCOUNT_KEYS = [...PUBLIC_KEYS, ...SERVER_KEYS] as const;
 /**
  * ما الذي يمنع التشغيل؟ يرجع أسماء المتغيرات الناقصة/غير الصالحة.
  * - لا شيء من متغيرات الحسابات موجود → وضع الضيف المحلي، لا مشكلة (في أي بيئة).
- * - بعضها موجود → في الإنتاج يجب أن تكتمل كلها (إعداد نصفي أخطر من عدمه: تسجيل بلا فحص إنسان، أو لوحة بلا مالك).
+ * - بعضها موجود → في الإنتاج يجب أن تكتمل كلها (إعداد نصفي أخطر من عدمه: تسجيل بلا فحص إنسان، أو لوحة بلا مالك)،
+ *   ومعها TRUSTED_IP_HEADER إن لم يكن النشر على فيرسل (RL-01).
  * - خارج الإنتاج: يكفي رابط سوبابيس ومفتاحه العام معًا؛ الباقي اختياري (فحص الإنسان يُخفى إن غاب مفتاحه).
  */
 export function envProblems(source: EnvSource, production: boolean): string[] {
@@ -133,6 +134,9 @@ export function envProblems(source: EnvSource, production: boolean): string[] {
     if (site && origin(site) && new URL(site).protocol !== "https:" && !/^(localhost|127\.0\.0\.1)$/.test(new URL(site).hostname)) {
       problems.add("NEXT_PUBLIC_SITE_URL");
     }
+    // RL-01: بلا ترويسة موثوقة كل الزوار عنوان واحد، وزائر واحد يستنفد حد الجميع. على فيرسل الترويسة تلقائية؛
+    // على أي استضافة أخرى يجب تسمية الترويسة التي يكتبها الوسيط (قيمة غير معروفة أو none = غير مضبوطة).
+    if (parseTrustedIpHeader(source) === null) problems.add("TRUSTED_IP_HEADER");
   } else {
     for (const key of ["NEXT_PUBLIC_SITE_URL"]) if (read(source, key) !== null) need(key, url);
   }

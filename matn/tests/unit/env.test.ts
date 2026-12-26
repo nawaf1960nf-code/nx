@@ -10,6 +10,7 @@ const FULL = {
   SUPABASE_SERVICE_ROLE_KEY: "service-test-value",
   TURNSTILE_SECRET_KEY: "turnstile-test-value",
   OWNER_EMAILS: "Owner@Example.com",
+  TRUSTED_IP_HEADER: "x-real-ip",
 };
 const without = (...keys: (keyof typeof FULL)[]) => Object.fromEntries(Object.entries(FULL).filter(([k]) => !(keys as string[]).includes(k)));
 
@@ -32,8 +33,23 @@ describe("envProblems", () => {
       "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
       "OWNER_EMAILS",
       "SUPABASE_SERVICE_ROLE_KEY",
+      "TRUSTED_IP_HEADER",
       "TURNSTILE_SECRET_KEY",
     ]);
+  });
+  it("RL-01: الإنتاج مع حسابات يتوقف بلا ترويسة عنوان موثوقة، إلا على فيرسل حيث هي تلقائية", () => {
+    const noHeader = without("TRUSTED_IP_HEADER");
+    expect(envProblems(noHeader, true)).toEqual(["TRUSTED_IP_HEADER"]);
+    expect(envProblems({ ...noHeader, VERCEL: "1" }, true)).toEqual([]);
+    // «none» وقيمة غير معروفة = غير مضبوطة، حتى على فيرسل (none هناك يطفئ الترويسة التلقائية)
+    expect(envProblems({ ...noHeader, TRUSTED_IP_HEADER: "none" }, true)).toEqual(["TRUSTED_IP_HEADER"]);
+    expect(envProblems({ ...noHeader, VERCEL: "1", TRUSTED_IP_HEADER: "none" }, true)).toEqual(["TRUSTED_IP_HEADER"]);
+    expect(envProblems({ ...noHeader, TRUSTED_IP_HEADER: "x-anything-i-like" }, true)).toEqual(["TRUSTED_IP_HEADER"]);
+    for (const h of ["x-real-ip", "X-Forwarded-For", "cf-connecting-ip", "fly-client-ip", "x-vercel-forwarded-for"]) expect(envProblems({ ...noHeader, TRUSTED_IP_HEADER: h }, true), h).toEqual([]);
+    // وضع الضيف وخارج الإنتاج لا يتأثران
+    expect(envProblems({ TRUSTED_IP_HEADER: "none" }, true)).toEqual([]);
+    expect(envProblems(noHeader, false)).toEqual([]);
+    expect(() => assertEnv(noHeader, true)).toThrow(/TRUSTED_IP_HEADER/);
   });
   it("قيم غير صالحة تُعامل كناقصة", () => {
     expect(envProblems({ ...FULL, NEXT_PUBLIC_SUPABASE_URL: "not a url" }, true)).toEqual(["NEXT_PUBLIC_SUPABASE_URL"]);

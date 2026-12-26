@@ -77,9 +77,10 @@ describe.skipIf(!hasPg)("human trainer", () => {
     const { rows } = await db.admin.query<{ f: string; src: string }>(
       `select n.nspname || '.' || p.proname as f, p.prosrc as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace
        where (n.nspname = 'public' and (p.proname like 'partner\\_%' or p.proname like 'trainer\\_%'))
-          or (n.nspname = 'private' and p.proname in ('partner_shared_view', 'done_streak', 'first_name', 'active_program', 'planned_per_week', 'trainer_link_client', 'trainer_valid_invite', 'require_user', 'invite_attempt_ok'))`,
+          or (n.nspname = 'private' and p.proname in ('partner_shared_view', 'done_streak', 'first_name', 'active_program', 'planned_per_week', 'trainer_link_client', 'trainer_valid_invite', 'require_user', 'invite_attempt_ok',
+                                                    'partner_valid_invite', 'program_outline', 'outline_item', 'is_enabled', 'user_offset', 'p8_quota_ok'))`,
     );
-    expect(rows.length).toBe(31);
+    expect(rows.length).toBe(39); // +2 عامة و+6 مساعدة (ترحيل 000800)
     for (const r of rows) {
       expect(r.src, r.f).not.toMatch(/body_metrics|cycle_logs|progress_photos|photo_shares|set_revisions|readiness|\b(w|w2|s|g)\.note\b|gym_id|machine_label|phone|birth_date|email/);
       if (/user_records/.test(r.src)) {

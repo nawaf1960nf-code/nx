@@ -45,6 +45,17 @@ export const trainer = defineMessages({
   "trainer.clients.noActivity": { ar: "لا نشاط مسجّل", en: "No activity logged" },
   "trainer.clients.adherence": { ar: "الالتزام", en: "Adherence" },
   "trainer.clients.weightShared": { ar: "يشارك وزن الجسم", en: "Shares body weight" },
+  "trainer.clients.suspended": { ar: "متدربون حساباتهم موقوفة حاليًا (لا تُعرض بياناتهم حتى تعود):", en: "Clients whose accounts are suspended right now (their data is hidden until they are back):" },
+  "trainer.disable.action": { ar: "إيقاف وضع المدرب", en: "Turn off trainer mode" },
+  "trainer.disable.title": { ar: "إيقاف وضع المدرب؟", en: "Turn off trainer mode?" },
+  "trainer.disable.body": {
+    ar: g(
+      "تنتهي متابعتك لكل المتدربين فورًا ويُسجَّل ذلك عندهم، وتُلغى دعواتك ويُحذف اسمك كمدرب. إن فعّلت الوضع لاحقًا تحتاج رمزًا جديدًا وموافقة جديدة من كل متدرب.",
+      "تنتهي متابعتك لكل المتدربين فورًا ويُسجَّل ذلك عندهم، وتُلغى دعواتك ويُحذف اسمك كمدربة. إن فعّلتِ الوضع لاحقًا تحتاجين رمزًا جديدًا وموافقة جديدة من كل متدرب.",
+    ),
+    en: "Your access to every client ends immediately and they see it in their log. Your invites are cancelled and your trainer name is deleted. If you turn the mode on again, each client needs a new code and new consent.",
+  },
+  "trainer.disable.done": { ar: "أُوقف وضع المدرب.", en: "Trainer mode is off." },
   "trainer.invite.title": { ar: "دعوة متدرب", en: "Invite a client" },
   "trainer.invite.hint": { ar: "الرمز يصلح مرة واحدة ولمدة 24 ساعة. المتدرب يرى اسمك وما ستراه قبل أن يوافق.", en: "The code works once and for 24 hours. The client sees your name and what you will see before consenting." },
 
@@ -161,6 +172,8 @@ export const trainer = defineMessages({
   "trainer.event.proposal_withdrawn": { ar: "المدرب سحب اقتراحًا", en: "The trainer withdrew a proposal" },
   "trainer.event.proposal_accepted": { ar: "قبلت اقتراحًا", en: "You accepted a proposal" },
   "trainer.event.proposal_declined": { ar: "رفضت اقتراحًا", en: "You declined a proposal" },
+  "trainer.event.trainer_renamed": { ar: "المدرب غيّر اسمه إلى", en: "The trainer changed their name to" },
+  "trainer.event.trainer_renamed.was": { ar: "كان:", en: "was:" },
   "trainer.event.link_ended": { ar: "انتهت المتابعة", en: "The link ended" },
   "trainer.event.link_ended.me": { ar: "أنهيت المتابعة", en: "You ended the link" },
   "trainer.event.link_ended.trainer": { ar: "المدرب أنهى المتابعة", en: "The trainer ended the link" },

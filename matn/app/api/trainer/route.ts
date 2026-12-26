@@ -16,3 +16,12 @@ export function POST(request: Request) {
     return rpcResponse(await supabase.rpc("trainer_enable", { p_name: body.data.name }));
   });
 }
+
+/** إيقاف وضع المدرب: كل روابطه النشطة تنتهي (ويُسجَّل ذلك عند كل عميل)، ودعواته واسمه تُحذف. */
+export function DELETE(request: Request) {
+  return userRoute("trainer", request, TRAINER_RULES.write, async ({ supabase }) => {
+    const body = await readJson(request, trainerSchemas.disable);
+    if ("response" in body) return body.response;
+    return rpcResponse(await supabase.rpc("trainer_disable"));
+  });
+}

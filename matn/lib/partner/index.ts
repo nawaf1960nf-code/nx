@@ -71,6 +71,7 @@ const id = z.uuid();
 export const partnerSchemas = {
   createInvite: z.strictObject({ shares: sharesSchema }),
   revokeInvite: z.strictObject({ inviteId: id }),
+  peek: z.strictObject({ code: inviteCodeSchema }),
   accept: z.strictObject({ code: inviteCodeSchema, shares: sharesSchema }),
   setShares: z.strictObject({ linkId: id, shares: sharesSchema }),
   endLink: z.strictObject({ linkId: id }),
@@ -118,6 +119,14 @@ export interface PartnerLink {
   partner_name: string | null;
   mine: ShareFlags;
   theirs: PartnerShared;
+  /** حساب الشريك معطَّل الآن: لا يُقرأ عنه شيء ما دام معطَّلًا (P8-06). */
+  suspended?: boolean;
+}
+/** ما ترجعه partner_peek_invite قبل القبول. */
+export interface PartnerInvitePeek {
+  status?: string;
+  inviter_name?: string | null;
+  shares?: ShareFlags;
 }
 export interface PartnerInvite {
   id: string;

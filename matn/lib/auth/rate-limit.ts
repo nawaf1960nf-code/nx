@@ -103,16 +103,33 @@ export class MemoryRateStore implements RateStore {
 }
 
 /**
+ * «العنوان» الذي يتشاركه كل طلب وصل بلا ترويسة الوسيط الموثوق. في الإنتاج الترويسة إلزامية (lib/env/schema.ts)،
+ * فلا يقع هنا إلا طلب تجاوز الوسيط؛ ومع ذلك هذا العدّاد المشترك لا يقفل الدخول ولا التسجيل على أحد:
+ * عند امتلائه يُطلب فحص الإنسان بدل الرفض (RL-01، انظر `sharedBucketPolicy`).
+ */
+export const SHARED_ADDRESS = "untrusted";
+
+/**
  * عنوان العميل من الترويسة التي يكتبها الوسيط الموثوق فقط (AUD-07). بلا ترويسة موثوقة: قيمة ثابتة،
  * فيتشارك الجميع عدّادًا واحدًا بدل أن يختار كل عميل «عنوانه» ويصفّر حدّه متى شاء.
  */
 export function clientAddress(headers: { get(name: string): string | null }, trustedHeader: string | null): string {
-  if (!trustedHeader) return "untrusted";
+  if (!trustedHeader) return SHARED_ADDRESS;
   const raw = headers.get(trustedHeader);
-  if (!raw) return "untrusted";
+  if (!raw) return SHARED_ADDRESS;
   // x-forwarded-for قد يحمل سلسلة؛ الوسيط الموثوق يكتب عنوان العميل أولًا.
   const first = raw.split(",")[0].trim();
-  return first !== "" && first.length <= 64 && /^[0-9a-fA-F:.]+$/.test(first) ? first.toLowerCase() : "untrusted";
+  return first !== "" && first.length <= 64 && /^[0-9a-fA-F:.]+$/.test(first) ? first.toLowerCase() : SHARED_ADDRESS;
+}
+
+/**
+ * ماذا يحدث حين يمتلئ عدّاد «لكل عنوان» والعنوان هو المشترك؟ (RL-01)
+ * - "refuse": العنوان حقيقي (أو لا فحص إنسان متاح): الرفض العادي.
+ * - "human": العدّاد مشترك وفحص الإنسان متاح: لا رفض؛ المسار يطلب فحص الإنسان (أو هو يطلبه أصلًا مع كل طلب).
+ * زائر واحد لا يقدر بهذا أن يقفل الباب على الباقين، ولا أن يصفّر حدّه باختيار ترويسته.
+ */
+export function sharedBucketPolicy(address: string, humanCheckAvailable: boolean): "refuse" | "human" {
+  return address === SHARED_ADDRESS && humanCheckAvailable ? "human" : "refuse";
 }
 
 /** بصمة SHA-256 للمُعرِّف (عنوان أو إيميل) مع ملح سري: القاعدة لا ترى القيمة الخام. */

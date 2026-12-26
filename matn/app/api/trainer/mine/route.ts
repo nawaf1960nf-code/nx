@@ -1,5 +1,5 @@
 import { rpcResponse } from "@/lib/partner/server";
-import { readJson } from "@/lib/server/api";
+import { fail, readJson } from "@/lib/server/api";
 import { userRoute } from "@/lib/server/guards";
 import { TRAINER_RULES, trainerSchemas } from "@/lib/trainer";
 
@@ -23,7 +23,10 @@ export function PUT(request: Request) {
     const body = await readJson(request, trainerSchemas.weights);
     if ("response" in body) return body.response;
     const rows = body.data.rows.map((r) => ({ date: r.date, weight_g: r.weightG }));
-    return rpcResponse(await supabase.rpc("trainer_share_weights", { p_link: body.data.linkId, p_rows: rows }));
+    const result = await supabase.rpc("trainer_share_weights", { p_link: body.data.linkId, p_rows: rows });
+    // مدخل رفضته القاعدة (تاريخ خارج المدى مثلًا) خطأ من الطلب لا من السيرفر: 422 لا 502.
+    if (!result.error && (result.data as { status?: unknown } | null)?.status === "invalid") return fail("validation", 422);
+    return rpcResponse(result);
   });
 }
 

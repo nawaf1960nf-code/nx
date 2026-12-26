@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { contentOf } from "@/lib/db/ids";
 import { GUEST_USER_ID } from "@/lib/db/schema";
-import { SYNC_TABLES } from "@/lib/domain/types";
+import { SYNC_TABLES, type Program } from "@/lib/domain/types";
+import { getBuiltinPrograms } from "@/lib/programs";
 import {
   applyImport,
   buildMatcher,
@@ -274,6 +275,25 @@ describe("JSON import", () => {
     return out;
   };
 
+  it("I-8: rev and baseServerRev written in the file are never trusted: every imported record starts as a fresh local edit", async () => {
+    await seed(a, GUEST_USER_ID);
+    const exported = JSON.parse(JSON.stringify(await a.repo.exportData(GUEST_USER_ID))) as { tables: Record<string, { rev: number; baseServerRev: number | null; sync: string }[]> };
+    for (const rows of Object.values(exported.tables)) for (const r of rows) Object.assign(r, { rev: 999, baseServerRev: 123456, sync: "synced" });
+    const bundle = parseImportText(JSON.stringify(exported));
+    const plan = await planImport(bundle, GUEST_USER_ID, repoLookup(b.repo));
+    const planned = SYNC_TABLES.flatMap((name) => plan.records[name]);
+    expect(planned.length).toBe(7);
+    for (const r of planned) expect([r.rev, r.baseServerRev, r.sync]).toEqual([0, null, "local"]);
+    await applyImport(b.repo, GUEST_USER_ID, bundle, "keep_both", "matn.json");
+    for (const name of SYNC_TABLES) {
+      for (const r of await b.repo.listRecords(name, GUEST_USER_ID, { includeDeleted: true })) {
+        // rev = 1 و baseServerRev = null: السيرفر يعامله كسجل جديد من هذا الجهاز؛ إن وُجد عنده سجل بنفس المعرّف فالنتيجة تعارض ظاهر لا كتابة فوقه.
+        expect([name, r.rev, r.baseServerRev, r.sync]).toEqual([name, 1, null, "local"]);
+      }
+    }
+    expect(await b.db.outbox.count()).toBe(7);
+  });
+
   it("export → import into an empty device: identical counts and values, all re-queued for upload", async () => {
     await seed(a, GUEST_USER_ID);
     const text = JSON.stringify(await a.repo.exportData(GUEST_USER_ID));
@@ -357,10 +377,10 @@ describe("JSON import", () => {
 
   it("existing settings and the active program are not replaced", async () => {
     await seed(a, USER_A);
-    await a.repo.createRecord("userPrograms", USER_A, { program: { id: "p-file", title: { ar: "أ", en: "A" }, days: [], phases: [], weeks: 8 } as never, active: true, startedOn: "2026-11-01", weekOrder: null });
+    await a.repo.createRecord("userPrograms", USER_A, { program: realProgram("p-file"), active: true, startedOn: "2026-11-01", weekOrder: null });
     const text = JSON.stringify(await a.repo.exportData(USER_A));
     await b.repo.saveSettings(USER_A, { unit: "kg" });
-    const mineProgram = await b.repo.createRecord("userPrograms", USER_A, { program: { id: "p-mine", title: { ar: "ب", en: "B" }, days: [], phases: [], weeks: 12 } as never, active: true, startedOn: "2026-12-01", weekOrder: null });
+    const mineProgram = await b.repo.createRecord("userPrograms", USER_A, { program: realProgram("p-mine"), active: true, startedOn: "2026-12-01", weekOrder: null });
     const bundle = parseImportText(text);
     const plan = await planImport(bundle, USER_A, repoLookup(b.repo), "keep_both", { activeProgramIds: [mineProgram.id] });
     expect(plan.settingsSkipped).toBe(true);
@@ -389,6 +409,9 @@ describe("JSON import", () => {
     expect(await b.db.sets.count()).toBe(2); // محذوفة ناعمًا، لا ممسوحة
     expect((await getLastImport(b.repo, GUEST_USER_ID))?.undoneAt).not.toBeNull();
   });
+
+// D-01: الاستيراد يفحص شكل البرنامج كاملًا، فالاختبار يستخدم برنامجًا حقيقيًا بمعرّف مختلف.
+const realProgram = (id: string): Program => ({ ...(JSON.parse(JSON.stringify(getBuiltinPrograms()[1])) as Program), id });
 
   describe("validation", () => {
     const base = () => ({ format: "matn-export", version: 1, schemaVersion: 1, exportedAt: "2026-12-01T00:00:00.000Z", userId: "u", tables: {} as Record<string, unknown[]> });

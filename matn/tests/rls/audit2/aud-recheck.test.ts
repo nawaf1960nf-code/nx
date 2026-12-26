@@ -139,9 +139,10 @@ describe.skipIf(!hasPg)("audit2: AUD fixes re-verified", () => {
     expect(p.birth_date).toBeNull();
   });
 
-  it("[OPEN AUD-11b] direction marks and invisible characters outside the blocked ranges are still accepted in the name (U+200F RLM, U+200E LRM, U+061C ALM, U+200B ZWSP, U+2028 LS); a missing birth date is accepted", async () => {
-    for (const ch of ["\u200f", "\u200e", "\u061c", "\u200b", "\u2028"]) expect(await code(B, "update public.profiles set full_name = $2 where id = $1", [B, `Ad${ch}min`])).toBe("ok");
-    expect(await code(B, "update public.profiles set birth_date = null where id = $1", [B])).toBe("ok");
+  it("[FIXED AUD-11b] direction marks and invisible characters are refused in the name (U+200F RLM, U+200E LRM, U+061C ALM, U+200B ZWSP, U+2028 LS); a null birth date is refused", async () => {
+    for (const ch of ["\u200f", "\u200e", "\u061c", "\u200b", "\u2028"]) expect(await code(B, "update public.profiles set full_name = $2 where id = $1", [B, `Ad${ch}min`])).toBe("23514");
+    expect(await code(B, "update public.profiles set birth_date = null where id = $1", [B])).toBe("23514");
+    expect(await code(A, "update public.profiles set birth_date = null where id = $1", [A])).toBe("23514");
     await code(B, "update public.profiles set full_name = 'B' where id = $1", [B]);
   });
 
@@ -158,18 +159,24 @@ describe.skipIf(!hasPg)("audit2: AUD fixes re-verified", () => {
     expect(res.map((r) => `${r.status}:${r.error ?? ""}`)).toEqual(["rejected:too_large", "rejected:too_large", "rejected:too_large", "rejected:too_large", "ok:"]);
   });
 
-  it("[OPEN AUD-12b] public.sync_ops is directly insertable by any signed-in user with no count ceiling and ~2.6 KB per row (only the btree key limit stops bigger ones); it is outside the 500k row quota", async () => {
-    expect(await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) values ($1, $2, 'd', 1, $3, 1)", ["z".repeat(2 * 1024 * 1024), uuid(499), B]), "multi-MB values fail only because the primary-key index cannot hold them").toBe("54000");
+  it("[FIXED AUD-12b] a direct insert into public.sync_ops is checked like sync_push writes it (known table name, device id of at most 64 characters) and counted against a per-user ceiling", async () => {
+    expect(await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) values ($1, $2, 'd', 1, $3, 1)", ["z".repeat(2 * 1024 * 1024), uuid(499), B]), "multi-MB values are refused by the row check, not by the index").toBe("23514");
     const filler = (i: number) => Array.from({ length: 1250 }, (_, k) => ((i * 7919 + k * 104729) % 36).toString(36)).join(""); // incompressible-ish
-    await db.as(B).query(
-      "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) select $1 || g, gen_random_uuid(), $2 || g, 1, $3, 1 from generate_series(1, 2000) g",
-      [filler(1), filler(2), B],
-    );
-    const size = await db.admin.query<{ n: number; bytes: string }>("select count(*)::int as n, sum(octet_length(tbl) + octet_length(device_id))::bigint as bytes from public.sync_ops where user_id = $1", [B]);
-    expect(size.rows[0].n).toBe(2000);
-    expect(Number(size.rows[0].bytes)).toBeGreaterThan(5_000_000); // 5 MB in one statement, repeatable without limit
-    const usage = await db.admin.query("select row_count from private.sync_usage where user_id = $1", [B]);
-    expect(usage.rowCount === 0 || Number(usage.rows[0].row_count) < 100, "not counted against the per-user quota").toBe(true);
+    expect(
+      await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) select $1 || g, gen_random_uuid(), $2 || g, 1, $3, 1 from generate_series(1, 2000) g", [filler(1), filler(2), B]),
+      "the 2.6 KB-per-row filler insert is refused",
+    ).toBe("23514");
+    expect(await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) select 'set_logs', gen_random_uuid(), $1, 1, $2, 1 from generate_series(1, 5) g", [filler(2), B]), "a 1250-character device id is refused").toBe("23514");
+    const count = async () => (await db.admin.query<{ n: number }>("select count(*)::int as n from public.sync_ops where user_id = $1", [B])).rows[0].n;
+    const before = await count();
+    // a well-formed row is accepted and counted; at the ceiling the next one is refused with the quota code
+    expect(await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) values ('set_logs', $1, 'd', 1, $2, 1)", [uuid(498), B])).toBe("ok");
+    const usage = await db.admin.query("select op_count from private.sync_ops_usage where user_id = $1", [B]);
+    expect(await count()).toBe(before + 1);
+    expect(Number(usage.rows[0].op_count), "counted against the per-user ceiling").toBe(before + 1);
+    await db.admin.query("update private.sync_ops_usage set op_count = 1000000 where user_id = $1", [B]);
+    expect(await code(B, "insert into public.sync_ops (tbl, record_id, device_id, client_rev, user_id, server_rev) values ('set_logs', $1, 'd', 2, $2, 1)", [uuid(498), B])).toBe("53400");
+    await db.admin.query("update private.sync_ops_usage set op_count = $2 where user_id = $1", [B, before + 1]);
   });
 
   it("AUD-14: the same record id is usable by two users; a rejection carries only a short class, never constraint names", async () => {

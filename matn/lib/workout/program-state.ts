@@ -8,6 +8,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { getRepo } from "@/lib/db";
 import type { ISODate, Program, Readiness, ReadinessLog, UserProgram, WorkoutSession } from "@/lib/domain/types";
 import { currentWeek, getProgram, weekPlan, type CurrentWeek, type WeekPlan } from "@/lib/programs";
+import { isUsableProgram } from "@/lib/programs/stored-schema";
 import { localDate } from "./dates";
 
 export interface ActiveProgram {
@@ -20,19 +21,49 @@ export function programOf(record: UserProgram): Program {
   return getProgram(record.program.id) ?? record.program;
 }
 
-/** undefined أثناء التحميل، null إذا لم يُختر برنامج. */
+/**
+ * هل برنامج هذا السجل صالح للعرض؟ (D-01) السجل قد يصل من ملف مستورد أو من جهاز آخر عبر المزامنة،
+ * والشاشات تمشي على أيامه وبنوده مباشرة: سجل بشكل خاطئ يُتجاهل هنا مرة واحدة بدل أن ترمي كل شاشة.
+ */
+export function isUsableProgramRecord(record: UserProgram): boolean {
+  const program: unknown = record.program;
+  if (program === null || typeof program !== "object") return false;
+  const id = (program as { id?: unknown }).id;
+  // برنامج مضمّن: تُعرض نسخة التطبيق لا النسخة المحفوظة.
+  if (typeof id === "string" && getProgram(id)) return true;
+  return isUsableProgram(program);
+}
+
+interface ActivePick {
+  active: UserProgram | null;
+  /** سجلات نشطة ببرنامج غير صالح: تُتجاهل وتُعرض عنها رسالة. */
+  invalid: UserProgram[];
+}
+
+function pickActive(records: readonly UserProgram[]): ActivePick {
+  const started = records.filter((r) => r.active && r.startedOn).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+  const usable = started.filter(isUsableProgramRecord);
+  return { active: usable[0] ?? null, invalid: started.filter((r) => !usable.includes(r)) };
+}
+
+/** undefined أثناء التحميل، null إذا لم يُختر برنامج (أو كان المختار غير صالح: انظر useInvalidActivePrograms). */
 export function useActiveProgram(userId: string): ActiveProgram | null | undefined {
   const records = useLiveQuery(() => getRepo().listRecords("userPrograms", userId), [userId], undefined);
   return useMemo(() => {
     if (records === undefined) return undefined;
-    const active = records.filter((r) => r.active && r.startedOn).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))[0];
+    const { active } = pickActive(records);
     return active ? { record: active, program: programOf(active) } : null;
   }, [records]);
 }
 
+/** السجلات النشطة التي تجاهلناها لأن برنامجها غير صالح. فارغة في الوضع الطبيعي. */
+export function useInvalidActivePrograms(userId: string): UserProgram[] {
+  const records = useLiveQuery(() => getRepo().listRecords("userPrograms", userId), [userId], undefined);
+  return useMemo(() => (records === undefined ? [] : pickActive(records).invalid), [records]);
+}
+
 export async function getActiveProgram(userId: string): Promise<ActiveProgram | null> {
-  const records = await getRepo().listRecords("userPrograms", userId);
-  const active = records.filter((r) => r.active && r.startedOn).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))[0];
+  const { active } = pickActive(await getRepo().listRecords("userPrograms", userId));
   return active ? { record: active, program: programOf(active) } : null;
 }
 

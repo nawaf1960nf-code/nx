@@ -38,6 +38,7 @@ export const partner = defineMessages({
   },
   "partner.theirs.title": { ar: "ما يشاركه معك", en: "What they share with you" },
   "partner.theirs.none": { ar: "لا يشارك شيئًا حاليًا.", en: "Not sharing anything right now." },
+  "partner.theirs.suspended": { ar: "حساب شريكك موقوف حاليًا، فلا يُعرض عنه شيء إلى أن يعود.", en: "Your partner’s account is suspended right now, so nothing about them is shown until it is back." },
   "partner.theirs.today.done": { ar: "تمرين اليوم: منجَز", en: "Today’s workout: done" },
   "partner.theirs.today.notYet": { ar: "تمرين اليوم: لم يُسجَّل بعد", en: "Today’s workout: not logged yet" },
   "partner.theirs.streak": { ar: "السلسلة:", en: "Streak:" },
@@ -75,6 +76,10 @@ export const partner = defineMessages({
   "partner.accept.code": { ar: "رمز الدعوة", en: "Invite code" },
   "partner.accept.shares": { ar: "ما يراه هو عنك (اختياري)", en: "What you share with them (optional)" },
   "partner.accept.submit": { ar: "قبول الدعوة", en: "Accept invite" },
+  "partner.accept.check": { ar: g("تحقّق من الرمز", "تحقّقي من الرمز"), en: "Check the code" },
+  "partner.accept.from": { ar: "دعوة من", en: "Invite from" },
+  "partner.accept.theyShare": { ar: "سيشارك معك:", en: "They will share with you:" },
+  "partner.accept.beforeYouAccept": { ar: g("تأكد أن هذا من تقصده قبل القبول.", "تأكدي أن هذا من تقصدينه قبل القبول."), en: "Make sure this is the person you mean before accepting." },
   "partner.accept.format": { ar: "الرمز 12 حرفًا ورقمًا، بلا الحروف I و O والرقمين 0 و1.", en: "The code is 12 letters and digits, without the letters I and O or the digits 0 and 1." },
   "partner.accept.done": { ar: "تم الربط.", en: "Linked." },
 
@@ -104,7 +109,7 @@ export const partner = defineMessages({
     en: "Running and walking: if location is used to measure distance, coordinates stay in the browser and are turned into a distance only; they are not stored, sent or shown on a map. Import and export run on your device and your file is not uploaded to any server.",
   },
 
-  "partner.error.invalid": { ar: "الرمز غير صالح: خاطئ أو منتهٍ أو مستعمل من قبل.", en: "The code is not valid: wrong, expired or already used." },
+  "partner.error.invalid": { ar: "الرمز غير صالح: خاطئ أو منتهٍ أو مستعمل من قبل، أو أنكما مرتبطان أصلًا.", en: "The code is not valid: wrong, expired or already used, or you two are already linked." },
   "partner.error.throttled": { ar: g("محاولات كثيرة. انتظر قليلًا ثم حاول.", "محاولات كثيرة. انتظري قليلًا ثم حاولي."), en: "Too many attempts. Wait a little, then try again." },
   "partner.error.already_linked": { ar: "أنتما مرتبطان من قبل.", en: "You two are already linked." },
   "partner.error.too_many_links": { ar: "وصلت الحد الأقصى من الروابط.", en: "The maximum number of links is reached." },

@@ -27,7 +27,7 @@ type Proposal = MyTrainerLink["proposals"][number];
 const EVENT: Record<TrainerEventName, MessageKey> = {
   consented: "trainer.event.consented", consent_changed: "trainer.event.consent_changed", weights_shared: "trainer.event.weights_shared", viewed: "trainer.event.viewed",
   comment_added: "trainer.event.comment_added", comment_deleted: "trainer.event.comment_deleted", proposal_created: "trainer.event.proposal_created",
-  proposal_withdrawn: "trainer.event.proposal_withdrawn", proposal_accepted: "trainer.event.proposal_accepted", proposal_declined: "trainer.event.proposal_declined", link_ended: "trainer.event.link_ended",
+  proposal_withdrawn: "trainer.event.proposal_withdrawn", proposal_accepted: "trainer.event.proposal_accepted", proposal_declined: "trainer.event.proposal_declined", link_ended: "trainer.event.link_ended", trainer_renamed: "trainer.event.trainer_renamed",
 };
 
 /** آخر أوزان الجسم من الجهاز (تاريخ + وزن فقط، بلا قياسات ولا ملاحظات): هذا كل ما يُرسل للمدرب. */
@@ -52,7 +52,7 @@ function ProposalCard({ proposal, userId, active, remote }: { proposal: Proposal
   const adjustments = useMemo(() => parseAdjustments(proposal.adjustments), [proposal.adjustments]);
   const base = baseProgram(proposal.base, active);
   const outline = base ? readOutline(base) : null;
-  const applied = useLiveQuery(async () => (await getRepo().listRecords("userPrograms", userId)).some((r) => r.program.id === proposalProgramId(proposal.id)), [userId, proposal.id], undefined);
+  const applied = useLiveQuery(async () => (await getRepo().listRecords("userPrograms", userId)).some((r) => (r.program as { id?: unknown } | null)?.id === proposalProgramId(proposal.id)), [userId, proposal.id], undefined);
   const preview = base && adjustments ? applyProposal(base, adjustments, { proposalId: proposal.id, title: proposal.title }) : null;
 
   /** ينشئ البرنامج الجديد محليًا ويفعّله؛ البرنامج السابق يُعطَّل ولا يُحذف. */
@@ -353,6 +353,13 @@ function Log({ events }: { events: TrainerEvent[] }) {
                     ? t(e.details.body_weight ? "trainer.event.consent_changed.on" : "trainer.event.consent_changed.off")
                     : t(EVENT[e.event])}
                 {e.event === "weights_shared" && e.details.count !== undefined && <> (<Num value={e.details.count} />)</>}
+                {e.event === "trainer_renamed" && e.details.to !== undefined && (
+                  <>
+                    {" "}
+                    <bdi data-testid="my-trainer-renamed-to">{e.details.to}</bdi>
+                    {e.details.from !== undefined && <span className="text-muted"> ({t("trainer.event.trainer_renamed.was")} <bdi>{e.details.from}</bdi>)</span>}
+                  </>
+                )}
               </span>
               <span className="block text-sm text-muted">{date(new Date(e.at), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</span>
             </li>

@@ -51,6 +51,10 @@ const meta = "device_id, client_rev, server_rev, created_at, updated_at, server_
 async function reset() {
   await db.query(`truncate ${P8_TABLES.map((t) => `public.${t}`).join(", ")}, private.invite_attempts cascade`);
   await db.query("delete from public.set_logs; delete from public.workout_sessions; delete from public.user_records; delete from public.body_metrics; delete from public.cycle_logs");
+  // «تمرّن اليوم» يُحسب بتوقيت صاحب البيانات كما أرسله جهازه (ترحيل 000800). متصفح الاختبار بتوقيت UTC: نثبّته لكل الحسابات
+  // حتى لا تتغير النتيجة حسب ساعة التشغيل. حدود اليوم (سقوف المرحلة 8) تُصفَّر مع كل إعادة.
+  await db.query("delete from private.p8_quota");
+  for (const u of Object.values(USERS)) await db.query("insert into private.user_tz (user_id, offset_min) values ($1, 0) on conflict (user_id) do update set offset_min = 0", [u.id]);
   const sara = USERS.sara.id;
   // اليوم (قبل 25 دقيقة)، أمس ظهرًا، وقبل ثلاثة أيام ظهرًا (بتوقيت UTC، وهو توقيت متصفح الاختبار): سلسلة = يومان.
   const midnight = new Date();
@@ -78,9 +82,11 @@ async function reset() {
   }
   const program = {
     id: "e2e-prog", daysPerWeek: 3, title: { ar: "برنامج سارة", en: "Sara's program" },
+    // حقول نصية ومفاتيح زائدة كما قد يرفعها الجهاز: لا يجوز أن تصل للمدرب (P8-01).
+    summary: { ar: "SECRET-SUMMARY ملخص خاص", en: "" }, tips: [{ title: { ar: "SECRET-TIP", en: "" }, body: { ar: "SECRET-TIP", en: "" } }], extraFromDevice: { injuries: "SECRET-EXTRA-KEY" },
     days: [
-      { id: "day-a", name: { ar: "اليوم أ", en: "Day A" }, blocks: [{ items: [
-        { id: "it-bench", exerciseId: "barbell-bench-press-medium-grip", sets: 3, target: { kind: "reps", min: 6, max: 8 } },
+      { id: "day-a", name: { ar: "اليوم أ", en: "Day A" }, coachNote: { ar: "SECRET-DAY-NOTE", en: "" }, blocks: [{ items: [
+        { id: "it-bench", exerciseId: "barbell-bench-press-medium-grip", sets: 3, target: { kind: "reps", min: 6, max: 8 }, restSec: 120, alternativeIds: [], note: { ar: "SECRET-ITEM-NOTE كتفي يؤلمني", en: "" } },
         { id: "it-squat", exerciseId: "barbell-squat", sets: 3, target: { kind: "reps", min: 5, max: 5 } },
       ] }] },
     ],

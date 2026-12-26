@@ -34,4 +34,14 @@ export const program = defineMessages({
   "program.interp.confirm": { ar: "يحتاج تأكيدك", en: "Needs your confirmation" },
   "program.notActive": { ar: g("ما بدأت البرنامج بعد.", "ما بدأتي البرنامج بعد."), en: "You have not started the program yet." },
   "program.goStart": { ar: g("حدد تاريخ البداية", "حددي تاريخ البداية"), en: "Set the start date" },
+  "program.invalid.title": { ar: "برنامجك النشط غير صالح", en: "Your active program is not valid" },
+  "program.invalid.body": {
+    ar: g(
+      "البرنامج المحفوظ كبرنامجك النشط فيه بيانات ناقصة أو بشكل غير متوقع (غالبًا من ملف مستورد)، فما نقدر نعرضه. تمارينك وأوزانك المسجلة سليمة. أوقفه ثم اختر برنامجًا آخر.",
+      "البرنامج المحفوظ كبرنامجك النشط فيه بيانات ناقصة أو بشكل غير متوقع (غالبًا من ملف مستورد)، فما نقدر نعرضه. تمارينك وأوزانك المسجلة سليمة. أوقفيه ثم اختاري برنامجًا آخر.",
+    ),
+    en: "The program saved as your active program has missing or unexpected data (most likely from an imported file), so it cannot be shown. Your logged workouts and weights are intact. Stop it, then choose another program.",
+  },
+  "program.invalid.stop": { ar: g("أوقف هذا البرنامج", "أوقفي هذا البرنامج"), en: "Stop this program" },
+  "program.invalid.choose": { ar: g("اختر برنامجًا", "اختاري برنامجًا"), en: "Choose a program" },
 });

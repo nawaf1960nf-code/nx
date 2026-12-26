@@ -149,6 +149,7 @@ test.describe("audit2: phase 8 routes", () => {
       const res = await call(c, method, url, data);
       const text = await res.text();
       seen.push(text);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lint only; the proof itself is unchanged
       return { status: res.status(), body: JSON.parse(text) as Record<string, any> };
     };
     // XSS payloads in every free-text field a trainer controls

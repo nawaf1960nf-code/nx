@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useMemo, type ReactNode } from "react";
 import { AppShell, ThemeToggle, cn, type NavItem } from "@/components/ui";
+import { InvalidProgramNotice } from "@/components/program/invalid-program-notice";
 import { useT } from "@/lib/i18n/react";
 import { NAV, navEntry, type NavId } from "./nav";
 import { SyncIndicator } from "./sync-indicator";
@@ -103,6 +104,7 @@ export function AppFrame({ width = "wide", children }: AppFrameProps) {
         </>
       }
     >
+      <InvalidProgramNotice />
       {children}
     </AppShell>
   );

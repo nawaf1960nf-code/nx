@@ -8,7 +8,7 @@ import { Button, Card, Dialog, EmptyState, Input, Skeleton, useToast } from "@/c
 import { api } from "@/lib/auth/client";
 import type { MessageKey } from "@/lib/i18n";
 import { Num, useT } from "@/lib/i18n/react";
-import { codeFromHash, hoursLeft, isInviteCode, NO_SHARES, normalizeInviteCode, type PartnerEvent, type PartnerLink, type PartnerOverview, type ShareFlags } from "@/lib/partner";
+import { codeFromHash, hoursLeft, isInviteCode, NO_SHARES, normalizeInviteCode, type PartnerEvent, type PartnerInvitePeek, type PartnerLink, type PartnerOverview, type ShareFlags } from "@/lib/partner";
 import { useUnit } from "@/lib/session/settings";
 import { failMessage, InviteCodeCard, LoadError, Section, sharedList, ShareToggles, statusMessage, Weight } from "./parts";
 import { useNow } from "@/lib/workout/hooks";
@@ -29,6 +29,7 @@ function Theirs({ link }: { link: PartnerLink }) {
   const unit = useUnit();
   const library = useLibrary();
   const th = link.theirs;
+  if (link.suspended) return <p className="text-muted" data-testid="partner-theirs-suspended">{t("partner.theirs.suspended")}</p>;
   const nothing = th.today_done === undefined && th.streak === undefined && th.summary === undefined && th.prs === undefined;
   if (nothing) return <p className="text-muted" data-testid="partner-theirs-none">{t("partner.theirs.none")}</p>;
   return (
@@ -227,16 +228,32 @@ function AcceptSection({ remote }: { remote: Remote<PartnerOverview> }) {
     if (codeFromHash(window.location.hash)) window.history.replaceState(null, "", window.location.pathname);
   }, []);
 
-  const accept = async () => {
+  // الخطوة الأولى لا تربط: تعرض صاحب الدعوة وما سيشاركه، ثم يقرر المستخدم.
+  const [peek, setPeek] = useState<{ code: string; name: string | null; shares: ShareFlags } | null>(null);
+
+  const check = async () => {
     const normalized = normalizeInviteCode(code);
     if (!isInviteCode(normalized)) return setError(t("partner.accept.format"));
     setError(undefined);
     setBusy(true);
-    const res = await api<Status>("/api/partner/accept", { method: "POST", body: { code: normalized, shares } });
+    const res = await api<PartnerInvitePeek>("/api/partner/accept", { method: "PUT", body: { code: normalized } });
     setBusy(false);
     if (!res.ok) return setError(failMessage(t, res));
-    if (res.data.status !== "ok") return setError(statusMessage(t, res.data.status));
+    if (res.data.status !== "ok" || !res.data.shares) return setError(statusMessage(t, res.data.status));
+    setPeek({ code: normalized, name: res.data.inviter_name ?? null, shares: res.data.shares });
+  };
+  const accept = async () => {
+    if (!peek) return;
+    setError(undefined);
+    setBusy(true);
+    const res = await api<Status>("/api/partner/accept", { method: "POST", body: { code: peek.code, shares } });
+    setBusy(false);
+    if (!res.ok || res.data.status !== "ok") {
+      setPeek(null);
+      return setError(res.ok ? statusMessage(t, res.data.status) : failMessage(t, res));
+    }
     setCode("");
+    setPeek(null);
     setShares(NO_SHARES);
     toast.show({ tone: "success", message: t("partner.accept.done") });
     await remote.reload();
@@ -244,14 +261,36 @@ function AcceptSection({ remote }: { remote: Remote<PartnerOverview> }) {
 
   return (
     <Section id="accept" title={t("partner.accept.title")} hint={t("partner.accept.hint")}>
-      <Input label={t("partner.accept.code")} value={code} onChange={(e) => setCode(e.target.value)} dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} error={error} className="max-w-sm" data-testid="partner-accept-code" />
-      <h3 className="mt-4 text-sm font-medium text-muted">{t("partner.accept.shares")}</h3>
-      <div className="mt-2">
-        <ShareToggles value={shares} onChange={setShares} testId="partner-accept-shares" />
-      </div>
-      <Button size="lg" className="mt-3" loading={busy} onClick={() => void accept()} data-testid="partner-accept-submit">
-        {t("partner.accept.submit")}
-      </Button>
+      {peek ? (
+        <div className="rounded-xl border border-border-strong p-4" data-testid="partner-accept-peek">
+          <h3 className="font-display text-lg font-bold">
+            {t("partner.accept.from")} <bdi data-testid="partner-accept-name">{peek.name ?? t("partner.unnamed")}</bdi>
+          </h3>
+          <p className="mt-1" data-testid="partner-accept-their-shares">
+            {t("partner.accept.theyShare")} {sharedList(t, peek.shares)}
+          </p>
+          <p className="mt-1 text-sm text-muted">{t("partner.accept.beforeYouAccept")}</p>
+          <h4 className="mt-4 text-sm font-medium text-muted">{t("partner.accept.shares")}</h4>
+          <div className="mt-2">
+            <ShareToggles value={shares} onChange={setShares} testId="partner-accept-shares" />
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="lg" loading={busy} onClick={() => void accept()} data-testid="partner-accept-submit">
+              {t("partner.accept.submit")}
+            </Button>
+            <Button variant="secondary" size="lg" onClick={() => setPeek(null)} data-testid="partner-accept-cancel">
+              {t("action.cancel")}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <Input label={t("partner.accept.code")} value={code} onChange={(e) => setCode(e.target.value)} dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} error={error} className="max-w-sm" data-testid="partner-accept-code" />
+          <Button size="lg" className="mt-3" loading={busy} onClick={() => void check()} data-testid="partner-accept-check">
+            {t("partner.accept.check")}
+          </Button>
+        </>
+      )}
     </Section>
   );
 }

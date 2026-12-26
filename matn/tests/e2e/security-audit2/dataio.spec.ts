@@ -111,9 +111,9 @@ test("hostile strings from an imported file never execute where they are shown, 
   expect(problems.filter((p) => !/favicon/.test(p))).toEqual([]);
 });
 
-// [OPEN D-01] pins the CURRENT behaviour: green today, must be inverted when fixed (the import should refuse the file,
-// or the screens should fall back instead of crashing).
-test("[OPEN D-01] an imported file whose active program is malformed is accepted by the 'strict' import and then crashes Today, Program, Progress, Coach and Calendar until the import is undone", async ({ page }) => {
+// [FIXED D-01] inverted after the fix: the import refuses the file (strict program schema), so nothing is written and
+// no screen crashes. (The readers also ignore a malformed active program that arrives another way: tests/e2e/program-invalid.spec.ts.)
+test("[FIXED D-01] an imported file whose active program is malformed is refused by the import, and Today, Program, Progress, Coach and Calendar keep working", async ({ page }) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -121,9 +121,9 @@ test("[OPEN D-01] an imported file whose active program is malformed is accepted
   const program = { id: "p", title: { ar: "برنامج", en: "Program" }, weeks: 4, phases: [], days: [{ id: "d1", name: { ar: "x", en: "x" }, blocks: "not-an-array" }], defaultWeek: ["d1", null, null, null, null, null, null], daysPerWeek: 1 };
   const file = { format: "matn-export", version: 1, schemaVersion: 1, exportedAt: NOW, userId: "guest", tables: { userPrograms: [{ ...meta("dddddddd-dddd-4ddd-8ddd-dddddddddddd"), userId: "guest", baseServerRev: null, sync: "local", active: true, startedOn: "2026-12-01", weekOrder: null, program }] } };
   await pick(page, "program-from-a-friend.json", JSON.stringify(file));
-  await expect(page.getByTestId("import-json-preview"), "the preview accepts it").toBeVisible();
-  await page.getByTestId("import-json-commit").click();
-  await expect(page.getByTestId("import-json-result")).toBeVisible();
+  await expect(page.getByTestId("import-json-error"), "the file is refused").toHaveAttribute("data-code", "invalid_record");
+  await expect(page.getByTestId("import-json-preview"), "no preview, nothing to commit").toHaveCount(0);
+  expect(await allRows(page, "userPrograms"), "nothing was written").toEqual([]);
 
   const broken: string[] = [];
   for (const path of ["/", "/program", "/progress", "/coach", "/calendar"]) {
@@ -131,19 +131,8 @@ test("[OPEN D-01] an imported file whose active program is malformed is accepted
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(400);
-    if (errors.length > before && (await page.getByTestId("today").count()) === 0) broken.push(path);
+    if (errors.length > before) broken.push(path);
   }
-  expect(broken).toEqual(["/", "/program", "/progress", "/coach", "/calendar"]);
-
-  // the way out still works: undo the import
-  await page.goto("/settings/data");
-  await dbReady(page);
-  await page.getByTestId("undo-import").click();
-  await page.getByTestId("undo-import-confirm").click();
-  await page.waitForTimeout(800);
-  const before = errors.length;
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(400);
-  expect(errors.length, "Today loads again after the undo").toBe(before);
+  expect(broken).toEqual([]);
+  expect(errors).toEqual([]);
 });

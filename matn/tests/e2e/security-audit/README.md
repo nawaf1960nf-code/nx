@@ -14,10 +14,14 @@ Accounts "enabled" against the local fake Supabase (same env as tests/e2e/auth-c
     node tests/e2e/security-audit/audit-stub.mjs 54398 54397 &
     ENV="NEXT_PUBLIC_SUPABASE_URL=http://localhost:54398 NEXT_PUBLIC_SUPABASE_ANON_KEY=stub-anon-key \
          NEXT_PUBLIC_TURNSTILE_SITE_KEY=stub-site-key NEXT_PUBLIC_SITE_URL=http://localhost:3236 \
-         SUPABASE_SERVICE_ROLE_KEY=stub-service-role-key TURNSTILE_SECRET_KEY=stub-turnstile-secret OWNER_EMAILS=owner@matn.test"
+         SUPABASE_SERVICE_ROLE_KEY=stub-service-role-key TURNSTILE_SECRET_KEY=stub-turnstile-secret OWNER_EMAILS=owner@matn.test \
+         TRUSTED_IP_HEADER=x-real-ip"
     env $ENV NEXT_DIST_DIR=.next-audit-stub npm run build
     env $ENV NEXT_DIST_DIR=.next-audit-stub npx next start -p 3236
     MATN_AUDIT_STUB=1 PORT=3236 npx playwright test tests/e2e/security-audit/accounts.spec.ts
+
+`TRUSTED_IP_HEADER=x-real-ip` was added after the second audit (RL-01): a production server with accounts now refuses
+to start without a trusted address header, and without it both browser projects shared one address bucket.
 
 `audit-stub.mjs` is a front for the owner's stub that adds `/auth/v1/verify` and records `sync_push` bodies.
 It is a fake: it shows how **this site's code** behaves, not how Supabase behaves.

@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
-import { checkAll, clientAddress, MemoryRateStore, rateKey, type RateDecision, type RateRule, type RateStore } from "@/lib/auth/rate-limit";
+import { checkAll, clientAddress, MemoryRateStore, rateKey, SHARED_ADDRESS, sharedBucketPolicy, type RateDecision, type RateRule, type RateStore } from "@/lib/auth/rate-limit";
 import { fieldErrors } from "@/lib/auth/schemas";
 import { publicEnv } from "@/lib/env/public";
 import { assertServerEnv, isProduction, serverEnv } from "@/lib/env/server";
@@ -130,13 +130,27 @@ export async function readJson<S extends z.ZodType>(request: Request, schema: S)
   return { data: parsed.data };
 }
 
+let missingHeaderLogged = false;
+
 /**
  * عنوان العميل لبصمة حد المحاولات فقط (لا يُخزَّن). يُقرأ من ترويسة الوسيط الموثوق وحدها (TRUSTED_IP_HEADER،
- * أو ترويسة فيرسل تلقائيًا على فيرسل). بلا وسيط موثوق كل العملاء عنوان واحد: ترويسة يكتبها العميل لا تُصدَّق.
+ * أو ترويسة فيرسل تلقائيًا على فيرسل). بلا هذه الترويسة في الطلب: العنوان المشترك (SHARED_ADDRESS).
+ * في الإنتاج الضبط إلزامي (RL-01)؛ طلب بلا الترويسة هناك تجاوز الوسيط، أو الوسيط لا يكتبها (خطأ إعداد: يُسجَّل مرة).
  * ⚠ سلوك فيرسل (أنه يكتب هذه الترويسة فوق ما يرسله العميل) من توثيقهم ولم يُجرَّب على نشر حقيقي.
  */
 export function clientIp(request: Request): string {
-  return clientAddress(request.headers, serverEnv().trustedIpHeader);
+  const header = serverEnv().trustedIpHeader;
+  const address = clientAddress(request.headers, header);
+  if (address === SHARED_ADDRESS && header && isProduction && !missingHeaderLogged) {
+    missingHeaderLogged = true;
+    logServerError("rate-limit", "trusted_ip_header_missing_in_request");
+  }
+  return address;
+}
+
+/** هل هذا الطلب في العدّاد المشترك وفحص الإنسان متاح؟ عندها حدود «لكل عنوان» لا ترفض، والمسار يطلب فحص الإنسان (RL-01). */
+export function sharedBucketNeedsHuman(request: Request): boolean {
+  return sharedBucketPolicy(clientIp(request), Boolean(serverEnv().turnstileSecret)) === "human";
 }
 
 class PgRateStore implements RateStore {
@@ -163,13 +177,41 @@ const memoryStore = new MemoryRateStore();
 const pgStore = new PgRateStore();
 
 /**
+ * قاعدة حد: بلا subject المفتاح هو عنوان العميل. قواعد «لكل عنوان» لا تُطبَّق على العدّاد المشترك في الإنتاج (RL-01):
+ * هناك لا يوجد عنوان يُحاسَب، وأي حد عليه يعني أن زائرًا واحدًا يقفل المسار على الجميع.
+ */
+export interface LimitRule {
+  rule: RateRule;
+  subject?: string;
+}
+
+/**
+ * عدّاد واحد يُزاد ويرجع القرار بلا رد جاهز (للمسار الذي يقرر بنفسه ماذا يفعل عند الامتلاء).
+ * تعطّل القاعدة في الإنتاج = مرفوض (فشل مغلق)، مثل `limit`.
+ */
+export async function hitLimit(rule: RateRule, subject: string): Promise<RateDecision> {
+  const key = await rateKey(rule, subject, serverEnv().rateLimitSalt);
+  const local = await memoryStore.hit(key, rule);
+  if (!local.allowed || !serverEnv().serviceRoleKey) return local;
+  try {
+    return await pgStore.hit(key, rule);
+  } catch {
+    return isProduction ? { allowed: false, remaining: 0, retryAfterSeconds: 60 } : local;
+  }
+}
+
+/**
  * يطبق الحدود. المخزن: بوستجرس إذا مفتاح الخدمة موجود، وإلا الذاكرة (تشغيل محلي).
  * إذا تعطلت القاعدة: في الإنتاج نرفض (فشل مغلق) لمسارات الدخول؛ الذاكرة تبقى حاجزًا ثانيًا.
  */
-export async function limit(request: Request, rules: readonly { rule: RateRule; subject?: string }[]): Promise<NextResponse | null> {
+export async function limit(request: Request, rules: readonly LimitRule[]): Promise<NextResponse | null> {
   const salt = serverEnv().rateLimitSalt;
   const ip = clientIp(request);
-  const checks = await Promise.all(rules.map(async ({ rule, subject }) => ({ rule, key: await rateKey(rule, subject ?? ip, salt) })));
+  // RL-01: العدّاد المشترك (طلب بلا ترويسة الوسيط الموثوق) لا يُحاسَب بقواعد «لكل عنوان»: زائر واحد لا يقفل الباب على الجميع.
+  // التسجيل والاسترجاع وإعادة الإرسال تفحص الإنسان مع كل طلب، والدخول يطلبه عند الامتلاء، ورابط البريد يحمل رمزًا لا يُخمَّن.
+  const shared = sharedBucketNeedsHuman(request) || (isProduction && ip === SHARED_ADDRESS);
+  const active = rules.filter((r) => !(shared && r.subject === undefined));
+  const checks = await Promise.all(active.map(async ({ rule, subject }) => ({ rule, key: await rateKey(rule, subject ?? ip, salt) })));
   const local = await checkAll(memoryStore, checks);
   if (!local.allowed) return rateLimited(local);
   if (!serverEnv().serviceRoleKey) return null;

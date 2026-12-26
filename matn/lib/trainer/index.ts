@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { RateRule } from "@/lib/auth/rate-limit";
+import { hasInvisibleNameChars } from "@/lib/auth/schemas";
 import { inviteCodeSchema } from "@/lib/partner";
 
 /**
@@ -14,6 +15,15 @@ const text = (max: number) =>
     .max(max * 2)
     .transform((v) => v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim())
     .refine((v) => v.length >= 1 && v.length <= max, "invalid");
+
+/** تاريخ موجود فعلًا في التقويم (2026-13-45 و 2026-02-30 شكلهما صحيح وليسا تاريخين). */
+export function isCalendarDate(value: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return y >= 1900 && date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
 
 export const MAX_ADJUSTMENTS = 300;
 export const MAX_SHARED_WEIGHTS = 30;
@@ -32,7 +42,10 @@ export type Adjustment = z.infer<typeof adjustmentSchema>;
 export const proposalBaseSchema = z.string().regex(/^(current|builtin:[a-z0-9-]{1,80})$/);
 
 export const trainerSchemas = {
-  enable: z.strictObject({ name: text(60).refine((v) => v.length >= 2, "invalid") }),
+  // الاسم يراه العميل في شاشة الموافقة: نفس فلتر المحارف غير المرئية لأسماء الحسابات (P8-04)، والقاعدة تعيد الفحص.
+  enable: z.strictObject({ name: text(60).refine((v) => v.length >= 2 && !hasInvisibleNameChars(v), "invalid") }),
+  // confirm: true حرفيًا: الإيقاف ينهي كل الروابط، فلا يُنفَّذ بطلب فارغ.
+  disable: z.strictObject({ confirm: z.literal(true) }),
   revokeInvite: z.strictObject({ inviteId: id }),
   peek: z.strictObject({ code: inviteCodeSchema }),
   // consent: true حرفيًا: لا يُنشأ رابط إلا بعد شاشة الموافقة.
@@ -40,7 +53,7 @@ export const trainerSchemas = {
   consent: z.strictObject({ linkId: id, shareBodyWeight: z.boolean() }),
   weights: z.strictObject({
     linkId: id,
-    rows: z.array(z.strictObject({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), weightG: z.int().min(20_000).max(400_000) })).max(MAX_SHARED_WEIGHTS),
+    rows: z.array(z.strictObject({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isCalendarDate, "invalid"), weightG: z.int().min(20_000).max(400_000) })).max(MAX_SHARED_WEIGHTS),
   }),
   endLink: z.strictObject({ linkId: id }),
   comment: z.strictObject({ linkId: id, sessionId: id, body: text(1000) }),
@@ -79,7 +92,10 @@ export interface TrainerClientRow {
   done_7d: number;
   done_28d: number;
 }
-export type TrainerState = { is_trainer: false } | { is_trainer: true; display_name: string; invites: TrainerInvite[]; clients: TrainerClientRow[] };
+export type TrainerState =
+  | { is_trainer: false }
+  /** suspended_clients: روابط نشطة حساب صاحبها معطَّل الآن؛ لا تُعرض ولا تُقرأ بياناتها ما دام معطَّلًا (P8-06). */
+  | { is_trainer: true; display_name: string; invites: TrainerInvite[]; clients: TrainerClientRow[]; suspended_clients?: number };
 
 export interface ClientSet {
   exercise_id: string;
@@ -124,7 +140,7 @@ export interface ClientView {
   link_id: string;
   name: string | null;
   body_weight_shared: boolean;
-  /** نسخة البرنامج كما رفعها جهاز العميل: مدخل غير موثوق، يُقرأ عبر readOutline. */
+  /** مخطط البرنامج بقائمة حقول صريحة تبنيها القاعدة (private.program_outline): لا ملاحظات ولا مفاتيح أخرى. يُقرأ عبر readOutline. */
   program: { program: unknown; started_on: unknown; week_order: unknown } | null;
   planned_per_week: number | null;
   sessions: ClientSession[];
@@ -145,13 +161,13 @@ export interface MyTrainerLink {
 }
 export type TrainerEventName =
   | "consented" | "consent_changed" | "weights_shared" | "viewed" | "comment_added" | "comment_deleted"
-  | "proposal_created" | "proposal_withdrawn" | "proposal_accepted" | "proposal_declined" | "link_ended";
+  | "proposal_created" | "proposal_withdrawn" | "proposal_accepted" | "proposal_declined" | "link_ended" | "trainer_renamed";
 export interface TrainerEvent {
   event: TrainerEventName;
   at: string;
   link_id: string | null;
   by: "me" | "trainer";
-  details: { body_weight?: boolean; by?: "client" | "trainer"; count?: number };
+  details: { body_weight?: boolean; by?: "client" | "trainer"; count?: number; from?: string; to?: string };
 }
 export interface MyTrainers {
   links: MyTrainerLink[];

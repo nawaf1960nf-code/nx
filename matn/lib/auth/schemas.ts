@@ -10,12 +10,29 @@ import { normalizeSaudiPhone, toLatinDigits } from "./phone";
 
 export const NAME_MAX = 80;
 
-const control = /[\u0000-\u001f\u007f]/;
+/**
+ * محارف غير مرئية لا تُقبل في أي اسم يراه طرف آخر (AUD-11b): محارف التحكم، علامات الاتجاه (LRM/RLM/ALM والتضمين والعزل)،
+ * عديمة العرض (ZWSP/ZWNJ/ZWJ/WJ/BOM)، فواصل السطر والفقرة، حشوات هانغل، محددات التنويع، ومحارف الوسوم.
+ * نفس القائمة في القاعدة: private.name_invisible_pattern (ترحيل 20261226000800). القاعدة هي الحكم؛ هذا للرسالة الفورية.
+ */
+const INVISIBLE_NAME_CHARS =
+  /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u2028-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff9-\ufffb]|[\u{e0000}-\u{e007f}]/u;
+
+/** اسم المدرب الظاهر: غير المرئي فقط (يُعرض كنص، والأقواس الزاوية فيه نص عادي). */
+export function hasInvisibleNameChars(value: string): boolean {
+  return INVISIBLE_NAME_CHARS.test(value);
+}
+
+/** اسم الحساب: غير المرئي و < >. */
+export function hasForbiddenNameChars(value: string): boolean {
+  return INVISIBLE_NAME_CHARS.test(value) || /[<>]/.test(value);
+}
 
 export const fullNameSchema = z
   .string()
-  .transform((v) => v.normalize("NFC").replace(/\s+/g, " ").trim())
-  .pipe(z.string().min(2, "name_short").max(NAME_MAX, "name_long").refine((v) => !control.test(v) && !/[<>]/.test(v), "name_invalid"));
+  // المسافات العادية تُوحَّد؛ ما عداها من الفواصل غير المرئية يُرفض ولا يُحوَّل بصمت.
+  .transform((v) => v.normalize("NFC").replace(/[ \t\u00a0]+/g, " ").trim())
+  .pipe(z.string().min(2, "name_short").max(NAME_MAX, "name_long").refine((v) => !hasForbiddenNameChars(v), "name_invalid"));
 
 export const emailSchema = z
   .string()
@@ -132,7 +149,7 @@ export function parseYoutubeId(input: string): string | null {
 export const exerciseOverrideSchema = z.object({
   exerciseId: z.string().min(1).max(120).regex(/^[A-Za-z0-9_.:-]+$/),
   hidden: z.boolean().optional(),
-  nameAr: z.string().trim().min(1).max(120).refine((v) => !control.test(v)).optional(),
+  nameAr: z.string().trim().min(1).max(120).refine((v) => !/[\u0000-\u001f\u007f]/.test(v)).optional(),
   instructionsAr: z.string().trim().min(1).max(4000).optional(),
   // فارغ = احذف الفيديو. غير الفارغ يجب أن يكون معرّفًا أو رابط يوتيوب صالحًا.
   youtube: z.string().max(200).refine((v) => v.trim() === "" || parseYoutubeId(v) !== null, "youtube_invalid").optional(),

@@ -1,11 +1,12 @@
 /**
  * تحقق صارم من ملف التصدير قبل أن يلمس القاعدة. كل جدول له مخطط بحقوله المعروفة فقط:
  * أي حقل غير معروف يُسقط، وأي قيمة خارج نوعها أو حدّها ترفض الملف كله (لا استيراد جزئي لملف فاسد).
- * الأجزاء الحرة (البرنامج، extra، details، قبل/بعد) تمر من «JSON آمن»: عمق وحجم محدودان وبلا مفاتيح
+ * البرنامج له مخططه الكامل (lib/programs/stored-schema.ts). الأجزاء الحرة (extra، details، قبل/بعد) تمر من «JSON آمن»: عمق وحجم محدودان وبلا مفاتيح
  * __proto__ / constructor / prototype.
  */
 import { z } from "zod";
 import { SYNC_TABLES, type SyncTableName } from "@/lib/domain/types";
+import { storedProgramStrictSchema } from "@/lib/programs/stored-schema";
 
 export const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
 export const MAX_RECORDS_PER_TABLE = 200_000;
@@ -142,17 +143,11 @@ export const TABLE_SCHEMAS = {
   }),
   userPrograms: z.object({
     ...meta,
-    // البرنامج بنية عميقة يتحقق منها المحرك عند العرض؛ هنا نضمن شكله العام وحجمه وأنه JSON آمن.
-    program: z
-      .looseObject({ id: text(120).min(1), title: z.object({ ar: text(200), en: text(200) }), days: z.array(safeJson).max(60), phases: z.array(safeJson).max(60), weeks: z.number().int().min(1).max(520) })
-      .superRefine((v, ctx) => {
-        try {
-          assertSafeJson(v);
-          if (JSON.stringify(v).length > 600_000) ctx.addIssue({ code: "custom", message: "too large" });
-        } catch {
-          ctx.addIssue({ code: "custom", message: "unsafe" });
-        }
-      }),
+    // D-01: الشكل الكامل للبرنامج يُفحص هنا (مخطط صارم، بلا مفاتيح غير معروفة). الشاشات تمشي على
+    // days ← blocks ← items مباشرة، فبرنامج بشكل خاطئ لا يدخل القاعدة أصلًا.
+    program: storedProgramStrictSchema.superRefine((v, ctx) => {
+      if (JSON.stringify(v).length > 600_000) ctx.addIssue({ code: "custom", message: "too large" });
+    }),
     active: z.boolean(),
     startedOn: nullable(isoDate),
     weekOrder: nullable(z.array(nullable(text(120))).max(14)),

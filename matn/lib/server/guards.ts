@@ -5,7 +5,7 @@ import type { RateRule } from "@/lib/auth/rate-limit";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { publicEnv } from "@/lib/env/public";
 import { isProduction, serverEnv } from "@/lib/env/server";
-import { clientIp, fail, gate, limit, logServerError } from "./api";
+import { clientIp, fail, gate, limit, logServerError, type LimitRule } from "./api";
 import { getSessionContext, type SessionContext } from "./session";
 
 /**
@@ -28,7 +28,7 @@ async function guarded(route: string, fn: () => Promise<NextResponse>): Promise<
 }
 
 /** مسار عام (بلا جلسة): تسجيل، دخول، استرجاع. */
-export function publicRoute(route: string, request: Request, rules: readonly { rule: RateRule; subject?: string }[], fn: () => Promise<NextResponse>): Promise<NextResponse> {
+export function publicRoute(route: string, request: Request, rules: readonly LimitRule[], fn: () => Promise<NextResponse>): Promise<NextResponse> {
   return guarded(route, async () => {
     const blocked = gate(request) ?? (await limit(request, rules));
     return blocked ?? fn();
