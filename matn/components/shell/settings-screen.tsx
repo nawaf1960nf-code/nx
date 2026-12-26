@@ -8,6 +8,7 @@ import { OfflineLibrary } from "@/components/pwa/offline-library";
 import { Button, SegmentedControl, ThemeToggle, buttonClasses, useToast } from "@/components/ui";
 import type { Sex, Unit } from "@/lib/domain/types";
 import type { Voice } from "@/lib/i18n";
+import { accountsConfigured } from "@/lib/env/public";
 import { useT } from "@/lib/i18n/react";
 import { SHELL_EXTRA_KEY, useFigureSex, useSaveSettings, useSettings } from "@/lib/session/settings";
 import { openInstallGuide, useInstallState } from "./install-guide";
@@ -119,8 +120,34 @@ export function SettingsScreen() {
           <Link href="/calendar" className={buttonClasses({ variant: "secondary", size: "md" })}>
             {t("calendar.title")}
           </Link>
+          <Link href="/run" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-run">
+            {t("run.nav")}
+          </Link>
         </div>
       </Section>
+
+      <Section id="data" title={t("dataio.title")}>
+        <Link href="/settings/data" className={buttonClasses({ variant: "secondary", size: "lg" })} data-testid="settings-data">
+          {t("dataio.settings.link")}
+        </Link>
+      </Section>
+
+      {/* الشريك والمدرب يحتاجان حسابات: بلا حسابات في هذا النشر لا يُرسم القسم أصلًا. */}
+      {accountsConfigured && (
+        <Section id="people" title={t("partner.settings.title")} hint={t("partner.settings.hint")}>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/partner" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-partner">
+              {t("partner.nav")}
+            </Link>
+            <Link href="/trainer/mine" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-my-trainer">
+              {t("trainer.mine.title")}
+            </Link>
+            <Link href="/trainer" className={buttonClasses({ variant: "secondary", size: "md" })} data-testid="settings-trainer">
+              {t("trainer.nav")}
+            </Link>
+          </div>
+        </Section>
+      )}
 
       <Section id="sync" title={t("settings.sync")}>
         <SyncIndicator />

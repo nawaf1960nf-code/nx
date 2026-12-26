@@ -12,6 +12,7 @@ const SECTIONS: readonly { id: string; title: MessageKey; body: readonly Message
   { id: "where", title: "privacy.where.title", body: ["privacy.where.body"] },
   { id: "who", title: "privacy.who.title", body: ["privacy.who.you", "privacy.who.owner", "privacy.who.honest"] },
   { id: "share", title: "privacy.share.title", body: ["privacy.share.body"] },
+  { id: "people", title: "partner.privacy.title", body: ["partner.privacy.partner", "partner.privacy.trainer", "partner.privacy.device"] },
   { id: "not", title: "privacy.not.title", body: ["privacy.not.body"] },
   { id: "rights", title: "privacy.rights.title", body: ["privacy.rights.body"] },
   { id: "retention", title: "privacy.retention.title", body: ["privacy.retention.body"] },

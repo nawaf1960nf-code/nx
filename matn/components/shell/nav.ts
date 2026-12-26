@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, CalendarRange, ClipboardList, History, MessageCircle, PersonStanding, Play, Settings, TrendingUp, Utensils, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarDays, CalendarRange, ClipboardList, Footprints, History, MessageCircle, PersonStanding, Play, Settings, TrendingUp, Utensils, type LucideIcon } from "lucide-react";
 import type { MessageKey } from "@/lib/i18n";
 
 /**
@@ -6,7 +6,7 @@ import type { MessageKey } from "@/lib/i18n";
  * `ready: false` = المسار غير مبني بعد، فلا يُرسم له أي رابط أو زر في أي مكان.
  * من يبني المسار يقلب `ready` إلى true هنا فقط، ويظهر في الشريط السفلي والجانبي تلقائيًا.
  */
-export type NavId = "today" | "program" | "body" | "library" | "progress" | "settings" | "workout" | "history" | "coach" | "calendar" | "nutrition";
+export type NavId = "today" | "program" | "body" | "library" | "progress" | "settings" | "workout" | "history" | "coach" | "calendar" | "nutrition" | "run";
 
 export interface NavEntry {
   id: NavId;
@@ -36,10 +36,11 @@ export const NAV: readonly NavEntry[] = [
   { id: "coach", href: "/coach", label: "nav.coach", icon: MessageCircle, ready: true, slot: "header", side: true },
   { id: "calendar", href: "/calendar", label: "calendar.title", icon: CalendarRange, ready: true, slot: "none", side: true },
   { id: "nutrition", href: "/nutrition", label: "nutrition.title", icon: Utensils, ready: true, slot: "none", side: true },
+  { id: "run", href: "/run", label: "run.nav", icon: Footprints, ready: true, slot: "none", side: true },
 ];
 
 /** مسارات جاهزة بلا مدخل تنقل خاص بها، تُجهَّز للعمل بدون نت أيضًا. */
-const EXTRA_OFFLINE_ROUTES = ["/credits", "/onboarding", "/coach/modes", "/coach/level"];
+const EXTRA_OFFLINE_ROUTES = ["/credits", "/onboarding", "/coach/modes", "/coach/level", "/settings/data"];
 
 export function navEntry(id: NavId): NavEntry {
   const entry = NAV.find((item) => item.id === id);

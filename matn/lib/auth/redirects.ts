@@ -1,5 +1,5 @@
 /** مسارات داخلية مسموح التحويل إليها بعد الدخول. أي شيء آخر يرجع للبديل (لا تحويل مفتوح لموقع خارجي). */
-const ALLOWED_PREFIXES = ["/account", "/admin", "/reset/update", "/settings", "/progress", "/program", "/library", "/body"];
+const ALLOWED_PREFIXES = ["/account", "/admin", "/reset/update", "/settings", "/progress", "/program", "/library", "/body", "/partner", "/trainer"];
 
 export function safeNextPath(next: string | null | undefined, fallback: string): string {
   if (!next || next.length > 200) return fallback;

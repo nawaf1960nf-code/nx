@@ -220,18 +220,46 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
         "public.admin_set_account_disabled",
         "public.admin_stats",
         "public.open_shared_photo",
+        // المرحلة 8 (شريك التمرين): اختباراتها السلوكية في partner.test.ts
+        "public.partner_accept_invite",
+        "public.partner_create_invite",
+        "public.partner_end_link",
+        "public.partner_overview",
+        "public.partner_revoke_invite",
+        "public.partner_set_shares",
         "public.public_app_flags",
         "public.set_my_phone",
         "public.staff_list_photo_shares",
         "public.support_recipient",
         "public.sync_pull",
         "public.sync_push",
+        // المرحلة 8 (المدرب البشري): اختباراتها السلوكية في trainer.test.ts
+        "public.trainer_accept_invite",
+        "public.trainer_add_comment",
+        "public.trainer_client_view",
+        "public.trainer_create_invite",
+        "public.trainer_decide_proposal",
+        "public.trainer_delete_comment",
+        "public.trainer_enable",
+        "public.trainer_end_link",
+        "public.trainer_mine",
+        "public.trainer_peek_invite",
+        "public.trainer_propose",
+        "public.trainer_revoke_invite",
+        "public.trainer_set_consent",
+        "public.trainer_share_weights",
+        "public.trainer_state",
+        "public.trainer_withdraw_proposal",
       ]);
       const PRIVATE_TABLES = /\b(body_metrics|cycle_logs|user_records|set_logs|set_revisions|workout_sessions|progress_photos)\b/;
       // دوال تتجاوز RLS (security definer) ويحق للمالك نداؤها: يجب ألا تلمس الجداول الخاصة إلا للعدّ أو عبر مشاركة صريحة.
       const allowed: Record<string, RegExp> = {
         "public.admin_stats": /^(?:(?!select\s+(?!count\(\*\))[^;]*\bfrom\s+public\.(body_metrics|cycle_logs|user_records|progress_photos)).|\n)*$/i,
         "public.open_shared_photo": /photo_shares/, // طريق المشاركة الوحيد؛ اختباره السلوكي في rls.test.ts
+        // المرحلة 8: المدرب يرى سجل تمارين من وافق فقط (رابط نشط يخصه)، ولا قياسات ولا دورة ولا صور ولا user_records مباشرة.
+        "public.trainer_state": /^(?![\s\S]*\b(body_metrics|cycle_logs|progress_photos|user_records)\b)[\s\S]*l\.trainer = v_uid and l\.ended_at is null/,
+        "public.trainer_client_view": /^(?![\s\S]*\b(body_metrics|cycle_logs|progress_photos|user_records)\b)[\s\S]*private\.trainer_link_client\(v_uid, p_link\)/,
+        "public.trainer_add_comment": /^(?![\s\S]*\b(body_metrics|cycle_logs|progress_photos|user_records)\b)[\s\S]*private\.trainer_link_client\(v_uid, p_link\)/,
       };
       for (const r of rows.filter((x) => x.definer)) {
         if (!PRIVATE_TABLES.test(r.src)) continue;

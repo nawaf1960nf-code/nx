@@ -11,7 +11,7 @@ import { SESSION_COOKIE_OPTIONS } from "./lib/supabase/cookie-options";
  * 2. /api: نفس الأصل فقط (لا CORS مفتوح).
  * 3. كل صفحة: ترويسة X-Robots-Tag تمنع الفهرسة ما لم يفتحها المالك (الافتراضي مغلق).
  * 4. /library/<id>: دائمًا من الهيكل المبني (لا صفحات تُولَّد وقت التشغيل بلا بصمات CSP).
- * 5. /account و/reset/update: تحتاج جلسة يتحقق منها خادم سوبابيس. /admin: تحتاج المالك؛ غيره يرى 404.
+ * 5. /account و/reset/update و/partner و/trainer: تحتاج جلسة يتحقق منها خادم سوبابيس. /admin: تحتاج المالك؛ غيره يرى 404.
  * هذا خط الدفاع الأول فقط: كل مسار /api يعيد الفحص بنفسه، وصلاحيات الصف في القاعدة هي الحكم الأخير.
  */
 
@@ -89,12 +89,14 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
 
   const needsOwner = under(pathname, "/admin");
-  const needsUser = needsOwner || under(pathname, "/account") || under(pathname, "/reset/update");
+  // الشريك والمدرب ميزتان لا توجدان بلا حسابات: في نشر بلا حسابات مسارهما 404 (لا تحويل لصفحة الدخول).
+  const accountsOnly = under(pathname, "/partner") || under(pathname, "/trainer");
+  const needsUser = needsOwner || accountsOnly || under(pathname, "/account") || under(pathname, "/reset/update");
   if (!needsUser) return withRobots(pathname, NextResponse.next());
 
   if (!env.accountsConfigured || !env.supabaseUrl || !env.supabaseAnonKey) {
     // لا حسابات في هذا النشر: لوحة المالك غير موجودة، وصفحة الحساب تحوّل لصفحة الدخول التي تشرح الوضع بصراحة.
-    return needsOwner ? notFound(request) : NextResponse.redirect(new URL("/login", request.url));
+    return needsOwner || accountsOnly ? notFound(request) : NextResponse.redirect(new URL("/login", request.url));
   }
 
   let response = NextResponse.next({ request });

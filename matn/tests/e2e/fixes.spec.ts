@@ -521,17 +521,17 @@ test("الشاشات الجديدة: لا تجاوز أفقي عند 320 ومع 
 
 /* ---------- عامل الخدمة ---------- */
 
-test("عامل الخدمة v4: الصفحات الجديدة و/onboarding تعمل بدون نت", async ({ page, context }) => {
+test("عامل الخدمة v5: الصفحات الجديدة و/onboarding تعمل بدون نت", async ({ page, context }) => {
   test.setTimeout(120_000);
   await quiet(page);
   await page.goto("/");
   await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.getRegistration())?.active));
   const sw = await (await page.request.get("/sw.js")).text();
-  expect(sw).toContain('VERSION = "v4"');
+  expect(sw).toContain('VERSION = "v5"');
   // ينتظر تجهيز الصفحات في الخلفية.
-  await expect.poll(async () => page.evaluate(async () => (await caches.keys()).filter((k) => k.includes("v4")).length), { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect.poll(async () => page.evaluate(async () => (await caches.keys()).filter((k) => k.includes("v5")).length), { timeout: 30_000 }).toBeGreaterThan(0);
   await page.waitForTimeout(8000);
-  expect(await page.evaluate(async () => (await caches.keys()).some((k) => /v3/.test(k)))).toBe(false);
+  expect(await page.evaluate(async () => (await caches.keys()).some((k) => /v[34]/.test(k)))).toBe(false);
 
   await context.setOffline(true);
   for (const [route, id] of [

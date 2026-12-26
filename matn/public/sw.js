@@ -9,7 +9,7 @@
  *   لا يوجد حدث push: ما عندنا خادم إشعارات.
  * أسماء المخازن والنسخة لازم تطابق components/pwa/cache-names.ts.
  */
-const VERSION = "v4";
+const VERSION = "v5";
 const PAGES = `matn-pages-${VERSION}`;
 const ASSETS = `matn-assets-${VERSION}`;
 const MEDIA = `matn-media-${VERSION}`;

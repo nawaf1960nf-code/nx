@@ -18,11 +18,15 @@ import { auth } from "./auth";
 import { account } from "./account";
 import { admin } from "./admin";
 import { privacy } from "./privacy";
+import { run } from "./run";
+import { dataio } from "./dataio";
+import { partner } from "./partner";
+import { trainer } from "./trainer";
 
 /**
  * القاموس الكامل. كل ميزة تضيف ملفها هنا؛ تكرار مفتاح بين ملفين خطأ يكشفه الاختبار.
  */
-export const messages = { ...common, ...today, ...shell, ...library, ...bodyScreen, ...settings, ...workout, ...program, ...history, ...progress, ...onboarding, ...body, ...coach, ...nutrition, ...calendar, ...modes, ...auth, ...account, ...admin, ...privacy } as const;
-export const messageModules = { common, today, shell, library, bodyScreen, settings, workout, program, history, progress, onboarding, body, coach, nutrition, calendar, modes, auth, account, admin, privacy } as const;
+export const messages = { ...common, ...today, ...shell, ...library, ...bodyScreen, ...settings, ...workout, ...program, ...history, ...progress, ...onboarding, ...body, ...coach, ...nutrition, ...calendar, ...modes, ...auth, ...account, ...admin, ...privacy, ...run, ...dataio, ...partner, ...trainer } as const;
+export const messageModules = { common, today, shell, library, bodyScreen, settings, workout, program, history, progress, onboarding, body, coach, nutrition, calendar, modes, auth, account, admin, privacy, run, dataio, partner, trainer } as const;
 
 export type MessageKey = keyof typeof messages;
