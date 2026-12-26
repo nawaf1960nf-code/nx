@@ -229,4 +229,16 @@ describe("safeNextPath", () => {
   it.each([[null], [undefined], [""], ["//evil.example"], ["https://evil.example"], ["/\\evil.example"], ["/unknown"], ["/accountx"], ["javascript:alert(1)"], ["/account\n/x"], [`/account?${"a".repeat(300)}`], ["/login?next=https://evil.example"]])("يرفض %j", (next) => {
     expect(safeNextPath(next, "/fallback")).toBe("/fallback");
   });
+  it("يطبّع المسار قبل الحكم عليه: الخروج من المسار المسموح بـ .. (صريحة أو مرمَّزة) مرفوض", () => {
+    for (const next of ["/account/../login", "/account/%2e%2e/login", "/account/..%2flogin", "/account/%2E%2E%2Flogin", "/settings/../login", "/account//evil.example", "/account/%5cevil", "/account/%00", "/%61dmin/../x"]) {
+      expect(safeNextPath(next, "/fallback"), next).toBe("/fallback");
+    }
+    // ما يبقى داخل المسار المسموح بعد التطبيع يُعاد مطبَّعًا.
+    expect(safeNextPath("/account/a/../b", "/x")).toBe("/account/b");
+    expect(safeNextPath("/account/./x?y=1#z", "/x")).toBe("/account/x?y=1#z");
+    expect(safeNextPath("/progress/tests", "/x")).toBe("/progress/tests");
+    // ما يطبَّع إلى مسار آخر مسموح يُعاد بصيغته المطبَّعة (لا بالنص الأصلي).
+    expect(safeNextPath("/settings/../../", "/x")).toBe("/");
+    expect(safeNextPath("/?next=1", "/fallback")).toBe("/fallback");
+  });
 });

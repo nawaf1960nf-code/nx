@@ -31,6 +31,12 @@ describe("CSP", () => {
     expect(prod["connect-src"]).toEqual(["'self'", "blob:", "data:", "https://abc.supabase.co", "wss://abc.supabase.co"]);
     expect(cspDirectives({})["connect-src"]).toEqual(["'self'", "blob:", "data:"]);
   });
+  it("لا سماح لنطاقات لا تستخدمها أي شاشة (يوتيوب): الإطارات لـ Turnstile فقط أو لا شيء (AUD-17)", () => {
+    expect(prod["frame-src"]).toEqual(["https://challenges.cloudflare.com"]);
+    expect(cspDirectives({})["frame-src"]).toEqual(["'none'"]);
+    expect(prod["img-src"]).toEqual(["'self'", "blob:", "data:", "https://abc.supabase.co"]);
+    expect(buildCsp({ supabaseOrigin: "https://abc.supabase.co", turnstile: true })).not.toMatch(/youtube|ytimg/);
+  });
   it("بلا Turnstile لا يُسمح بنطاقه", () => {
     const text = buildCsp({});
     expect(text).not.toContain("challenges.cloudflare.com");

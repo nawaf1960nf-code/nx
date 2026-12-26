@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GUEST_USER_ID } from "@/lib/db/schema";
-import { AccountSync } from "@/lib/session/account-sync";
+import { SYNC_TABLES } from "@/lib/domain/types";
+import { AccountSync, countGuestRecords, memoryGuestDecisions, type GuestDecisionStore } from "@/lib/session/account-sync";
 import { wipeLocalAccountData } from "@/lib/session/local-wipe";
 import { MemoryServer, MemoryServerTransport } from "@/lib/sync/memory-transport";
 import { fakeClock, openDevice, uniqueDbName, USER_A, USER_B, type Device } from "./sync-helpers";
@@ -16,9 +17,31 @@ function device(label: string): Device {
   return d;
 }
 
+/** كل ما يحمله السيرفر لحساب واحد. */
+const rowsOf = (userId: string) => SYNC_TABLES.flatMap((t) => server.list(t, userId));
+
+/** قرارات «بيانات الضيف» محفوظة لكل جهاز (في المتصفح: localStorage). */
+const decisionStores = new WeakMap<Device, GuestDecisionStore>();
+function decisionsOf(d: Device): GuestDecisionStore {
+  let store = decisionStores.get(d);
+  if (!store) {
+    store = memoryGuestDecisions();
+    decisionStores.set(d, store);
+  }
+  return store;
+}
+
+/** الدخول ثم اختيار «انقل بيانات هذا الجهاز» إن سُئل. يرجع عدد ما انتقل. */
+async function signInAndMove(sync: AccountSync, userId: string): Promise<{ userId: string; moved: number }> {
+  const result = await sync.signIn(userId);
+  const moved = result.pendingGuest > 0 ? await sync.resolveGuest("move") : 0;
+  return { userId: result.userId, moved };
+}
+
 function accountSync(d: Device): AccountSync {
   const s = new AccountSync({
     db: d.db,
+    decisions: decisionsOf(d),
     reownGuestData: (id) => d.repo.reownGuestData(id),
     createTransport: (userId) => new MemoryServerTransport(server, userId),
     autoStart: false, // لا مؤقتات ولا مستمعات متصفح في الاختبار؛ نستدعي syncNow صراحة
@@ -58,7 +81,7 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
     const { session, sets } = await guestWorkout(phone);
     const sync = accountSync(phone);
 
-    const result = await sync.signIn(USER_A);
+    const result = await signInAndMove(sync, USER_A);
     expect(result.userId).toBe(USER_A);
     expect(result.moved).toBeGreaterThanOrEqual(4); // جلسة + 3 مجموعات (+ إعدادات إن وُجدت)
     expect(sync.userId).toBe(USER_A);
@@ -82,7 +105,7 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
     // جهاز ثانٍ بنفس الحساب يستلم نفس السجلات بالضبط
     const laptop = device("laptop");
     const sync2 = accountSync(laptop);
-    await sync2.signIn(USER_A);
+    await signInAndMove(sync2, USER_A);
     await sync2.syncNow();
     expect(await laptop.db.sessions.count()).toBe(1);
     const pulled = await laptop.db.sets.where("userId").equals(USER_A).toArray();
@@ -95,21 +118,21 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
     const phone = device("phone");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    await sync.signIn(USER_A);
-    expect((await sync.signIn(USER_A)).moved).toBe(0);
+    await signInAndMove(sync, USER_A);
+    expect((await signInAndMove(sync, USER_A)).moved).toBe(0);
     await sync.syncNow();
     await sync.syncNow();
 
     // «تحديث الصفحة»: كائن جديد على نفس القاعدة
     const again = accountSync(phone);
-    expect((await again.signIn(USER_A)).moved).toBe(0);
+    expect((await signInAndMove(again, USER_A)).moved).toBe(0);
     await again.syncNow();
     expect(await phone.db.sets.count()).toBe(3);
     expect(await phone.db.sessions.count()).toBe(1);
 
     const laptop = device("laptop");
     const sync2 = accountSync(laptop);
-    await sync2.signIn(USER_A);
+    await signInAndMove(sync2, USER_A);
     await sync2.syncNow();
     expect(await laptop.db.sets.count()).toBe(3);
     expect(await laptop.db.sessions.count()).toBe(1);
@@ -119,7 +142,7 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
     const phone = device("phone");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    const [a, b] = await Promise.all([sync.signIn(USER_A), sync.signIn(USER_A)]);
+    const [a, b] = await Promise.all([signInAndMove(sync, USER_A), signInAndMove(sync, USER_A)]);
     expect(a.moved + b.moved).toBe(a.moved > 0 ? a.moved : b.moved);
     expect(Math.min(a.moved, b.moved)).toBe(0);
     expect(await phone.db.sets.count()).toBe(3);
@@ -131,13 +154,14 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
     let offline = true;
     const sync = new AccountSync({
       db: phone.db,
+      decisions: decisionsOf(phone),
       reownGuestData: (id) => phone.repo.reownGuestData(id),
       createTransport: (userId) => new MemoryServerTransport(server, userId, { nextFault: () => (offline ? "drop_before" : "none") }),
       autoStart: false,
       engineOptions: { now: clock.now, random: () => 0.5, backoff: { baseMs: 1, maxMs: 1 } },
     });
     syncs.push(sync);
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.syncNow();
     expect(await phone.db.sets.count()).toBe(3);
     expect((await phone.repo.getSyncStatus(USER_A)).pending).toBeGreaterThanOrEqual(4);
@@ -149,12 +173,81 @@ describe("أول دخول: بيانات الضيف تنتقل للحساب وت�
   });
 });
 
+describe("AUD-01: بيانات الضيف لا تنتقل إلا بقرار صريح", () => {
+  it("الدخول وحده لا ينقل ولا يرفع شيئًا: المزامنة لا تبدأ حتى يختار صاحب الجهاز", async () => {
+    const phone = device("phone");
+    await guestWorkout(phone);
+    const sync = accountSync(phone);
+    const result = await sync.signIn(USER_A);
+    expect(result.pendingGuest).toBeGreaterThanOrEqual(4);
+    expect(sync.syncing).toBe(false);
+    expect(await sync.syncNow()).toBeNull();
+    // لا شيء تغيّر محليًا ولا شيء وصل السيرفر.
+    expect(await phone.db.sets.where("userId").equals(GUEST_USER_ID).count()).toBe(3);
+    expect(await phone.db.sets.where("userId").equals(USER_A).count()).toBe(0);
+    expect(await phone.db.outbox.where("userId").equals(USER_A).count()).toBe(0);
+    expect(rowsOf(USER_A)).toHaveLength(0);
+    // تحديث الصفحة قبل القرار: السؤال يُعاد، ولا شيء ينتقل.
+    const again = accountSync(phone);
+    expect((await again.signIn(USER_A)).pendingGuest).toBe(result.pendingGuest);
+    expect(await phone.db.sets.where("userId").equals(USER_A).count()).toBe(0);
+  });
+
+  it("«أبقها على الجهاز فقط»: تبقى للضيف، لا تُرفع، ويُتذكر القرار لهذا الحساب على هذا الجهاز", async () => {
+    const phone = device("phone");
+    await guestWorkout(phone);
+    const sync = accountSync(phone);
+    const pending = (await sync.signIn(USER_A)).pendingGuest;
+    expect(await sync.resolveGuest("keep")).toBe(0);
+    expect(sync.syncing).toBe(true);
+    await sync.syncNow();
+    expect(await phone.db.sets.where("userId").equals(GUEST_USER_ID).count()).toBe(3);
+    expect(rowsOf(USER_A)).toHaveLength(0);
+    // دخول لاحق بنفس الحساب: لا سؤال، ولا نقل، والعدد الباقي معروف للواجهة.
+    await sync.signOut();
+    const later = await accountSync(phone).signIn(USER_A);
+    expect(later).toMatchObject({ pendingGuest: 0, keptGuest: pending });
+    expect(await countGuestRecords(phone.db)).toBe(pending);
+    // ويقدر ينقلها لاحقًا من صفحة الحساب.
+    const third = accountSync(phone);
+    await third.signIn(USER_A);
+    expect(await third.resolveGuest("move")).toBe(pending);
+    await third.syncNow();
+    expect(await countGuestRecords(phone.db)).toBe(0);
+    expect(rowsOf(USER_A).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("جهاز مشترك: بيانات شخص آخر كضيف لا تدخل حساب من سجّل دخوله بعده، حتى لو سبق أن اختار النقل", async () => {
+    const shared = device("shared");
+    const sync = accountSync(shared);
+    // (أ) استخدم الجهاز كضيف ثم نقل بياناته لحسابه وخرج.
+    await guestWorkout(shared);
+    await signInAndMove(sync, USER_A);
+    await sync.syncNow();
+    await sync.signOut();
+    // شخص آخر يستخدم الجهاز كضيف.
+    const stranger = await guestWorkout(shared);
+    // (أ) يدخل من جديد: قراره السابق «انقل» لا يُطبَّق على بيانات جديدة: يُسأل مرة أخرى.
+    const again = await sync.signIn(USER_A);
+    expect(again.pendingGuest).toBeGreaterThanOrEqual(4);
+    expect((await shared.db.sessions.get(stranger.session.id))?.userId).toBe(GUEST_USER_ID);
+    await sync.resolveGuest("keep");
+    await sync.syncNow();
+    expect((await shared.db.sessions.get(stranger.session.id))?.userId).toBe(GUEST_USER_ID);
+    expect(rowsOf(USER_A).some((r) => r.id === stranger.session.id)).toBe(false);
+    // حساب (ب) على نفس الجهاز له قراره الخاص: يُسأل هو أيضًا.
+    await sync.signOut();
+    expect((await sync.signIn(USER_B)).pendingGuest).toBeGreaterThanOrEqual(4);
+    expect(rowsOf(USER_B)).toHaveLength(0);
+  });
+});
+
 describe("الخروج", () => {
   it("يوقف المزامنة ويبقي نسخة الجهاز كما هي، والضيف بعده يبدأ فارغًا", async () => {
     const phone = device("phone");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.syncNow();
     await sync.signOut();
 
@@ -170,12 +263,12 @@ describe("الخروج", () => {
     const phone = device("phone");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.signOut(); // بلا أي مزامنة
     const pending = (await phone.repo.getSyncStatus(USER_A)).pending;
     expect(pending).toBeGreaterThanOrEqual(4);
 
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.syncNow();
     expect((await phone.repo.getSyncStatus(USER_A)).pending).toBe(0);
   });
@@ -184,10 +277,10 @@ describe("الخروج", () => {
     const phone = device("shared");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.signOut(); // معلّق لم يُرفع
 
-    const b = await sync.signIn(USER_B);
+    const b = await signInAndMove(sync, USER_B);
     expect(b.moved).toBe(0);
     await sync.syncNow();
     expect(await phone.db.sets.where("userId").equals(USER_B).count()).toBe(0);
@@ -196,7 +289,7 @@ describe("الخروج", () => {
     // السيرفر لا يحمل شيئًا للحساب ب
     const other = device("b-laptop");
     const syncB = accountSync(other);
-    await syncB.signIn(USER_B);
+    await signInAndMove(syncB, USER_B);
     await syncB.syncNow();
     expect(await other.db.sets.count()).toBe(0);
   });
@@ -214,7 +307,7 @@ describe("حذف الحساب: مسح نسخة الجهاز بعد تأكيد ا
     const phone = device("phone");
     await guestWorkout(phone);
     const sync = accountSync(phone);
-    await sync.signIn(USER_A);
+    await signInAndMove(sync, USER_A);
     await sync.signOut();
     // ضيف جديد بعد الخروج يسجّل شيئًا
     const guest = await guestWorkout(phone);

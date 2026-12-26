@@ -3,17 +3,50 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const PHOTO_BUCKET = "progress-photos";
 
-/** يمسح كل ملفات المستخدم من المخزن الخاص (مجلده = معرّفه). يرجع false إذا تعذّر التأكد من المسح. */
+/**
+ * يمسح كل ملفات المستخدم من المخزن الخاص (مجلده = معرّفه)، بما فيها أي مجلدات فرعية (AUD-12).
+ * يرجع false إذا تعذّر التأكد من المسح.
+ */
 export async function removeUserStorage(admin: SupabaseClient, userId: string): Promise<boolean> {
-  for (let round = 0; round < 50; round++) {
-    const { data, error } = await admin.storage.from(PHOTO_BUCKET).list(userId, { limit: 100 });
-    if (error) return false;
-    if (!data || data.length === 0) return true;
-    const paths = data.map((o) => `${userId}/${o.name}`);
-    const removed = await admin.storage.from(PHOTO_BUCKET).remove(paths);
-    if (removed.error) return false;
-  }
-  return false;
+  const bucket = admin.storage.from(PHOTO_BUCKET);
+  // عمق محدود وعدد جولات محدود: لا حلقة بلا نهاية مهما كان شكل المجلد.
+  const clear = async (prefix: string, depth: number): Promise<boolean> => {
+    for (let round = 0; round < 50; round++) {
+      const { data, error } = await bucket.list(prefix, { limit: 100 });
+      if (error) return false;
+      if (!data || data.length === 0) return true;
+      // المجلد يظهر في القائمة بلا معرّف (id = null)؛ الملف له معرّف.
+      const folders = data.filter((o) => o.id === null);
+      const files = data.filter((o) => o.id !== null);
+      if (folders.length > 0) {
+        if (depth >= 6) return false;
+        for (const f of folders) if (!(await clear(`${prefix}/${f.name}`, depth + 1))) return false;
+      }
+      if (files.length > 0) {
+        const removed = await bucket.remove(files.map((o) => `${prefix}/${o.name}`));
+        if (removed.error) return false;
+      } else if (folders.length === 0) {
+        return true;
+      }
+    }
+    return false;
+  };
+  return clear(userId, 0);
+}
+
+/**
+ * ملفات المشاركات المنتهية أو الملغاة تُمسح من المخزن ومعها سجل الصورة (AUD-10).
+ * لا مهمة مجدولة لهذا (pg_cron لا يمسح ملفات المخزن): تُستدعى عند فتح المالك قائمة المشاركات.
+ * بمفتاح الخدمة لأن صاحب الصورة قد لا يعود؛ لا تقرأ محتوى أي ملف.
+ */
+export async function purgeExpiredShareFiles(admin: SupabaseClient, limit = 100): Promise<number> {
+  const { data, error } = await admin.rpc("expired_photo_shares", { p_limit: limit });
+  if (error || !Array.isArray(data) || data.length === 0) return 0;
+  const rows = data as { photo_id: string; storage_path: string }[];
+  const removed = await admin.storage.from(PHOTO_BUCKET).remove(rows.map((r) => r.storage_path));
+  if (removed.error) return 0;
+  const gone = await admin.from("progress_photos").delete().in("id", rows.map((r) => r.photo_id));
+  return gone.error ? 0 : rows.length;
 }
 
 /**

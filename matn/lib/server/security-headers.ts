@@ -18,8 +18,8 @@ export interface CspOptions {
 }
 
 const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
-// مشغّل يوتيوب المضمَّن (شاشة التمرين والمكتبة): إطار فقط، بلا سكربت من يوتيوب في صفحتنا.
-const YOUTUBE_FRAMES = ["https://www.youtube-nocookie.com", "https://www.youtube.com"];
+// لا سماح ليوتيوب: لا توجد شاشة تعرض مشغّلًا مضمَّنًا حاليًا (المالك يحفظ معرّف الفيديو فقط).
+// عند بناء المشغّل: أضف https://www.youtube-nocookie.com إلى frame-src وhttps://i.ytimg.com إلى img-src هنا، مع اختبار.
 
 export function cspDirectives(opts: CspOptions = {}): Record<string, string[]> {
   const supabase = opts.supabaseOrigin ?? null;
@@ -35,10 +35,9 @@ export function cspDirectives(opts: CspOptions = {}): Record<string, string[]> {
   if (supabaseWs) connect.push(supabaseWs);
   if (opts.dev) connect.push("ws:");
 
-  const frame = [...YOUTUBE_FRAMES];
-  if (opts.turnstile) frame.push(TURNSTILE_ORIGIN);
+  const frame = opts.turnstile ? [TURNSTILE_ORIGIN] : ["'none'"];
 
-  const img = ["'self'", "blob:", "data:", "https://i.ytimg.com"];
+  const img = ["'self'", "blob:", "data:"];
   if (supabase) img.push(supabase);
 
   return {

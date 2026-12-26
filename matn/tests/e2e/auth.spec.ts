@@ -125,12 +125,24 @@ test.describe("API without accounts", () => {
     expect([400, 415, 503]).toContain(wrongType.status());
   });
 
-  test("auth callbacks with garbage never redirect off-site", async ({ request }) => {
-    for (const path of ["/auth/confirm?token_hash=x&type=signup&next=https://evil.example", "/auth/callback?code=x&next=//evil.example", "/auth/confirm"]) {
-      const res = await request.get(path, { maxRedirects: 0 });
-      expect([302, 303, 307, 308, 404, 503]).toContain(res.status());
-      const location = res.headers()["location"];
-      if (location) expect(new URL(location, "http://localhost").hostname, path).toBe("localhost");
+  test("auth callbacks with garbage never redirect off-site; the e-mail link page does nothing on GET", async ({ request, page }) => {
+    const res = await request.get("/auth/callback?code=x&next=//evil.example", { maxRedirects: 0 });
+    expect([302, 303, 307, 308, 404, 503]).toContain(res.status());
+    const location = res.headers()["location"];
+    if (location) expect(new URL(location, "http://localhost").hostname).toBe("localhost");
+    // /auth/confirm صفحة ثابتة (AUD-01): لا تحويل ولا تنفيذ عند الفتح، ولا تُخزَّن ولا تسرّب العنوان.
+    for (const path of ["/auth/confirm?token_hash=x&type=signup&next=https://evil.example", "/auth/confirm"]) {
+      const r = await request.get(path, { maxRedirects: 0 });
+      expect(r.status(), path).toBe(200);
+      expect(r.headers()["location"]).toBeUndefined();
+      expect(r.headers()["cache-control"]).toContain("no-store");
+      expect(r.headers()["referrer-policy"]).toBe("no-referrer");
     }
+    // بلا حسابات: الصفحة تقول إن الحسابات غير مفعّلة، والمسار نفسه لا يعمل.
+    await page.goto("/auth/confirm?token_hash=x&type=signup");
+    await expect(page.getByTestId("confirm-link-continue")).toHaveCount(0);
+    const post = await request.post("/api/auth/confirm", { data: { tokenHash: "x", type: "signup" }, headers: { origin: new URL(page.url()).origin } });
+    expect(post.status()).toBe(503);
+    expect((await request.get("/api/auth/confirm")).status()).toBe(405);
   });
 });

@@ -7,6 +7,8 @@ import { SYNC_TABLES } from "@/lib/domain/types";
 import { SyncEngine } from "@/lib/sync/engine";
 import { SupabaseTransport } from "@/lib/sync/supabase-transport";
 import { SyncNetworkError, type PushItem, type SyncTransport } from "@/lib/sync/types";
+import { encryptingRpc } from "@/lib/crypto/encrypting-rpc";
+import { createVaultKey } from "@/lib/crypto/vault";
 import { Client } from "pg";
 import { createTestDb, hasPg, type TestDb } from "./pg-helpers";
 
@@ -48,10 +50,22 @@ interface Rig {
   faults: ("after" | "before" | "dup")[];
 }
 
-function rig(uid: string, opts: { pullLimit?: number } = {}): Rig {
+/** مفتاح تشفير لكل مستخدم (في التطبيق: يُفك بعبارة السر على الجهاز). null = جهاز لم تُدخل فيه العبارة. */
+const vaultKeys = new Map<string, CryptoKey>();
+async function vaultKey(uid: string): Promise<CryptoKey> {
+  let key = vaultKeys.get(uid);
+  if (!key) {
+    key = (await createVaultKey("عبارة سر للاختبار", 1000)).key;
+    vaultKeys.set(uid, key);
+  }
+  return key;
+}
+
+function rig(uid: string, opts: { pullLimit?: number; locked?: boolean } = {}): Rig {
   const dbx = new MatnDB(`matn-pg-${process.pid}-${Date.now()}-${++seq}`);
   opened.push(dbx);
-  const real = new SupabaseTransport(rpcClient(uid));
+  const { locked, ...engineOpts } = opts;
+  const real = new SupabaseTransport(encryptingRpc(rpcClient(uid), { getKey: async () => (locked ? null : vaultKey(uid)) }));
   const faults: Rig["faults"] = [];
   const transport: SyncTransport = {
     push: async (batch: PushItem[]) => {
@@ -64,7 +78,7 @@ function rig(uid: string, opts: { pullLimit?: number } = {}): Rig {
     },
     pull: (since, limit) => real.pull(since, limit),
   };
-  return { dbx, repo: createRepo(dbx), engine: new SyncEngine({ db: dbx, transport, userId: uid, ...opts }), faults };
+  return { dbx, repo: createRepo(dbx), engine: new SyncEngine({ db: dbx, transport, userId: uid, ...engineOpts }), faults };
 }
 
 const count = async (table: string, where = "true") =>
@@ -129,6 +143,51 @@ describe.skipIf(!hasPg)("sync engine against the real Postgres functions", () =>
     expect(row).toMatchObject({ weight_g: 85000, reps: 9, is_pr: true, client_rev: 2 });
     expect(Number(row.rir)).toBe(1.5);
     expect(Number(row.entered_value)).toBe(82.5);
+  });
+
+  it("cycle logs and body measurements reach the database encrypted only; a device without the passphrase neither uploads nor reads them, and weights still flow", async () => {
+    // ما في القاعدة: نص مشفَّر وقيم ثابتة لا معنى لها. لا تاريخ، لا وزن، لا ملاحظة.
+    const cycles = (await db.admin.query("select logged_on::text, kind, flow, note, enc from public.cycle_logs where user_id = $1", [A])).rows;
+    expect(cycles).toHaveLength(2);
+    for (const r of cycles) {
+      expect(r).toMatchObject({ logged_on: "1970-01-01", kind: "note", flow: null, note: null });
+      expect(r.enc).toMatch(/^v1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]+$/);
+    }
+    const metrics = (await db.admin.query("select measured_on::text, weight_g, measurements_mm, body_fat_permille, note, enc from public.body_metrics where user_id = $1", [A])).rows;
+    expect(metrics).toHaveLength(2);
+    for (const r of metrics) expect(r).toMatchObject({ measured_on: "1970-01-01", weight_g: null, measurements_mm: {}, body_fat_permille: null, note: null });
+    const dump = JSON.stringify((await db.admin.query("select to_jsonb(c) as j from public.cycle_logs c where user_id = $1 union all select to_jsonb(b) from public.body_metrics b where user_id = $1", [A])).rows);
+    for (const secret of ["ملاحظة", "صباحًا", "period_start", "2026-03-0", "78500", "842"]) expect(dump).not.toContain(secret);
+
+    // القاعدة نفسها ترفض صفًا غير مشفَّر، حتى من عميل لا يستخدم طبقة التشفير.
+    const plain = { id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee", device_id: "raw", client_rev: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), logged_on: "2026-03-09", kind: "period_start" };
+    const raw = await db.as(A).query("select public.sync_push($1::jsonb) as r", [JSON.stringify([{ tbl: "cycle_logs", base: null, row: plain }])]);
+    expect((raw.rows[0].r as { status: string; error: string }[])[0]).toMatchObject({ status: "rejected", error: "invalid" });
+
+    // جهاز بلا عبارة السر: يسحب التمارين، لا يطبّق السجلات الخاصة، وسجله الخاص الجديد يبقى في الصندوق الصادر.
+    const locked = rig(A, { locked: true });
+    expect(await locked.engine.syncNow()).toMatchObject({ error: null });
+    expect(await locked.dbx.sets.count()).toBe(5);
+    expect(await locked.dbx.table("cycleLogs").count()).toBe(0);
+    expect(await locked.dbx.table("bodyMetrics").count()).toBe(0);
+    const held = await locked.repo.createRecord("cycleLogs", A, { date: "2026-03-10", kind: "symptom", note: "محجوز" });
+    const s = await locked.repo.logSet({ sessionId: (await locked.dbx.sessions.toCollection().first())!.id, exerciseId: "row", loadType: "machine", weightG: 50000, reps: 10 });
+    const report = await locked.engine.syncNow({ force: true });
+    expect(report).toMatchObject({ error: null, rejected: 0 });
+    expect(await locked.dbx.sets.get(s.id)).toMatchObject({ sync: "synced" });
+    expect(await locked.dbx.table("cycleLogs").get(held.id)).toMatchObject({ sync: "local", note: "محجوز" });
+    expect((await locked.dbx.outbox.toArray()).filter((e) => e.recordId === held.id)).toHaveLength(1);
+    expect(await count("cycle_logs", `user_id = '${A}'`)).toBe(2);
+
+    // مفتاح آخر (عبارة سر أُعيد ضبطها): لا يُفك شيء ولا يُكتب فوق شيء.
+    const other = (await createVaultKey("عبارة أخرى", 1000)).key;
+    const wrong = new MatnDB(`matn-pg-wrong-${process.pid}-${Date.now()}`);
+    opened.push(wrong);
+    const wrongEngine = new SyncEngine({ db: wrong, userId: A, transport: new SupabaseTransport(encryptingRpc(rpcClient(A), { getKey: async () => other })) });
+    expect(await wrongEngine.syncNow()).toMatchObject({ error: null });
+    expect(await wrong.table("cycleLogs").count()).toBe(0);
+    expect(await wrong.sets.count()).toBe(6);
+    await db.admin.query("delete from public.set_logs where id = $1", [s.id]);
   });
 
   it("resending is harmless: lost acks and duplicate deliveries never create a second row", async () => {
@@ -213,8 +272,10 @@ describe.skipIf(!hasPg)("sync engine against the real Postgres functions", () =>
     const forged = { id: victim.id, user_id: B, device_id: "evil", client_rev: 99, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), session_id: victim.id, exercise_id: "x", set_index: 0, kind: "work", load_type: "machine", weight_g: 1, performed_at: new Date().toISOString() };
     // أ يحاول الكتابة فوق مجموعة ب بمعرّفها.
     const res = await db.as(A).query("select public.sync_push($1::jsonb) as r", [JSON.stringify([{ tbl: "set_logs", base: null, row: forged }])]);
-    expect((res.rows[0].r as { status: string; error: string }[])[0]).toMatchObject({ status: "rejected" });
-    expect((await db.admin.query("select weight_g, user_id from public.set_logs where id = $1", [victim.id])).rows[0]).toEqual({ weight_g: victim.weight_g, user_id: B });
+    // AUD-14: المعرّف فريد لكل مستخدم. أ يحصل على سجل خاص به بنفس المعرّف، وسجل ب لا يُمس ولا يُكشف وجوده.
+    expect((res.rows[0].r as { status: string; error: string }[])[0]).toMatchObject({ status: "ok" });
+    expect((await db.admin.query("select weight_g, user_id from public.set_logs where id = $1 and user_id = $2", [victim.id, B])).rows[0]).toEqual({ weight_g: victim.weight_g, user_id: B });
+    expect((await db.admin.query("select weight_g from public.set_logs where id = $1 and user_id = $2", [victim.id, A])).rows[0]).toEqual({ weight_g: 1 });
     // أ يرسل سجلًا جديدًا ويدّعي أنه لـ ب: يُحفظ باسم أ.
     const fresh = { ...forged, id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", client_rev: 1 };
     const ok = await db.as(A).query("select public.sync_push($1::jsonb) as r", [JSON.stringify([{ tbl: "set_logs", base: null, row: fresh }, { tbl: "profiles", base: null, row: { id: A } }])]);

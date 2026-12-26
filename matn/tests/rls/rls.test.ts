@@ -41,13 +41,13 @@ const OWNED: { table: string; insert: (userId: string, id: string) => string; se
   },
   {
     table: "body_metrics",
-    insert: (u, id) => `insert into public.body_metrics (${META_COLS}, measured_on, measured_at, weight_g) values (${META(u, id)}, current_date, now(), 78000)`,
-    set: "weight_g = 1",
+    insert: (u, id) => `insert into public.body_metrics (${META_COLS}, measured_on, measured_at, enc) values (${META(u, id)}, date '1970-01-01', timestamptz '1970-01-01 00:00:00+00', 'v1.AAAAAAAAAAAAAAAA.AAAAAAAAAAAAAAAAAAAAAAAAAAAA')`,
+    set: "enc = 'v1.BBBBBBBBBBBBBBBB.AAAAAAAAAAAAAAAAAAAAAAAAAAAA'",
     privateFromOwner: true,
   },
   {
     table: "cycle_logs",
-    insert: (u, id) => `insert into public.cycle_logs (${META_COLS}, logged_on, kind) values (${META(u, id)}, current_date, 'period_start')`,
+    insert: (u, id) => `insert into public.cycle_logs (${META_COLS}, logged_on, kind, enc) values (${META(u, id)}, date '1970-01-01', 'note', 'v1.AAAAAAAAAAAAAAAA.AAAAAAAAAAAAAAAAAAAAAAAAAAAA')`,
     set: "kind = 'note'",
     privateFromOwner: true,
   },
@@ -255,8 +255,18 @@ describe.skipIf(!hasPg)("row level security", () => {
     });
 
     it("phone numbers are unique and must be E.164", async () => {
-      expect(await db.denied(A, "update public.profiles set phone = '+966500000002' where id = $1", [A])).toBe("23505");
-      expect(await db.denied(A, "update public.profiles set phone = '0500000001' where id = $1", [A])).toBe("23514");
+      // AUD-08: العميل لا يعدّل الجوال مباشرة (الدالة المحدودة مختبرة في accounts.test.ts)؛ القيود نفسها باقية في الجدول.
+      expect(await db.denied(A, "update public.profiles set phone = '+966500000002' where id = $1", [A])).toBe(DENIED);
+      const admin = async (phone: string) => {
+        try {
+          await db.admin.query("update public.profiles set phone = $2 where id = $1", [A, phone]);
+          return "ok";
+        } catch (err) {
+          return (err as { code: string }).code;
+        }
+      };
+      expect(await admin("+966500000002")).toBe("23505");
+      expect(await admin("0500000001")).toBe("23514");
     });
 
     it("the owner is decided server-side: listed email AND confirmed", async () => {
@@ -473,9 +483,23 @@ describe.skipIf(!hasPg)("row level security", () => {
           `insert into public.set_logs (${META_COLS}, deleted_at, session_id, exercise_id, set_index, kind, load_type, performed_at)
            values (${META(A, id)}, ${deleted}, '${uuid(900)}', 'x', 0, 'work', 'machine', now())`,
         );
-      await mk(uuid(9101), "now() - interval '31 days'");
-      await mk(uuid(9102), "now() - interval '29 days'");
+      // AUD-04: المهلة تُحسب من ختم السيرفر، لا من تاريخ يرسله الجهاز.
+      await mk(uuid(9101), "now()");
+      await mk(uuid(9102), "now()");
       await mk(uuid(9103), "null");
+      await mk(uuid(9104), "timestamptz '2001-01-01'"); // جهاز يدّعي حذفًا قديمًا: يبقى 30 يومًا من الآن
+      const stamped = await db.admin.query("select id, server_deleted_at, deleted_at from public.set_logs where id = any($1) order by id", [[uuid(9101), uuid(9103), uuid(9104)]]);
+      expect(stamped.rows[0].server_deleted_at).not.toBeNull();
+      expect(stamped.rows[1].server_deleted_at).toBeNull();
+      expect(Date.now() - new Date(stamped.rows[2].server_deleted_at).getTime()).toBeLessThan(60_000);
+      // العميل لا يقدر يكتب الختم: تعديل لاحق يبقيه كما هو، والتراجع عن الحذف يمسحه.
+      await db.admin.query("update public.set_logs set server_deleted_at = timestamptz '2001-01-01', client_rev = 2 where id = $1", [uuid(9104)]);
+      expect(Date.now() - new Date((await db.admin.query("select server_deleted_at from public.set_logs where id = $1", [uuid(9104)])).rows[0].server_deleted_at).getTime()).toBeLessThan(60_000);
+      // مرور الوقت يُحاكى بتعطيل المحفِّز (لا طريق آخر لتغيير الختم).
+      await db.admin.query("set session_replication_role = replica");
+      await db.admin.query("update public.set_logs set server_deleted_at = now() - interval '31 days' where id = $1", [uuid(9101)]);
+      await db.admin.query("update public.set_logs set server_deleted_at = now() - interval '29 days' where id = $1", [uuid(9102)]);
+      await db.admin.query("set session_replication_role = origin");
       await expect(db.admin.query("select private.purge_soft_deleted(7)")).rejects.toThrow(/at least 30 days/);
       await db.admin.query("set role service_role");
       const res = await db.admin.query("select private.purge_soft_deleted(30) as n");
@@ -483,6 +507,7 @@ describe.skipIf(!hasPg)("row level security", () => {
       expect(res.rows[0].n).toBe(1);
       const left = await db.admin.query("select id from public.set_logs where id = any($1) order by id", [[uuid(9101), uuid(9102), uuid(9103)]]);
       expect(left.rows.map((r) => r.id)).toEqual([uuid(9102), uuid(9103)]);
+      expect((await db.admin.query("select 1 from public.set_logs where id = $1", [uuid(9104)])).rowCount).toBe(1);
     });
 
     it("deleting the account removes every row the user owned", async () => {

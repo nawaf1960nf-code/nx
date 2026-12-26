@@ -12,10 +12,11 @@ import type { ExerciseLibrary } from "@/lib/exercises";
 import type { MessageKey } from "@/lib/i18n";
 import { Num, useT } from "@/lib/i18n/react";
 import { useUserId } from "@/lib/session/user";
+import { useUserLevel } from "@/components/coach/hooks";
 
-/** المدى المعروض 10–20 (المستوى المتوسط/المتقدم في المحرك)؛ مستوى المستخدم يأتي مع الملف الشخصي لاحقًا. */
+/** المدى من مستوى المستخدم (اختبار المستوى ثم جواب الإعداد الأولي). «متوسط» فقط إذا لم نعرف المستوى بعد. */
 export const WEEK_LEVEL = "intermediate" as const;
-const RANGE = VOLUME_RANGE[WEEK_LEVEL];
+type VolumeRange = (typeof VOLUME_RANGE)[keyof typeof VOLUME_RANGE];
 
 const STATUS: Record<VolumeStatus, { label: MessageKey; icon: typeof Check; tone: string }> = {
   low: { label: "week.status.short.low", icon: ChevronsDown, tone: "text-info" },
@@ -29,24 +30,29 @@ export interface WeekData {
   totalSets: number;
   /** 0..1 لكل عضلة اشتغلت: نسبة مجموعاتها إلى الحد الأعلى (20). */
   heat: Partial<Record<MuscleId, number>>;
+  /** مدى المجموعات الأسبوعي لمستوى المستخدم. */
+  range: VolumeRange;
 }
 
 /** خريطة هذا الأسبوع (من السبت) من مجموعات المستخدم المسجلة فعلًا في القاعدة المحلية. */
 export function useWeekData(library: ExerciseLibrary | null): WeekData | undefined {
   const userId = useUserId();
   const sets = useLiveQuery(() => getRepo().listRecords("sets", userId), [userId], undefined);
+  const user = useUserLevel();
   return useMemo(() => {
-    if (!sets || !library) return undefined;
+    if (!sets || !library || user === undefined) return undefined;
+    const level = user.level ?? WEEK_LEVEL;
+    const range = VOLUME_RANGE[level];
     const tzOffsetMin = -new Date().getTimezoneOffset();
     const start = weekStart(localDateOf(new Date().toISOString(), tzOffsetMin));
-    const map = buildWeekMap({ sets, exercises: library.all(), weekStart: start, level: WEEK_LEVEL, tzOffsetMin });
+    const map = buildWeekMap({ sets, exercises: library.all(), weekStart: start, level, tzOffsetMin });
     const heat: Partial<Record<MuscleId, number>> = {};
-    for (const total of map.totals) if (total.sets > 0) heat[total.muscle] = Math.max(0.15, Math.min(1, total.sets / RANGE.max));
-    return { map, totalSets: map.days.reduce((sum, day) => sum + day.totalSets, 0), heat };
-  }, [sets, library]);
+    for (const total of map.totals) if (total.sets > 0) heat[total.muscle] = Math.max(0.15, Math.min(1, total.sets / range.max));
+    return { map, totalSets: map.days.reduce((sum, day) => sum + day.totalSets, 0), heat, range };
+  }, [sets, library, user]);
 }
 
-function MuscleRow({ volume }: { volume: MuscleVolume }) {
+function MuscleRow({ volume, range: RANGE }: { volume: MuscleVolume; range: VolumeRange }) {
   const { t, locale } = useT();
   const status = STATUS[volume.status];
   const Icon = status.icon;
@@ -120,7 +126,7 @@ export function WeekMapPanel({ data, onPick }: { data: WeekData | undefined; onP
           <h3 className="mt-5 text-sm font-bold text-muted">{t("week.list.title")}</h3>
           <ul className="divide-y divide-border">
             {worked.map((volume) => (
-              <MuscleRow key={volume.muscle} volume={volume} />
+              <MuscleRow key={volume.muscle} volume={volume} range={data.range} />
             ))}
           </ul>
         </>
@@ -140,12 +146,12 @@ export function WeekMapPanel({ data, onPick }: { data: WeekData | undefined; onP
             return (
               <li key={id} className="flex items-center gap-2">
                 <Icon className={cn("size-4 shrink-0", STATUS[id].tone)} aria-hidden="true" />
-                {t(label)}
+                {t(label, { min: data.range.min, max: data.range.max })}
               </li>
             );
           })}
         </ul>
-        <p className="mt-3 text-sm text-muted">{t("week.explain")}</p>
+        <p className="mt-3 text-sm text-muted">{t("week.explain", { min: data.range.min, max: data.range.max })}</p>
       </div>
     </section>
   );

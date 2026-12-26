@@ -165,7 +165,7 @@ test.describe("CSP does not break the app", () => {
     });
   });
 
-  for (const path of [...PAGES, "/library/chest-press-machine", "/progress/body", "/progress/report", "/workout/start", "/lab/ui"]) {
+  for (const path of [...PAGES, "/library/chest-press-machine", "/progress/body", "/progress/report", "/workout/start"]) {
     test(`no CSP violation on ${path}`, async ({ page }) => {
       const { problems } = watch(page);
       await page.goto(path);

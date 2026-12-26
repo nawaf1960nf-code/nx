@@ -154,6 +154,21 @@ test("اختبار المستوى: أقل من 3 اختبارات لا يعطي 
   expect(errors).toEqual([]);
 });
 
+test("مستوى المستخدم يستبدل «متوسط» الثابت: خريطة الأسبوع في /body تعرض مدى المبتدئ 10–14", async ({ page }) => {
+  const errors = collectErrors(page);
+  await openFresh(page);
+  // بلا ملف: الافتراضي (10–20).
+  await page.goto("/body");
+  await pick(page.getByRole("radio", { name: "خريطة الأسبوع" }));
+  await expect(page.getByTestId("week-map")).toContainText(/10\D*–\D*20/);
+  await setProfile(page, { sex: "male", birthYear: 1996, experience: "beginner" });
+  await page.reload();
+  await pick(page.getByRole("radio", { name: "خريطة الأسبوع" }));
+  await expect(page.getByTestId("week-map")).toContainText(/10\D*–\D*14/);
+  await expect(page.getByTestId("week-map")).not.toContainText(/10\D*–\D*20/);
+  expect(errors).toEqual([]);
+});
+
 test("اختبار المستوى محجوب لمن هم تحت 18 (يبقون على مبتدئ)", async ({ page }) => {
   await openFresh(page);
   await page.goto("/coach/level");

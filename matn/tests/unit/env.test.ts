@@ -95,4 +95,12 @@ describe("parse", () => {
     expect(parseServerEnv(FULL).ownerEmails).toEqual(["owner@example.com"]);
     expect(parseServerEnv({}).serviceRoleKey).toBeNull();
   });
+  it("ترويسة عنوان العميل الموثوقة (AUD-07): لا شيء افتراضيًا، ترويسة فيرسل على فيرسل، والقيمة المجهولة لا تُقبل", () => {
+    expect(parseServerEnv({}).trustedIpHeader).toBeNull();
+    expect(parseServerEnv({ VERCEL: "1" }).trustedIpHeader).toBe("x-vercel-forwarded-for");
+    expect(parseServerEnv({ TRUSTED_IP_HEADER: "X-Real-IP" }).trustedIpHeader).toBe("x-real-ip");
+    expect(parseServerEnv({ VERCEL: "1", TRUSTED_IP_HEADER: "cf-connecting-ip" }).trustedIpHeader).toBe("cf-connecting-ip");
+    expect(parseServerEnv({ VERCEL: "1", TRUSTED_IP_HEADER: "none" }).trustedIpHeader).toBeNull();
+    expect(parseServerEnv({ TRUSTED_IP_HEADER: "x-anything-i-like" }).trustedIpHeader).toBeNull();
+  });
 });

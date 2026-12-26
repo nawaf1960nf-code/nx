@@ -17,6 +17,7 @@ import { useT } from "@/lib/i18n/react";
 import { useAccount } from "@/lib/session/account";
 import { wipeLocalAccountData } from "@/lib/session/local-wipe";
 import { PhotoShare } from "./photo-share";
+import { VaultSection } from "./vault-section";
 
 interface Me {
   user: { id: string; email: string | null; emailConfirmed: boolean; hasPassword: boolean; createdAt: string };
@@ -49,7 +50,6 @@ function download(name: string, data: unknown): void {
 export function AccountScreen() {
   const { t } = useT();
   const toast = useToast();
-  const account = useAccount();
   const notice = useQueryParam("notice");
   const [me, setMe] = useState<Me | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
@@ -71,15 +71,6 @@ export function AccountScreen() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- تحميل أولي من السيرفر
     void load();
   }, [load]);
-
-  // إشعار واحد بعد أول دخول: كم سجلًا انتقل من الضيف للحساب.
-  const { moved, clearMoved } = account;
-  useEffect(() => {
-    if (moved > 0) {
-      toast.show({ message: t("account.moved", { n: moved }), tone: "success" });
-      clearMoved();
-    }
-  }, [moved, clearMoved, toast, t]);
 
   useEffect(() => {
     if (notice === "password") toast.show({ message: t("auth.reset.update.done"), tone: "success" });
@@ -118,6 +109,8 @@ export function AccountScreen() {
           <Section id="plan" title={t("account.plan.title")}>
             <p className="text-muted">{t("account.plan.free")}</p>
           </Section>
+          <VaultSection />
+          <GuestKeptSection />
           <ExportSection userId={me.user.id} />
           <Section id="password" title={t("account.password.title")}>
             {me.user.hasPassword ? (
@@ -225,6 +218,58 @@ function ProfileSection({ me, onSaved }: { me: Me; onSaved: (profile: NonNullabl
           {t("account.profile.save")}
         </Button>
       </form>
+    </Section>
+  );
+}
+
+/** من اختار «أبقها على الجهاز فقط» يقدر ينقلها لاحقًا من هنا (بتأكيد صريح). */
+function GuestKeptSection() {
+  const { t } = useT();
+  const toast = useToast();
+  const account = useAccount();
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (account.guestKept <= 0) return null;
+
+  const move = async () => {
+    setConfirm(false);
+    setBusy(true);
+    try {
+      const moved = await account.resolveGuest("move");
+      toast.show({ message: t("account.guest.moved", { n: moved }), tone: "success" });
+    } catch {
+      toast.show({ message: t("account.guest.failed"), tone: "danger" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Section id="guest-data" title={t("account.guest.section.title")}>
+      <p className="text-muted">{t("account.guest.section.body", { n: account.guestKept })}</p>
+      <Button variant="secondary" size="lg" loading={busy} onClick={() => setConfirm(true)} className="self-start" data-testid="guest-move-later">
+        {t("account.guest.section.action")}
+      </Button>
+      <Dialog
+        open={confirm}
+        onClose={() => setConfirm(false)}
+        title={t("account.guest.move")}
+        description={t("account.guest.moveHint")}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setConfirm(false)}>
+              {t("account.delete.cancel")}
+            </Button>
+            <Button className="py-2 leading-snug" onClick={() => void move()} data-testid="guest-move-later-confirm">
+              {t("account.guest.move")}
+            </Button>
+          </>
+        }
+      >
+        <p>
+          {t("account.guest.account")} <bdi className="break-all font-medium">{account.email ?? ""}</bdi>
+        </p>
+      </Dialog>
     </Section>
   );
 }

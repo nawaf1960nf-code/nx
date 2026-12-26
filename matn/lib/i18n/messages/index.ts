@@ -1,5 +1,4 @@
 import { common } from "./common";
-import { lab } from "./lab";
 import { today } from "./today";
 import { shell } from "./shell";
 import { library } from "./library";
@@ -23,7 +22,7 @@ import { privacy } from "./privacy";
 /**
  * القاموس الكامل. كل ميزة تضيف ملفها هنا؛ تكرار مفتاح بين ملفين خطأ يكشفه الاختبار.
  */
-export const messages = { ...common, ...today, ...lab, ...shell, ...library, ...bodyScreen, ...settings, ...workout, ...program, ...history, ...progress, ...onboarding, ...body, ...coach, ...nutrition, ...calendar, ...modes, ...auth, ...account, ...admin, ...privacy } as const;
-export const messageModules = { common, today, lab, shell, library, bodyScreen, settings, workout, program, history, progress, onboarding, body, coach, nutrition, calendar, modes, auth, account, admin, privacy } as const;
+export const messages = { ...common, ...today, ...shell, ...library, ...bodyScreen, ...settings, ...workout, ...program, ...history, ...progress, ...onboarding, ...body, ...coach, ...nutrition, ...calendar, ...modes, ...auth, ...account, ...admin, ...privacy } as const;
+export const messageModules = { common, today, shell, library, bodyScreen, settings, workout, program, history, progress, onboarding, body, coach, nutrition, calendar, modes, auth, account, admin, privacy } as const;
 
 export type MessageKey = keyof typeof messages;

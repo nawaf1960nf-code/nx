@@ -28,7 +28,11 @@ export interface RateWindow {
 export const RATE_RULES = {
   signupIp: { name: "signup:ip", max: 5, windowSeconds: 3600 },
   loginIp: { name: "login:ip", max: 20, windowSeconds: 900 },
-  loginEmail: { name: "login:email", max: 8, windowSeconds: 900 },
+  // AUD-05: هذان العدّادان يحسبان المحاولات الفاشلة فقط، ولا يقفلان صاحب الحساب:
+  // الزوج (إيميل + عنوان) يوقف من يخمّن من عنوانه هو؛ والعدّاد العام للإيميل يطلب فحص الإنسان بدل الرفض.
+  loginPairFail: { name: "login:pair", max: 10, windowSeconds: 900 },
+  loginEmailFail: { name: "login:email", max: 30, windowSeconds: 900 },
+  confirmIp: { name: "confirm:ip", max: 20, windowSeconds: 900 },
   resetIp: { name: "reset:ip", max: 5, windowSeconds: 3600 },
   resetEmail: { name: "reset:email", max: 3, windowSeconds: 3600 },
   resendIp: { name: "resend:ip", max: 5, windowSeconds: 3600 },
@@ -60,8 +64,21 @@ export function hit(prev: RateWindow | null, rule: Pick<RateRule, "max" | "windo
   };
 }
 
+/** قراءة بلا زيادة: هل ما زال تحت الحد؟ نفس منطق `public.rate_limit_peek`. */
+export function peek(prev: RateWindow | null, rule: Pick<RateRule, "max" | "windowSeconds">, nowMs: number): RateDecision {
+  const windowMs = rule.windowSeconds * 1000;
+  const hits = prev === null || prev.windowStart + windowMs <= nowMs ? 0 : prev.hits;
+  const allowed = hits < rule.max;
+  return {
+    allowed,
+    remaining: Math.max(rule.max - hits, 0),
+    retryAfterSeconds: allowed || prev === null ? 0 : Math.max(Math.ceil((prev.windowStart + windowMs - nowMs) / 1000), 1),
+  };
+}
+
 export interface RateStore {
   hit(key: string, rule: RateRule): Promise<RateDecision>;
+  peek(key: string, rule: RateRule): Promise<RateDecision>;
 }
 
 /** مخزن في الذاكرة: للاختبارات والتشغيل المحلي بلا قاعدة فقط. */
@@ -79,6 +96,23 @@ export class MemoryRateStore implements RateStore {
     this.windows.set(key, next);
     return decision;
   }
+
+  async peek(key: string, rule: RateRule): Promise<RateDecision> {
+    return peek(this.windows.get(key) ?? null, rule, this.now());
+  }
+}
+
+/**
+ * عنوان العميل من الترويسة التي يكتبها الوسيط الموثوق فقط (AUD-07). بلا ترويسة موثوقة: قيمة ثابتة،
+ * فيتشارك الجميع عدّادًا واحدًا بدل أن يختار كل عميل «عنوانه» ويصفّر حدّه متى شاء.
+ */
+export function clientAddress(headers: { get(name: string): string | null }, trustedHeader: string | null): string {
+  if (!trustedHeader) return "untrusted";
+  const raw = headers.get(trustedHeader);
+  if (!raw) return "untrusted";
+  // x-forwarded-for قد يحمل سلسلة؛ الوسيط الموثوق يكتب عنوان العميل أولًا.
+  const first = raw.split(",")[0].trim();
+  return first !== "" && first.length <= 64 && /^[0-9a-fA-F:.]+$/.test(first) ? first.toLowerCase() : "untrusted";
 }
 
 /** بصمة SHA-256 للمُعرِّف (عنوان أو إيميل) مع ملح سري: القاعدة لا ترى القيمة الخام. */

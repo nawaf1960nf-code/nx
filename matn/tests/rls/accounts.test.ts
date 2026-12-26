@@ -62,9 +62,24 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
       expect(rows[0]).toEqual({ phone: null, birth_date: null });
     });
 
-    it("the unique index still rejects a duplicate phone on profile edit, with a clear code", async () => {
-      expect(await db.denied(B, "update public.profiles set phone = '+966511111111' where id = $1", [B])).toBe("23505");
-      expect((await db.as(B).query("update public.profiles set phone = '+966533333333' where id = $1", [B])).rowCount).toBe(1);
+    it("the phone is changed only through the throttled function (AUD-08): direct update is refused, a taken number is reported, and probing stops after five tries a day", async () => {
+      expect(await db.denied(B, "update public.profiles set phone = '+966511111111' where id = $1", [B])).toBe(DENIED);
+      const call = async (phone: string | null) => (await db.as(B).query<{ r: string }>("select public.set_my_phone($1) as r", [phone])).rows[0].r;
+      expect(await call("0511")).toBe("invalid");
+      expect(await call("+966522222222")).toBe("ok"); // رقمه الحالي: لا يُحسب محاولة
+      expect(await call("+966511111111")).toBe("taken");
+      expect(await call("+966533333301")).toBe("ok");
+      expect(await call("+966522222222")).toBe("ok");
+      expect(await call("+966511111111")).toBe("taken");
+      expect(await call("+966533333302")).toBe("ok");
+      // المحاولة السادسة في اليوم: نفس الجواب لرقم مسجل وغير مسجل.
+      expect(await call("+966511111111")).toBe("throttled");
+      expect(await call("+966533333303")).toBe("throttled");
+      await db.admin.query("delete from private.rate_limits where key like 'phone:set:%'");
+      expect(await call("+966522222222")).toBe("ok");
+      expect(await db.denied(null, "select public.set_my_phone('+966544444444')")).toBe(DENIED);
+      expect(await call("+966533333333")).toBe("ok");
+      expect((await db.admin.query("select phone from public.profiles where id = $1", [B])).rows[0].phone).toBe("+966533333333");
     });
 
     it("a user cannot change their own role or disabled flag", async () => {
@@ -175,7 +190,7 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
       );
       expect(rows.map((r) => r.tablename)).toEqual([
         "body_metrics", "cycle_logs", "entitlements", "photo_share_events", "photo_shares", "progress_photos",
-        "set_logs", "set_revisions", "support_messages", "sync_ops", "user_records", "workout_sessions",
+        "set_logs", "set_revisions", "support_messages", "sync_ops", "user_keys", "user_records", "workout_sessions",
       ]);
     });
   });
@@ -206,6 +221,7 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
         "public.admin_stats",
         "public.open_shared_photo",
         "public.public_app_flags",
+        "public.set_my_phone",
         "public.staff_list_photo_shares",
         "public.support_recipient",
         "public.sync_pull",
@@ -238,13 +254,13 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
 
     it("the owner, as a database client, still reads none of another user's private rows", async () => {
       await db.admin.query(
-        `insert into public.body_metrics (id, user_id, device_id, client_rev, created_at, updated_at, measured_on, measured_at, weight_g)
-         values ($1, $2, 'dev-1', 1, now(), now(), current_date, now(), 78000)`,
+        `insert into public.body_metrics (id, user_id, device_id, client_rev, created_at, updated_at, measured_on, measured_at, enc)
+         values ($1, $2, 'dev-1', 1, now(), now(), date '1970-01-01', timestamptz '1970-01-01 00:00:00+00', 'v1.AAAAAAAAAAAAAAAA.AAAAAAAAAAAAAAAAAAAAAAAAAAAA')`,
         [uuid(10), A],
       );
       await db.admin.query(
-        `insert into public.cycle_logs (id, user_id, device_id, client_rev, created_at, updated_at, logged_on, kind)
-         values ($1, $2, 'dev-1', 1, now(), now(), current_date, 'period_start')`,
+        `insert into public.cycle_logs (id, user_id, device_id, client_rev, created_at, updated_at, logged_on, kind, enc)
+         values ($1, $2, 'dev-1', 1, now(), now(), date '1970-01-01', 'note', 'v1.AAAAAAAAAAAAAAAA.AAAAAAAAAAAAAAAAAAAAAAAAAAAA')`,
         [uuid(11), A],
       );
       await db.admin.query(
@@ -387,8 +403,8 @@ describe.skipIf(!hasPg)("accounts phase (migration 000500)", () => {
         [uuid(30), victim],
       );
       await db.admin.query(
-        `insert into public.body_metrics (id, user_id, device_id, client_rev, created_at, updated_at, measured_on, measured_at, weight_g)
-         values ($1, $2, 'dev-1', 1, now(), now(), current_date, now(), 70000)`,
+        `insert into public.body_metrics (id, user_id, device_id, client_rev, created_at, updated_at, measured_on, measured_at, enc)
+         values ($1, $2, 'dev-1', 1, now(), now(), date '1970-01-01', timestamptz '1970-01-01 00:00:00+00', 'v1.AAAAAAAAAAAAAAAA.AAAAAAAAAAAAAAAAAAAAAAAAAAAA')`,
         [uuid(31), victim],
       );
       await db.admin.query("insert into public.progress_photos (id, user_id, storage_path) values ($1, $2, $3)", [uuid(32), victim, `${victim}/${uuid(32)}.jpg`]);

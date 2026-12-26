@@ -25,6 +25,7 @@ import { ADHOC_START_HREF, savePendingDay } from "@/lib/workout/adhoc";
 import { dayNameFor, programFromDay } from "./day-utils";
 import { SavedWorkouts } from "./saved-workouts";
 import { useTokenColor } from "./use-token-color";
+import { useUserLevel } from "@/components/coach/hooks";
 import { WeekMapPanel, useWeekData } from "./week-map";
 import { WorkoutPreview } from "./workout-preview";
 
@@ -73,6 +74,8 @@ export function BodyScreen() {
   const [busy, setBusy] = useState(false);
 
   const week = useWeekData(library);
+  // حد الصعوبة الافتراضي من مستوى المستخدم؛ «متوسط» فقط إذا لم نعرفه.
+  const defaultLevel: Level = useUserLevel()?.level ?? DEFAULT_LEVEL;
 
   const toggle = useCallback((id: MuscleId) => {
     setSelected((prev) => (prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id]));
@@ -112,7 +115,7 @@ export function BodyScreen() {
   const build = () => {
     if (!library) return;
     // المحرك يختار من التمارين التي تطابق فلاتر الشاشة فقط؛ المستوى المختار حدّ أعلى للصعوبة.
-    const level = filters.level ?? DEFAULT_LEVEL;
+    const level = filters.level ?? defaultLevel;
     const result = buildWorkoutFromMuscles({
       muscles: selected,
       minutes,
@@ -151,7 +154,7 @@ export function BodyScreen() {
     setBusy(true);
     try {
       await getRepo().createRecord("userPrograms", userId, {
-        program: programFromDay(preview.day, filters.level ?? DEFAULT_LEVEL),
+        program: programFromDay(preview.day, filters.level ?? defaultLevel),
         active: false,
         startedOn: null,
         weekOrder: null,

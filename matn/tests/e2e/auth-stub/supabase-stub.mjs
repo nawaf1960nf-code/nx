@@ -25,6 +25,9 @@ const audit = [
   { id: 1, at: "2026-12-10T12:00:00.000Z", action: "exercise.upsert", target_user_id: null, details: {} },
 ];
 const calls = [];
+// مفاتيح التشفير الملفوفة (public.user_keys) وما رُفع بالمزامنة، لكل مستخدم. في الذاكرة فقط.
+const userKeys = {};
+const pushed = [];
 
 const authUser = (u) => ({
   id: u.id, aud: "authenticated", role: "authenticated", email: u.email, email_confirmed_at: NOW, phone: "", confirmed_at: NOW, last_sign_in_at: NOW,
@@ -85,6 +88,12 @@ createServer(async (req, res) => {
   const rows = (list) => (single ? (list.length ? send(req, res, 200, list[0]) : send(req, res, 406, { code: "PGRST116", message: "0 rows", details: "The result contains 0 rows" })) : send(req, res, 200, list));
 
   if (path === "/__calls") return send(req, res, 200, calls);
+  if (path === "/__pushed") return send(req, res, 200, pushed);
+  if (path === "/__reset") {
+    pushed.length = 0;
+    for (const k of Object.keys(userKeys)) delete userKeys[k];
+    return send(req, res, 200, { ok: true });
+  }
 
   // ---------- GoTrue ----------
   if (path === "/auth/v1/user" && req.method === "GET") return me ? send(req, res, 200, authUser(me)) : send(req, res, 401, { code: 401, error_code: "bad_jwt", msg: "invalid JWT" });
@@ -96,7 +105,21 @@ createServer(async (req, res) => {
     const u = Object.values(USERS).find((x) => `refresh-${x.id}` === body.refresh_token);
     return u ? send(req, res, 200, session(u)) : send(req, res, 400, { code: 400, error_code: "refresh_token_not_found", msg: "Invalid Refresh Token" });
   }
-  if (path === "/auth/v1/signup") return send(req, res, 200, { id: "0a000000-0000-4000-8000-0000000000ff", aud: "authenticated", role: "authenticated", email: body.email, confirmation_sent_at: NOW, app_metadata: {}, user_metadata: {}, identities: [], created_at: NOW, updated_at: NOW });
+  // التسجيل العام مغلق في المشروع الحقيقي (docs/setup-accounts.md): الحساب يُنشأ بمفتاح الخدمة فقط.
+  if (path === "/auth/v1/admin/users" && req.method === "POST") {
+    if (!isService(req)) return send(req, res, 403, { code: 403, error_code: "not_admin", msg: "forbidden" });
+    if (Object.values(USERS).some((x) => x.email === body.email)) return send(req, res, 422, { code: 422, error_code: "email_exists", msg: "A user with this email address has already been registered" });
+    return send(req, res, 200, { id: "0a000000-0000-4000-8000-0000000000ff", aud: "authenticated", role: "authenticated", email: body.email, app_metadata: {}, user_metadata: body.user_metadata ?? {}, identities: [], created_at: NOW, updated_at: NOW });
+  }
+  // روابط البريد: الرمز "confirm-<اسم>" لتأكيد الإيميل و"recover-<اسم>" للاسترجاع. أي شيء آخر منتهٍ.
+  if (path === "/auth/v1/verify" && req.method === "POST") {
+    const m = /^(confirm|recover)-([a-z]+)$/.exec(String(body.token_hash ?? ""));
+    const u = m ? USERS[m[2]] : null;
+    const typeOk = m && (m[1] === "recover" ? body.type === "recovery" : body.type === "signup" || body.type === "email");
+    return u && typeOk ? send(req, res, 200, session(u)) : send(req, res, 403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" });
+  }
+  if (path === "/auth/v1/signup") return send(req, res, 422, { code: 422, error_code: "signup_disabled", msg: "Signups not allowed for this instance" });
+  if (path === "/auth/v1/signup-old") return send(req, res, 200, { id: "0a000000-0000-4000-8000-0000000000ff", aud: "authenticated", role: "authenticated", email: body.email, confirmation_sent_at: NOW, app_metadata: {}, user_metadata: {}, identities: [], created_at: NOW, updated_at: NOW });
   if (path === "/auth/v1/recover" || path === "/auth/v1/resend") return send(req, res, 200, {});
   if (path === "/auth/v1/logout") return send(req, res, 204);
   if (path.startsWith("/auth/v1/admin/users/")) {
@@ -110,7 +133,19 @@ createServer(async (req, res) => {
     const fn = path.slice("/rest/v1/rpc/".length);
     const ownerOnly = () => (me?.role === "owner" ? null : send(req, res, 403, { code: "42501", message: "forbidden" }));
     if (fn === "public_app_flags") return send(req, res, 200, [{ signup_open: settings.signup_open, indexing_allowed: settings.indexing_allowed }]);
+    if (fn === "rate_limit_peek") return isService(req) ? send(req, res, 200, [{ allowed: true, remaining: 99, retry_after_seconds: 0 }]) : send(req, res, 403, { code: "42501", message: "permission denied" });
     if (fn === "rate_limit_hit") return isService(req) ? send(req, res, 200, [{ allowed: true, remaining: 99, retry_after_seconds: 0 }]) : send(req, res, 403, { code: "42501", message: "permission denied" });
+    if (fn === "set_my_phone") {
+      if (!me) return send(req, res, 401, { code: "PGRST301", message: "JWT required" });
+      me.phone = body.p_phone ?? null;
+      return send(req, res, 200, "ok");
+    }
+    if (fn === "sync_push" && me) {
+      const changes = body.p_changes ?? [];
+      pushed.push({ as: me.id, changes });
+      return send(req, res, 200, changes.map((c, i) => ({ tbl: c.tbl, id: c.row?.id, status: "ok", server_rev: pushed.length * 1000 + i })));
+    }
+    if (fn === "expired_photo_shares") return send(req, res, 200, []);
     if (fn === "sync_pull" || fn === "sync_push") return me ? send(req, res, 200, []) : send(req, res, 401, { code: "PGRST301", message: "JWT required" });
     if (fn === "support_recipient") return send(req, res, 200, me ? USERS.owner.id : null);
     if (fn === "admin_stats") return ownerOnly() ?? send(req, res, 200, { accounts: 3, confirmed: 3, disabled: 1, new_7d: 1, new_30d: 3, active_7d: 2, workouts: 41, workouts_7d: 9, sets: 612, active_photo_shares: 0 });
@@ -133,6 +168,16 @@ createServer(async (req, res) => {
       const id = (url.searchParams.get("id") ?? "").replace(/^eq\./, "");
       const target = isService(req) || me?.role === "owner" || me?.id === id ? byId[id] : null;
       return rows(target ? [profile(target)] : []);
+    }
+    if (table === "user_keys") {
+      if (!me) return rows([]);
+      if (req.method === "POST") {
+        if (userKeys[me.id]) return send(req, res, 409, { code: "23505", message: "duplicate key" });
+        userKeys[me.id] = { user_id: me.id, version: 1, ...body };
+        return send(req, res, 201, [userKeys[me.id]]);
+      }
+      if (req.method === "PATCH" && userKeys[me.id]) Object.assign(userKeys[me.id], body);
+      return rows(userKeys[me.id] ? [userKeys[me.id]] : []);
     }
     if (table === "app_settings") {
       if (req.method === "PATCH" && me?.role === "owner") Object.assign(settings, body);

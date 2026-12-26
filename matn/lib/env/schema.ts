@@ -26,9 +26,23 @@ export interface PublicEnv {
 export interface ServerEnv {
   serviceRoleKey: string | null;
   turnstileSecret: string | null;
-  /** app = الموقع يتحقق من كلاودفلير بنفسه. supabase = يمرَّر الرمز لسوبابيس ليتحقق هو. */
   ownerEmails: readonly string[];
   rateLimitSalt: string;
+  /**
+   * الترويسة التي يكتب فيها الوسيط الموثوق عنوان العميل (صغيرة الحروف)، أو null = لا ترويسة موثوقة:
+   * كل العملاء يُحسبون عنوانًا واحدًا (فشل مغلق) بدل تصديق ترويسة يكتبها العميل نفسه.
+   */
+  trustedIpHeader: string | null;
+}
+
+const IP_HEADERS = ["x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for", "cf-connecting-ip", "fly-client-ip"] as const;
+
+/** TRUSTED_IP_HEADER صريح، وإلا على فيرسل ترويسته الخاصة، وإلا لا شيء. قيمة غير معروفة = لا شيء. */
+export function parseTrustedIpHeader(source: EnvSource): string | null {
+  const explicit = read(source, "TRUSTED_IP_HEADER")?.toLowerCase() ?? null;
+  if (explicit === "none") return null;
+  if (explicit) return (IP_HEADERS as readonly string[]).includes(explicit) ? explicit : null;
+  return read(source, "VERCEL") === "1" ? "x-vercel-forwarded-for" : null;
 }
 
 export class EnvError extends Error {
@@ -84,6 +98,7 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     ownerEmails: parseOwnerEmails(read(source, "OWNER_EMAILS")),
     // ملح بصمات حد المحاولات: مفتاح الخدمة سري وثابت لكل نشر، فلا نحتاج متغيرًا إضافيًا.
     rateLimitSalt: read(source, "RATE_LIMIT_SALT") ?? read(source, "SUPABASE_SERVICE_ROLE_KEY") ?? "matn-local",
+    trustedIpHeader: parseTrustedIpHeader(source),
   };
 }
 

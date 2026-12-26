@@ -10,12 +10,14 @@ import type { MessageKey } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/react";
 import { AuthLink, AuthShell, FormNote } from "./auth-shell";
 import { PasswordField } from "./password-field";
+import { Turnstile, turnstileEnabled } from "./turnstile";
 import { useQueryParam } from "./use-query";
 
 const NOTICES: Record<string, { key: MessageKey; tone: "danger" | "success" | "info" }> = {
   link: { key: "auth.notice.link", tone: "danger" },
   oauth: { key: "auth.notice.oauth", tone: "danger" },
   password: { key: "auth.notice.passwordChanged", tone: "success" },
+  confirmed: { key: "auth.notice.confirmed", tone: "success" },
   out: { key: "auth.notice.signedOut", tone: "info" },
   deleted: { key: "auth.notice.deleted", tone: "info" },
 };
@@ -30,6 +32,10 @@ export function LoginForm() {
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
+  // فحص الإنسان يظهر فقط عندما يطلبه السيرفر (محاولات فاشلة كثيرة على هذا الإيميل): AUD-05.
+  const [needsHuman, setNeedsHuman] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
+  const [round, setRound] = useState(0);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -39,13 +45,21 @@ export function LoginForm() {
     if (!parsed.success) return setErrors(fieldErrors(parsed.error));
     setErrors({});
     setBusy(true);
-    const res = await api("/api/auth/login", { body: parsed.data });
+    const res = await api("/api/auth/login", { body: { ...parsed.data, turnstileToken: needsHuman ? (token ?? undefined) : undefined } });
     if (res.ok) {
-      // تحميل كامل: مزوّد الحساب يقرأ الجلسة الجديدة، ينقل بيانات الضيف ويشغّل المزامنة.
+      // تحميل كامل: مزوّد الحساب يقرأ الجلسة الجديدة ويشغّل المزامنة (بيانات الضيف لا تنتقل إلا بسؤال صريح).
       hardNavigate(safeNextPath(next, "/account?welcome=1"));
       return;
     }
     setBusy(false);
+    setToken(null);
+    setRound((n) => n + 1);
+    if (res.error === "captcha_required") {
+      // كلمة السر تبقى في الخانة: يكمل الفحص ويضغط دخول مرة واحدة.
+      setNeedsHuman(turnstileEnabled);
+      setFormError(apiMessage(t, res));
+      return;
+    }
     setPassword("");
     setErrors(res.fields);
     setFormError(apiMessage(t, res));
@@ -99,6 +113,7 @@ export function LoginForm() {
           error={fieldMessage(t, errors.email)}
         />
         <PasswordField label={t("auth.field.password")} name="password" value={password} onChange={setPassword} autoComplete="current-password" error={fieldMessage(t, errors.password)} />
+        {needsHuman && <Turnstile onToken={setToken} resetKey={round} />}
         {formError && <FormNote tone="danger">{formError}</FormNote>}
         <Button type="submit" size="lg" fullWidth loading={busy}>
           {t("auth.login.submit")}

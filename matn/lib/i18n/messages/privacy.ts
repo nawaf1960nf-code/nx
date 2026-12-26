@@ -5,7 +5,7 @@ import { defineMessages, g } from "../core";
  */
 export const privacy = defineMessages({
   "privacy.title": { ar: "سياسة الخصوصية", en: "Privacy policy" },
-  "privacy.updated": { ar: "آخر تحديث: 25 ديسمبر 2026", en: "Last updated: 25 December 2026" },
+  "privacy.updated": { ar: "آخر تحديث: 26 ديسمبر 2026", en: "Last updated: 26 December 2026" },
   "privacy.intro": {
     ar: "هذه الصفحة تشرح بكلام مباشر ما الذي يحفظه مَتن، وأين، ومن يقدر يراه. هي وصف لما يفعله التطبيق فعلًا وليست استشارة قانونية ولا ضمانًا. مَتن نسخة تجريبية.",
     en: "This page says plainly what Matn stores, where, and who can see it. It describes what the app actually does; it is not legal advice or a guarantee. Matn is a trial version.",
@@ -27,10 +27,10 @@ export const privacy = defineMessages({
   },
   "privacy.account.sync": {
     ar: g(
-      "نسخة من سجلاتك حتى ترجع لك على أي جهاز: جلسات التمرين والمجموعات، قياسات الجسم، إجابات البداية والإعدادات والبرامج التي اخترتها، وأي سجل صحي تدخله بنفسك. هذه بيانات صحية حساسة، ولا نحفظها إلا لأنك فتحت حسابًا وطلبت حفظها.",
-      "نسخة من سجلاتك حتى ترجع لك على أي جهاز: جلسات التمرين والمجموعات، قياسات الجسم، سجل الدورة إن سجلتِه، إجابات البداية والإعدادات والبرامج التي اخترتِها، وأي سجل صحي تدخلينه بنفسك. هذه بيانات صحية حساسة، ولا نحفظها إلا لأنك فتحتِ حسابًا وطلبتِ حفظها.",
+      "نسخة من سجلاتك حتى ترجع لك على أي جهاز: جلسات التمرين والمجموعات، قياسات الجسم، إجابات البداية والإعدادات والبرامج التي اخترتها، وأي سجل صحي تدخله بنفسك. هذه بيانات صحية حساسة، ولا نحفظها إلا لأنك فتحت حسابًا وطلبت حفظها. سجل الدورة وقياسات الجسم لا تُرفع إلا مشفَّرة بعبارة سر تضبطها أنت، وقبل ضبطها تبقى على جهازك. وما سجّلته على الجهاز قبل الدخول لا ينتقل لحسابك إلا إذا اخترت ذلك صراحةً.",
+      "نسخة من سجلاتك حتى ترجع لك على أي جهاز: جلسات التمرين والمجموعات، قياسات الجسم، سجل الدورة إن سجلتِه، إجابات البداية والإعدادات والبرامج التي اخترتِها، وأي سجل صحي تدخلينه بنفسك. هذه بيانات صحية حساسة، ولا نحفظها إلا لأنك فتحتِ حسابًا وطلبتِ حفظها. سجل الدورة وقياسات الجسم لا تُرفع إلا مشفَّرة بعبارة سر تضبطينها أنتِ، وقبل ضبطها تبقى على جهازك. وما سجّلتِه على الجهاز قبل الدخول لا ينتقل لحسابك إلا إذا اخترتِ ذلك صراحةً.",
     ),
-    en: "A copy of your records so they follow you to any device: workout sessions and sets, body measurements, a cycle log if you keep one, onboarding answers, settings and the programmes you chose, and any health entry you make yourself. These are sensitive health data, stored only because you opened an account and asked for them to be kept.",
+    en: "A copy of your records so they follow you to any device: workout sessions and sets, body measurements, a cycle log if you keep one, onboarding answers, settings and the programmes you chose, and any health entry you make yourself. These are sensitive health data, stored only because you opened an account and asked for them to be kept. The cycle log and body measurements are uploaded only encrypted with a passphrase you set; until you set it they stay on your device. What you recorded on the device before signing in moves into your account only if you explicitly choose so.",
   },
   "privacy.account.technical": {
     ar: "بيانات تقنية: كوكيز الجلسة (لتبقى داخلًا)، ووقت آخر دخول. لحماية صفحات التسجيل والدخول من المحاولات الآلية نحسب بصمة غير قابلة للعكس من عنوان الشبكة ونحفظها مؤقتًا (تُمسح خلال يومين)، ولا نحفظ العنوان نفسه.",
@@ -49,15 +49,15 @@ export const privacy = defineMessages({
     en: "The database is set so that an account can read only its own rows, and an automated test tries to read, change and delete from another account and checks that it fails.",
   },
   "privacy.who.owner": {
-    ar: "صاحب الموقع يرى من لوحته: الاسم، الإيميل، رقم الجوال، تاريخ التسجيل، آخر دخول، وهل الحساب معطّل، ومعها أعداد إجمالية (كم حساب، كم تمرين). اللوحة لا تعرض تمارينك ولا قياساتك ولا صورك ولا سجل الدورة.",
-    en: "From the dashboard the site owner sees: name, email, mobile number, sign-up date, last sign-in and whether the account is disabled, plus totals (how many accounts, how many workouts). The dashboard does not show your training, measurements, photos or cycle log.",
+    ar: "صاحب الموقع يرى من لوحته: الاسم، الإيميل، رقم الجوال، تاريخ التسجيل، آخر دخول، وهل الحساب معطّل، ومعها أعداد إجمالية (كم حساب، كم تمرين). تاريخ الميلاد والجنس متاحان له أيضًا من القاعدة وإن لم تعرضهما اللوحة. اللوحة لا تعرض تمارينك ولا قياساتك ولا صورك ولا سجل الدورة. والأعداد الإجمالية حين يكون عدد المستخدمين قليلًا جدًا تدل عمليًا على نشاط أصحابها.",
+    en: "From the dashboard the site owner sees: name, email, mobile number, sign-up date, last sign-in and whether the account is disabled, plus totals (how many accounts, how many workouts). Date of birth and sex are also available to the owner from the database even though the dashboard does not display them. The dashboard does not show your training, measurements, photos or cycle log. When there are very few users, the totals in practice reveal those users’ activity.",
   },
   "privacy.who.honest": {
     ar: g(
-      "وبصراحة: بياناتك على السيرفر ليست مشفّرة بمفتاح عندك وحدك. من يملك صلاحية إدارة قاعدة البيانات نفسها (صاحب الموقع عبر لوحة المزوّد، والمزوّد) يستطيع تقنيًا الوصول إليها خارج التطبيق. إذا كان هذا لا يناسبك فاستخدم مَتن بدون حساب.",
-      "وبصراحة: بياناتك على السيرفر ليست مشفّرة بمفتاح عندك وحدك. من يملك صلاحية إدارة قاعدة البيانات نفسها (صاحب الموقع عبر لوحة المزوّد، والمزوّد) يستطيع تقنيًا الوصول إليها خارج التطبيق. إذا كان هذا لا يناسبك فاستخدمي مَتن بدون حساب.",
+      "وبصراحة: سجل الدورة وقياسات الجسم تُشفَّر على جهازك بعبارة سر عندك وحدك قبل رفعها، فلا يقدر صاحب الموقع ولا المزوّد قراءتها (وإذا نسيت العبارة فلا أحد يقدر يرجّعها لك من السيرفر). باقي بياناتك على السيرفر (التمارين والأوزان، إجابات البداية والإعدادات والبرامج، سجل التغذية والجاهزية والاختبارات، بيانات الحساب) ليست مشفّرة بمفتاح عندك وحدك: من يملك صلاحية إدارة قاعدة البيانات نفسها (صاحب الموقع عبر لوحة المزوّد، والمزوّد) يستطيع تقنيًا الوصول إليها خارج التطبيق. وما يبقى ظاهرًا حتى للسجلات المشفَّرة: عددها وأوقات إنشائها وتعديلها وحجمها التقريبي. إذا كان هذا لا يناسبك فاستخدم مَتن بدون حساب.",
+      "وبصراحة: سجل الدورة وقياسات الجسم تُشفَّر على جهازك بعبارة سر عندك وحدك قبل رفعها، فلا يقدر صاحب الموقع ولا المزوّد قراءتها (وإذا نسيتِ العبارة فلا أحد يقدر يرجّعها لك من السيرفر). باقي بياناتك على السيرفر (التمارين والأوزان، إجابات البداية والإعدادات والبرامج، سجل التغذية والجاهزية والاختبارات، بيانات الحساب) ليست مشفّرة بمفتاح عندك وحدك: من يملك صلاحية إدارة قاعدة البيانات نفسها (صاحب الموقع عبر لوحة المزوّد، والمزوّد) يستطيع تقنيًا الوصول إليها خارج التطبيق. وما يبقى ظاهرًا حتى للسجلات المشفَّرة: عددها وأوقات إنشائها وتعديلها وحجمها التقريبي. إذا كان هذا لا يناسبك فاستخدمي مَتن بدون حساب.",
     ),
-    en: "And honestly: your data on the server is not encrypted with a key only you hold. Whoever administers the database itself (the site owner through the provider’s console, and the provider) can technically reach it outside the app. If that does not suit you, use Matn without an account.",
+    en: "And honestly: your cycle log and body measurements are encrypted on your device with a passphrase only you hold before upload, so neither the site owner nor the provider can read them (and if you forget the passphrase, nobody can recover them from the server for you). The rest of your data on the server (training and weights, onboarding answers, settings and programmes, nutrition, readiness and test logs, account details) is not encrypted with a key only you hold: whoever administers the database itself (the site owner through the provider’s console, and the provider) can technically reach it outside the app. What stays visible even for encrypted records: how many there are, when they were created and changed, and their approximate size. If that does not suit you, use Matn without an account.",
   },
 
   "privacy.share.title": { ar: "مشاركة صورة مع الدعم", en: "Sharing a photo with support" },
@@ -86,8 +86,8 @@ export const privacy = defineMessages({
 
   "privacy.retention.title": { ar: "مدة الحفظ", en: "How long we keep it" },
   "privacy.retention.body": {
-    ar: "بياناتك تبقى ما دام حسابك موجودًا. ما تحذفه من سجلاتك يبقى 30 يومًا للتراجع ثم يُمسح نهائيًا. الخروج من الحساب لا يمسح نسخة الجهاز.",
-    en: "Your data is kept for as long as your account exists. Records you delete stay for 30 days so you can undo, then are removed for good. Signing out does not erase the copy on the device.",
+    ar: "بياناتك تبقى ما دام حسابك موجودًا. ما تحذفه من سجلاتك يبقى على السيرفر 30 يومًا على الأقل من لحظة وصول الحذف إليه (للتراجع)، ثم يُمسح نهائيًا في مهمة تنظيف يومية يشغّلها صاحب الموقع. صورة شاركتها مع الدعم يُمسح ملفها عند إلغائك المشاركة، أو بعد انتهاء مدتها عند أول تنظيف. الخروج من الحساب لا يمسح نسخة الجهاز.",
+    en: "Your data is kept for as long as your account exists. Records you delete stay on the server for at least 30 days from the moment the deletion reached it (so you can undo), then are removed for good by a daily clean-up job the site owner runs. The file of a photo you shared with support is erased when you revoke the share, or after it expires at the next clean-up. Signing out does not erase the copy on the device.",
   },
 
   "privacy.minors.title": { ar: "من هم دون 18", en: "People under 18" },

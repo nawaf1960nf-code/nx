@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useCallback, useMemo } from "react";
 import { MUSCLE_NAMES } from "@/components/body/muscle-names";
+import { useUserLevel } from "@/components/coach/hooks";
 import { useExerciseLibrary } from "@/components/library/use-library";
 import { useExerciseNames } from "@/components/workout/names";
 import { useReasonText } from "@/components/workout/shared";
@@ -20,7 +21,7 @@ import { planFor, useActiveProgram, useToday, type ActiveProgram, type TodayPlan
 
 const toLocalDate: ToLocalDate = (at) => localDate(new Date(at));
 
-/** المستوى ثابت على مستوى البرنامج (أو متوسط) إلى أن يوجد ملف مستخدم؛ انظر KNOWN_ISSUES. */
+/** مستوى المستخدم (اختبار المستوى/الإعداد الأولي) ثم مستوى البرنامج؛ «متوسط» فقط إذا لم يُعرف أي منهما. */
 const DEFAULT_LEVEL: Level = "intermediate";
 
 export interface ProgressData {
@@ -50,6 +51,7 @@ export function useProgressData(): ProgressData | undefined {
   const settings = useSettings();
   const active = useActiveProgram(userId);
   const lib = useExerciseLibrary();
+  const user = useUserLevel();
   const sessions = useLiveQuery(() => getRepo().listRecords("sessions", userId), [userId], undefined);
   const sets = useLiveQuery(() => getRepo().listRecords("sets", userId), [userId], undefined);
   const bodyMetrics = useLiveQuery(() => getRepo().listRecords("bodyMetrics", userId), [userId], undefined);
@@ -59,7 +61,7 @@ export function useProgressData(): ProgressData | undefined {
   const libraryPending = lib.status === "loading";
 
   return useMemo(() => {
-    if (today === null || settings === undefined || active === undefined || libraryPending) return undefined;
+    if (today === null || settings === undefined || active === undefined || libraryPending || user === undefined) return undefined;
     if (sessions === undefined || sets === undefined || bodyMetrics === undefined || fitnessTests === undefined || readinessLogs === undefined) return undefined;
     const plan = active ? planFor(active, today) : null;
     const plannedPerWeek = plan ? plan.plan.days.filter((d) => d.day !== null).length : 0;
@@ -71,7 +73,7 @@ export function useProgressData(): ProgressData | undefined {
       active,
       plan,
       frame: frameFor(active ? { startedOn: active.record.startedOn as ISODate, plannedPerWeek } : null, today),
-      level: active?.program.level ?? DEFAULT_LEVEL,
+      level: user.level ?? active?.program.level ?? DEFAULT_LEVEL,
       sessions,
       sets,
       bodyMetrics,
@@ -82,7 +84,7 @@ export function useProgressData(): ProgressData | undefined {
       bodyWeightG: latestBodyWeightG(bodyMetrics),
       toLocalDate,
     };
-  }, [userId, today, settings, active, libraryPending, sessions, sets, bodyMetrics, fitnessTests, readinessLogs, library]);
+  }, [userId, today, settings, active, libraryPending, sessions, sets, bodyMetrics, fitnessTests, readinessLogs, library, user]);
 }
 
 export interface Fmt {

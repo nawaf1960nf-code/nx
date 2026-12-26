@@ -1,7 +1,8 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { quiet } from "./helpers";
+import { linkIntentValue } from "../../lib/auth/link-intent";
+import { dbReady, putRows, quiet, setRecord, syncMeta } from "./helpers";
 
 /**
  * الحسابات «مفعّلة» مقابل خادم سوبابيس وهمي محلي (tests/e2e/auth-stub/supabase-stub.mjs).
@@ -18,6 +19,7 @@ import { quiet } from "./helpers";
  *   NEXT_PUBLIC_SUPABASE_URL=http://localhost:54399 NEXT_PUBLIC_SUPABASE_ANON_KEY=stub-anon-key
  *   NEXT_PUBLIC_TURNSTILE_SITE_KEY=stub-site-key NEXT_PUBLIC_SITE_URL=http://localhost:3225
  *   SUPABASE_SERVICE_ROLE_KEY=stub-service-role-key TURNSTILE_SECRET_KEY=stub-turnstile-secret OWNER_EMAILS=owner@matn.test
+ *   TRUSTED_IP_HEADER=x-real-ip   (الاختبارات تعطي كل اختبار عنوانًا؛ بدونها كل الطلبات عنوان واحد ويُستنفد حد العنوان)
  */
 
 const enabled = process.env.MATN_E2E_AUTH_STUB === "1";
@@ -38,7 +40,7 @@ test.describe("accounts against a local Supabase stub", () => {
   test.beforeEach(async ({ page, context }, info) => {
     await quiet(page);
     // حد المحاولات لكل عنوان: كل اختبار يأخذ عنوانًا خاصًا حتى لا تستهلك الاختبارات حصة بعضها.
-    // (خارج فيرسل هذه الترويسة يكتبها العميل نفسه؛ انظر KNOWN_ISSUES 69.)
+    // (تُقرأ فقط لأن بناء الاختبار يضبط TRUSTED_IP_HEADER=x-real-ip؛ بلا هذا الضبط تُتجاهل: AUD-07.)
     const ip = `10.${info.project.name === "mobile" ? 1 : 2}.${info.workerIndex % 250}.${(info.testId.length * 7 + info.title.length + info.repeatEachIndex) % 250}`;
     await context.setExtraHTTPHeaders({ "x-real-ip": ip });
     // سكربت Turnstile من كلاودفلير غير متاح في بيئة الاختبار: بديل يرسم مربعًا ويعطي رمزًا وهميًا.
@@ -102,57 +104,147 @@ test.describe("accounts against a local Supabase stub", () => {
     expect(await sessionCookies(context)).toHaveLength(0);
   });
 
-  test("user: guest data moves to the account on first login; account page works; /admin stays 404", async ({ page, context }) => {
-    // ضيف يسجّل شيئًا أولًا
-    await page.goto("/");
-    await expect.poll(() => page.evaluate(async () => (await indexedDB.databases()).some((d) => d.name === "matn")), { timeout: 15_000 }).toBe(true);
-    await page.evaluate(async () => {
+  const SARA_ID = "0a000000-0000-4000-8000-000000000002";
+  type Pushed = { as: string; changes: { tbl: string; row: Record<string, unknown> }[] }[];
+  const pushedRows = async (page: Page) => ((await (await page.request.get(`${STUB}/__pushed`)).json()) as Pushed).filter((p) => p.as === SARA_ID).flatMap((p) => p.changes);
+  const owners = (page: Page, table: string) =>
+    page.evaluate(async (table) => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
         const r = indexedDB.open("matn");
         r.onsuccess = () => resolve(r.result);
         r.onerror = () => reject(r.error);
       });
-      const now = new Date().toISOString();
-      const meta = { userId: "guest", createdAt: now, updatedAt: now, deviceId: "e2e", rev: 1, baseServerRev: null, deletedAt: null, sync: "local" };
-      await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(["sessions", "sets"], "readwrite");
-        tx.objectStore("sessions").put({ ...meta, id: "11111111-aaaa-4aaa-8aaa-000000000001", programId: null, dayId: null, weekIndex: null, title: "صدر", startedAt: now, endedAt: now, status: "done", gymId: null, readiness: null });
-        tx.objectStore("sets").put({ ...meta, id: "11111111-aaaa-4aaa-8aaa-000000000002", sessionId: "11111111-aaaa-4aaa-8aaa-000000000001", exerciseId: "barbell-bench-press", itemId: null, blockId: null, setIndex: 0, kind: "work", loadType: "barbell_total", weightG: 62500, enteredValue: 62.5, enteredUnit: "kg", reps: 8, rir: 2, durationSec: null, distanceM: null, machineLabel: null, gymId: null, performedAt: now });
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+      const all = await new Promise<{ id: string; userId: string }[]>((resolve, reject) => {
+        const r = db.transaction(table).objectStore(table).getAll();
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
       });
       db.close();
-    });
+      return all.map((s) => `${s.id}|${s.userId}`).sort();
+    }, table);
+
+  async function seedGuest(page: Page, setId: string, cycleId: string) {
+    await page.goto("/");
+    await dbReady(page);
+    await putRows(page, "sets", [setRecord(setId, "barbell-bench-press", 62500, 8, "2026-12-20T17:00:00.000Z")]);
+    await putRows(page, "cycleLogs", [{ ...syncMeta(cycleId), date: "2026-12-18", kind: "period_start", flow: 2, note: "private note" }]);
+  }
+
+  // AUD-01 + التشفير: لا شيء من بيانات الضيف ينتقل أو يُرفع قبل اختيار صريح؛ الاختيار يُحفظ؛ سجل الدورة لا يُرفع إلا مشفَّرًا.
+  test("guest data: explicit choice after login, remembered; private records upload only encrypted", async ({ page, context }, info) => {
+    test.setTimeout(120_000);
+    const n = info.project.name === "mobile" ? 1 : 2;
+    const setId = `11111111-aaaa-4aaa-8aaa-00000000000${n}`;
+    const cycleId = `22222222-aaaa-4aaa-8aaa-00000000000${n}`;
+    await page.request.get(`${STUB}/__reset`);
+    await seedGuest(page, setId, cycleId);
 
     await login(page, SARA);
-    await expect(page).toHaveURL(/\/account/);
     await expect(page.getByTestId("account-screen")).toBeVisible();
+    const dialog = page.getByRole("dialog").filter({ has: page.getByTestId("guest-data-dialog") });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(SARA.email);
+    expect((await sessionCookies(context)).length).toBeGreaterThan(0);
+    // القرار لازم: Esc لا يغلقه، وما دام معلّقًا لا يتغير مالك أي سجل ولا يُرفع شيء.
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(2500);
+    await expect(dialog).toBeVisible();
+    expect(await owners(page, "sets")).toEqual([`${setId}|guest`]);
+    expect(await pushedRows(page)).toEqual([]);
+
+    // «أبقها على الجهاز فقط»: تبقى للضيف ولا تُرفع.
+    await page.getByTestId("guest-keep").click();
+    await expect(dialog).toBeHidden();
+    await page.waitForTimeout(1500);
+    expect(await owners(page, "sets")).toEqual([`${setId}|guest`]);
+    expect(await pushedRows(page)).toEqual([]);
+
+    // الاختيار محفوظ لهذا الحساب على هذا الجهاز: دخول ثانٍ لا يسأل ولا ينقل.
+    await page.getByTestId("logout").click();
+    await expect(page).toHaveURL(/\/login\?notice=out/);
+    await login(page, SARA);
+    await expect(page.getByTestId("profile-form")).toBeVisible();
+    await expect(page.getByTestId("guest-move-later")).toBeVisible();
+    await expect(page.getByTestId("guest-data-dialog")).toBeHidden();
+    expect(await owners(page, "sets")).toEqual([`${setId}|guest`]);
+
+    // النقل لاحقًا من صفحة الحساب، بتأكيد.
+    await page.getByTestId("guest-move-later").click();
+    await page.getByTestId("guest-move-later-confirm").click();
+    await expect.poll(() => owners(page, "sets"), { timeout: 15_000 }).toEqual([`${setId}|${SARA_ID}`]);
+    expect(await owners(page, "cycleLogs")).toEqual([`${cycleId}|${SARA_ID}`]);
+    await expect.poll(async () => (await pushedRows(page)).filter((c) => c.row.id === setId).map((c) => `${c.tbl}:${String(c.row.weight_g)}`), { timeout: 20_000 }).toContain("set_logs:62500");
+    // سجل الدورة محجوز: لا عبارة سر بعد، فلا يُرفع بأي شكل.
+    await page.waitForTimeout(1500);
+    expect((await pushedRows(page)).filter((c) => c.tbl === "cycle_logs")).toEqual([]);
+    const vault = page.locator('[data-section="vault"]');
+    await expect(vault).toHaveAttribute("data-vault-status", "none");
+
+    // ضبط عبارة السر: الآن يُرفع، مشفَّرًا فقط.
+    await vault.locator('input[name="vault-new"]').fill("قصير");
+    await vault.locator('input[name="vault-repeat"]').fill("قصير");
+    await page.getByTestId("vault-submit").click();
+    await expect(vault.getByRole("alert")).toBeVisible();
+    await expect(vault).toHaveAttribute("data-vault-status", "none");
+    await vault.locator('input[name="vault-new"]').fill("جملة سر طويلة للاختبار 47");
+    await vault.locator('input[name="vault-repeat"]').fill("جملة سر طويلة للاختبار 47");
+    await page.getByTestId("vault-submit").click();
+    await expect(vault).toHaveAttribute("data-vault-status", "unlocked", { timeout: 30_000 });
+    await expect.poll(async () => (await pushedRows(page)).filter((c) => c.row.id === cycleId).length, { timeout: 20_000 }).toBeGreaterThan(0);
+    const cycleWire = (await pushedRows(page)).filter((c) => c.tbl === "cycle_logs");
+    for (const c of cycleWire) {
+      expect(String(c.row.enc)).toMatch(/^v1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]+$/);
+      expect(c.row).toMatchObject({ logged_on: "1970-01-01", kind: "note", flow: null, note: null });
+    }
+    expect(JSON.stringify(cycleWire)).not.toMatch(/private note|period_start|2026-12-18/);
+    // النسخة المحلية تبقى مقروءة كما هي.
+    expect(await page.evaluate(async (id) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const r = indexedDB.open("matn");
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+      const row = await new Promise<{ note: string; kind: string }>((resolve, reject) => {
+        const r = db.transaction("cycleLogs").objectStore("cycleLogs").get(id);
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+      db.close();
+      return `${row.kind}|${row.note}`;
+    }, cycleId)).toBe("period_start|private note");
+
+    // المفتاح يبقى على الجهاز بين الزيارات، ويُمسح عند الخروج؛ بعدها تُطلب العبارة، والخاطئة تُرفض.
+    await page.reload();
+    await expect(page.locator('[data-section="vault"]')).toHaveAttribute("data-vault-status", "unlocked", { timeout: 15_000 });
+    await page.getByTestId("logout").click();
+    await expect(page).toHaveURL(/\/login\?notice=out/);
+    await login(page, SARA);
+    const again = page.locator('[data-section="vault"]');
+    await expect(again).toHaveAttribute("data-vault-status", "locked", { timeout: 15_000 });
+    await again.locator('input[name="vault-current"]').fill("عبارة خاطئة تمامًا 1");
+    await page.getByTestId("vault-submit").click();
+    await expect(again.getByRole("alert")).toBeVisible({ timeout: 30_000 });
+    await expect(again).toHaveAttribute("data-vault-status", "locked");
+    await again.locator('input[name="vault-current"]').fill("جملة سر طويلة للاختبار 47");
+    await page.getByTestId("vault-submit").click();
+    await expect(again).toHaveAttribute("data-vault-status", "unlocked", { timeout: 30_000 });
+  });
+
+  test("guest data: «move» reowns and uploads; account page works; /admin stays 404; sign-out keeps the device copy", async ({ page, context }, info) => {
+    const n = info.project.name === "mobile" ? 3 : 4;
+    const setId = `11111111-aaaa-4aaa-8aaa-00000000000${n}`;
+    await page.request.get(`${STUB}/__reset`);
+    await seedGuest(page, setId, `22222222-aaaa-4aaa-8aaa-00000000000${n}`);
+    await login(page, SARA);
+    await expect(page.getByTestId("guest-data-dialog")).toBeVisible();
+    await page.getByTestId("guest-move").click();
+    await expect(page.getByTestId("guest-data-dialog")).toBeHidden();
+    await expect.poll(() => owners(page, "sets"), { timeout: 15_000 }).toEqual([`${setId}|${SARA_ID}`]);
+    await expect.poll(async () => (await pushedRows(page)).some((c) => c.row.id === setId), { timeout: 20_000 }).toBe(true);
+
     await expect(page.getByTestId("profile-form")).toBeVisible();
     await expect(page.locator('input[name="name"]')).toHaveValue("سارة القحطاني");
     await expect(page.locator('input[name="tel"]')).toHaveValue("051 234 5678");
-    expect((await sessionCookies(context)).length).toBeGreaterThan(0);
-
-    // سجلات الضيف صارت للحساب: نفس المعرّف، نفس الوزن، ولا شيء بقي للضيف
-    await expect
-      .poll(
-        () =>
-          page.evaluate(async () => {
-            const db = await new Promise<IDBDatabase>((resolve, reject) => {
-              const r = indexedDB.open("matn");
-              r.onsuccess = () => resolve(r.result);
-              r.onerror = () => reject(r.error);
-            });
-            const all = await new Promise<{ id: string; userId: string; weightG: number }[]>((resolve, reject) => {
-              const r = db.transaction("sets").objectStore("sets").getAll();
-              r.onsuccess = () => resolve(r.result);
-              r.onerror = () => reject(r.error);
-            });
-            db.close();
-            return all.map((s) => `${s.id}|${s.userId}|${s.weightG}`);
-          }),
-        { timeout: 15_000 },
-      )
-      .toEqual(["11111111-aaaa-4aaa-8aaa-000000000002|0a000000-0000-4000-8000-000000000002|62500"]);
 
     // لا رابط للوحة المالك، واللوحة نفسها غير موجودة لهذا الحساب
     await expect(page.getByTestId("open-admin")).toHaveCount(0);
@@ -168,28 +260,84 @@ test.describe("accounts against a local Supabase stub", () => {
     // تعديل الملف: حقل غير مسموح يرفض الطلب كله
     const evil = await context.request.patch("/api/account/profile", { data: { fullName: "سارة", role: "owner" }, headers: SAME_ORIGIN });
     expect(evil.status()).toBe(422);
+    // جسم أكبر من الحد يُرفض قبل قراءته كاملًا (AUD-17)
+    const big = await context.request.patch("/api/account/profile", { data: { fullName: "س".repeat(40_000) }, headers: SAME_ORIGIN });
+    expect(big.status()).toBe(413);
 
     // الخروج: الجلسة تُمسح، والبيانات المحلية تبقى تحت معرّف الحساب
     await page.getByTestId("logout").click();
     await expect(page).toHaveURL(/\/login\?notice=out/);
     expect(await sessionCookies(context)).toHaveLength(0);
-    const kept = await page.evaluate(async () => {
-      const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const r = indexedDB.open("matn");
-        r.onsuccess = () => resolve(r.result);
-        r.onerror = () => reject(r.error);
-      });
-      const n = await new Promise<number>((resolve, reject) => {
-        const r = db.transaction("sets").objectStore("sets").count();
-        r.onsuccess = () => resolve(r.result);
-        r.onerror = () => reject(r.error);
-      });
-      db.close();
-      return n;
-    });
-    expect(kept).toBe(1);
+    expect(await owners(page, "sets")).toEqual([`${setId}|${SARA_ID}`]);
     await page.goto("/account");
     await expect(page).toHaveURL(/\/login/);
+  });
+
+  // AUD-01: رابط البريد لا يفعل شيئًا بفتحه، ولا يُدخل متصفحًا لم يطلبه.
+  test("email links: interstitial, no session from a confirmation link, recovery only in the requesting browser", async ({ page, context }) => {
+    const calls = async () => (await (await page.request.get(`${STUB}/__calls`)).json()) as { path: string }[];
+    const verifies = async () => (await calls()).filter((c) => c.path === "/auth/v1/verify").length;
+
+    // نوع غير مستخدم (magiclink): لا زر، لا طلب.
+    const before = await verifies();
+    await page.goto("/auth/confirm?token_hash=confirm-sara&type=magiclink");
+    await expect(page.getByTestId("confirm-link-screen")).toBeVisible();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByTestId("confirm-link-continue")).toHaveCount(0);
+
+    // تأكيد الإيميل: فتح الرابط وحده لا يستهلك الرمز ولا يتصل بمزوّد الحسابات، والرمز يختفي من العنوان.
+    await page.goto("/auth/confirm?token_hash=confirm-sara&type=signup");
+    await expect(page.getByTestId("confirm-link-continue")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(page.url()).not.toContain("token_hash");
+    expect(await verifies()).toBe(before);
+    await page.getByTestId("confirm-link-continue").click();
+    await expect(page).toHaveURL(/\/login\?notice=confirmed/);
+    await expect(page.getByTestId("login-screen")).toBeVisible();
+    expect(await verifies()).toBe(before + 1);
+    // التأكيد لا يُدخل المتصفح في أي حساب.
+    expect(await sessionCookies(context)).toHaveLength(0);
+
+    // رابط استرجاع لم يُطلب من هذا المتصفح: مرفوض، بلا جلسة.
+    await page.goto("/auth/confirm?token_hash=recover-sara&type=recovery");
+    await page.getByTestId("confirm-link-continue").click();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page).toHaveURL(/\/auth\/confirm$/);
+    expect(await sessionCookies(context)).toHaveLength(0);
+
+    // هذا المتصفح طلب استرجاعًا لحساب آخر (المالك)، والرابط لحساب سارة: مرفوض، والجلسة التي أنشأها التحقق تُمسح.
+    const base = `http://localhost:${process.env.PORT ?? "3000"}`;
+    const intent = async (email: string) => ({ name: "matn-link-intent", value: await linkIntentValue(email, "stub-service-role-key"), url: `${base}/api/auth`, httpOnly: true, sameSite: "Strict" as const });
+    await context.addCookies([await intent(OWNER.email)]);
+    await page.goto("/auth/confirm?token_hash=recover-sara&type=recovery");
+    await page.getByTestId("confirm-link-continue").click();
+    await expect(page.getByRole("alert")).toBeVisible();
+    expect(await sessionCookies(context)).toHaveLength(0);
+
+    // الطلب خرج من هذا المتصفح لنفس الحساب: يفتح صفحة تغيير كلمة السر.
+    await context.addCookies([await intent(SARA.email)]);
+    await page.goto("/auth/confirm?token_hash=recover-sara&type=recovery");
+    await page.getByTestId("confirm-link-continue").click();
+    await expect(page).toHaveURL(/\/reset\/update/);
+    expect((await sessionCookies(context)).length).toBeGreaterThan(0);
+
+    // المسار نفسه: GET لا يوجد، وطلب من موقع آخر مرفوض.
+    expect((await page.request.post("/api/auth/confirm", { data: { tokenHash: "confirm-sara", type: "signup" }, headers: { origin: "https://evil.example" } })).status()).toBe(403);
+    expect((await page.request.post("/api/auth/confirm", { data: { tokenHash: "confirm-sara", type: "magiclink" }, headers: SAME_ORIGIN })).status()).toBe(422);
+  });
+
+  // AUD-06
+  test("session cookies are Secure, SameSite=Lax, path /", async ({ page }) => {
+    const res = await page.request.post("/api/auth/login", { data: SARA, headers: SAME_ORIGIN });
+    expect(res.status()).toBe(200);
+    const cookies = res.headersArray().filter((h) => h.name.toLowerCase() === "set-cookie" && h.value.startsWith("sb-"));
+    expect(cookies.length).toBeGreaterThan(0);
+    for (const c of cookies) {
+      const flags = c.value.replace(/^[^;]*/, "");
+      expect(flags).toMatch(/;\s*Secure/i);
+      expect(flags).toMatch(/;\s*SameSite=Lax/i);
+      expect(flags).toMatch(/;\s*Path=\//i);
+    }
   });
 
   test("owner: admin dashboard loads through the server-checked routes", async ({ page, context }) => {
@@ -232,7 +380,8 @@ test.describe("accounts against a local Supabase stub", () => {
     expect(await response.json()).toMatchObject({ ok: false, error: "captcha" });
     await expect(page.getByTestId("signup-done")).toHaveCount(0);
     const calls = (await (await page.request.get(`${STUB}/__calls`)).json()) as { path: string }[];
-    expect(calls.some((c) => c.path === "/auth/v1/signup")).toBe(false);
+    // AUD-03: الموقع لا ينادي التسجيل العام أبدًا (مغلق في سوبابيس)، والحساب يُنشأ بمفتاح الخدمة فقط بعد الفحص.
+    expect(calls.some((c) => c.path === "/auth/v1/signup" || c.path === "/auth/v1/admin/users")).toBe(false);
   });
 
   test("no CSP violation on the account pages with the configured policy", async ({ page }) => {
@@ -253,18 +402,55 @@ test.describe("accounts against a local Supabase stub", () => {
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
   });
 
-  test("rate limit: the ninth sign-in attempt for one email is refused, whatever the password", async ({ page }) => {
-    const email = `limit-${test.info().project.name}@matn.test`;
+  // AUD-05
+  test("login limits: a guesser is stopped from its own address; the owner still signs in from another", async ({ page }) => {
+    const from = (ip: string) => ({ ...SAME_ORIGIN, "x-real-ip": ip });
+    const p = test.info().project.name === "mobile" ? 1 : 2;
+    const attacker = `10.9.${p}.${Date.now() % 250}`;
     const statuses: number[] = [];
-    for (let i = 0; i < 9; i++) {
-      const res = await page.request.post("/api/auth/login", { data: { email, password: `wrong-password-${i}` }, headers: SAME_ORIGIN });
+    for (let i = 0; i < 11; i++) {
+      const res = await page.request.post("/api/auth/login", { data: { email: BLOCKED.email, password: `wrong-password-${i}` }, headers: from(attacker) });
       statuses.push(res.status());
     }
-    expect(statuses.slice(0, 8)).toEqual(Array(8).fill(401));
-    expect(statuses[8]).toBe(429);
+    // عشر محاولات فاشلة ثم رفض لهذا الزوج (إيميل + عنوان) أيًّا كانت كلمة السر
+    expect(statuses.slice(0, 10)).toEqual(Array(10).fill(401));
+    expect(statuses[10]).toBe(429);
+    // نفس المهاجم على حساب سارة: 10 محاولات فاشلة، ثم سارة من عنوانها تدخل بكلمتها الصحيحة.
+    for (let i = 0; i < 10; i++) await page.request.post("/api/auth/login", { data: { email: SARA.email, password: `wrong-password-${i}` }, headers: from(`10.8.${p}.${(Date.now() + i) % 250}`) });
+    const victim = await page.request.post("/api/auth/login", { data: SARA, headers: from(`10.7.${p}.7`) });
+    expect(victim.status()).toBe(200);
+  });
+
+  test("login limits: many failures on one email from many addresses ask for the human check instead of locking", async ({ page }) => {
+    const p = test.info().project.name === "mobile" ? 1 : 2;
+    const email = `stepup-${p}-${Date.now()}@matn.test`;
+    for (let i = 0; i < 30; i++) {
+      const res = await page.request.post("/api/auth/login", { data: { email, password: `wrong-password-${i}` }, headers: { ...SAME_ORIGIN, "x-real-ip": `10.6.${p}.${i + 1}` } });
+      expect(res.status(), `attempt ${i}`).toBe(401);
+      expect(((await res.json()) as { error: string }).error).toBe("invalid_credentials");
+    }
+    const next = await page.request.post("/api/auth/login", { data: { email, password: "wrong-password-x" }, headers: { ...SAME_ORIGIN, "x-real-ip": `10.6.${p}.99` } });
+    expect(next.status()).toBe(401);
+    expect(((await next.json()) as { error: string }).error).toBe("captcha_required");
+    // النموذج يعرض الفحص ويبقي كلمة السر في الخانة.
     await login(page, { email, password: "another-wrong-1" });
+    await expect(page.locator("[data-stub-turnstile]")).toBeVisible();
     await expect(page.getByRole("alert").first()).toBeVisible();
+    await expect(page.locator('input[name="password"]')).toHaveValue("another-wrong-1");
     await expect(page).toHaveURL(/\/login/);
+  });
+
+  // AUD-07: الترويسات التي يكتبها العميل (غير الموثوقة) لا تغيّر العنوان المحسوب.
+  test("client-chosen X-Forwarded-For does not reset the per-address limit", async ({ page }) => {
+    const p = test.info().project.name === "mobile" ? 1 : 2;
+    const ip = `10.5.${p}.${Date.now() % 250}`;
+    const statuses: number[] = [];
+    for (let i = 0; i < 22; i++) {
+      const res = await page.request.post("/api/auth/login", { data: { email: `nobody-${i}-${Date.now()}@matn.test`, password: "wrong-guess-1" }, headers: { ...SAME_ORIGIN, "x-real-ip": ip, "x-forwarded-for": `172.16.${p}.${i + 1}` } });
+      statuses.push(res.status());
+    }
+    expect(statuses.slice(0, 20)).toEqual(Array(20).fill(401));
+    expect(statuses.slice(20)).toEqual([429, 429]);
   });
 
   test("screenshots", async ({ page }, info) => {
@@ -290,9 +476,22 @@ test.describe("accounts against a local Supabase stub", () => {
       await snap("login");
       await page.goto("/privacy");
       await snap("privacy");
+      await page.goto("/auth/confirm?token_hash=confirm-sara&type=signup");
+      await expect(page.getByTestId("confirm-link-continue")).toBeVisible();
+      await snap("confirm-link");
+      await page.request.get(`${STUB}/__reset`);
+      await seedGuest(page, `11111111-aaaa-4aaa-8aaa-0000000000a${device === "mobile" ? 1 : 2}`, `22222222-aaaa-4aaa-8aaa-0000000000a${device === "mobile" ? 1 : 2}`);
+      // قرار الوضع السابق (الداكن) محفوظ على الجهاز؛ يُمسح حتى يظهر السؤال من جديد للصورة.
+      await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("matn-guest-choice:")).forEach((k) => localStorage.removeItem(k)));
       await login(page, SARA);
+      await expect(page.getByTestId("guest-data-dialog")).toBeVisible();
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: path.join(SHOTS, `guest-choice-${device}-${theme}.png`) });
+      await page.getByTestId("guest-keep").click();
       await expect(page.getByTestId("profile-form")).toBeVisible();
       await snap("account");
+      await page.locator('[data-section="vault"]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(SHOTS, `account-vault-${device}-${theme}.png`) });
       await page.getByTestId("delete-account").click();
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(SHOTS, `account-delete-${device}-${theme}.png`) });
@@ -300,6 +499,10 @@ test.describe("accounts against a local Supabase stub", () => {
       await page.context().clearCookies();
       await login(page, OWNER);
       await expect(page.getByTestId("account-screen")).toBeVisible();
+      // جهاز مشترك: بيانات الضيف ما زالت عليه، فيُسأل حساب المالك أيضًا (القرار لكل حساب).
+      await expect(page.getByTestId("guest-data-dialog")).toBeVisible();
+      await page.getByTestId("guest-keep").click();
+      await expect(page.getByTestId("guest-data-dialog")).toBeHidden();
       await page.goto("/admin");
       await expect(page.getByTestId("admin-screen")).toBeVisible();
       await snap("admin-overview");

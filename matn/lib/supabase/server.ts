@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { publicEnv } from "@/lib/env/public";
+import { SESSION_COOKIE_OPTIONS } from "./cookie-options";
 
 /**
  * عميل السيرفر بهوية المستخدم الحالي (كوكيز الجلسة + المفتاح العام). كل استعلام منه يمر بصلاحيات الصف.
@@ -12,6 +13,7 @@ export async function getServerSupabase(): Promise<SupabaseClient | null> {
   if (!publicEnv.accountsConfigured || !publicEnv.supabaseUrl || !publicEnv.supabaseAnonKey) return null;
   const store = await cookies();
   return createServerClient(publicEnv.supabaseUrl, publicEnv.supabaseAnonKey, {
+    cookieOptions: SESSION_COOKIE_OPTIONS,
     cookies: {
       getAll: () => store.getAll(),
       setAll: (items) => {

@@ -129,4 +129,27 @@ export const auth = defineMessages({
   "auth.api.share_exists": { ar: g("عندك صورة مشتركة حاليًا. ألغها أولًا.", "عندك صورة مشتركة حاليًا. ألغيها أولًا."), en: "You already have an active shared photo. Revoke it first." },
   "auth.api.server": { ar: g("صار خطأ عندنا وما انحفظ شي. حاول بعد قليل.", "صار خطأ عندنا وما انحفظ شي. حاولي بعد قليل."), en: "Something went wrong on our side and nothing was saved. Try again shortly." },
   "auth.api.network": { ar: g("ما في اتصال بالسيرفر. تأكد من النت وحاول.", "ما في اتصال بالسيرفر. تأكدي من النت وحاولي."), en: "No connection to the server. Check your internet and try again." },
+  // رابط البريد (AUD-01): لا يُنفَّذ بفتحه؛ المستخدم يضغط بعد أن يقرأ ما سيحدث.
+  "auth.link.title": { ar: "رابط من البريد", en: "Link from your email" },
+  "auth.link.confirm.body": { ar: g("اضغط الزر لتأكيد إيميلك. بعدها تدخل بإيميلك وكلمة سرك.", "اضغطي الزر لتأكيد إيميلك. بعدها تدخلين بإيميلك وكلمة سرك."), en: "Press the button to confirm your email. You then sign in with your email and password." },
+  "auth.link.confirm.action": { ar: g("أكّد إيميلي", "أكّدي إيميلي"), en: "Confirm my email" },
+  "auth.link.recovery.body": { ar: g("اضغط الزر لتختار كلمة سر جديدة لحسابك.", "اضغطي الزر لتختاري كلمة سر جديدة لحسابك."), en: "Press the button to choose a new password for your account." },
+  "auth.link.recovery.action": { ar: g("تابع لتغيير كلمة السر", "تابعي لتغيير كلمة السر"), en: "Continue to change the password" },
+  "auth.link.warning": {
+    ar: g("تابع فقط إذا طلبت هذا الرابط بنفسك. إذا وصلك من شخص آخر أو لم تطلبه فأغلق الصفحة.", "تابعي فقط إذا طلبتِ هذا الرابط بنفسك. إذا وصلك من شخص آخر أو لم تطلبيه فأغلقي الصفحة."),
+    en: "Continue only if you asked for this link yourself. If someone else sent it or you did not ask for it, close this page.",
+  },
+  "auth.link.invalid": { ar: g("هذا الرابط غير صالح أو انتهى أو استُخدم من قبل. اطلب رابطًا جديدًا.", "هذا الرابط غير صالح أو انتهى أو استُخدم من قبل. اطلبي رابطًا جديدًا."), en: "This link is invalid, expired or already used. Request a new one." },
+  "auth.link.otherBrowser": {
+    ar: g("رابط تغيير كلمة السر يعمل فقط في المتصفح الذي طلبته منه. اطلب رابطًا جديدًا من هذا المتصفح ثم افتحه هنا.", "رابط تغيير كلمة السر يعمل فقط في المتصفح الذي طلبتِه منه. اطلبي رابطًا جديدًا من هذا المتصفح ثم افتحيه هنا."),
+    en: "A password-reset link works only in the browser it was requested from. Request a new link from this browser, then open it here.",
+  },
+  "auth.link.requestAgain": { ar: g("اطلب رابطًا جديدًا", "اطلبي رابطًا جديدًا"), en: "Request a new link" },
+  "auth.notice.confirmed": { ar: g("تأكد إيميلك. ادخل الآن بكلمة سرك.", "تأكد إيميلك. ادخلي الآن بكلمة سرك."), en: "Your email is confirmed. Sign in with your password." },
+  "auth.api.captcha_required": {
+    ar: g("محاولات كثيرة على هذا الإيميل. أكمل فحص «أنك إنسان» ثم ادخل.", "محاولات كثيرة على هذا الإيميل. أكملي فحص «أنك إنسان» ثم ادخلي."),
+    en: "Too many attempts on this email. Complete the human check, then sign in.",
+  },
+  "auth.api.link_invalid": { ar: g("هذا الرابط غير صالح أو انتهى. اطلب رابطًا جديدًا.", "هذا الرابط غير صالح أو انتهى. اطلبي رابطًا جديدًا."), en: "This link is invalid or expired. Request a new one." },
+  "auth.api.link_other_browser": { ar: g("افتح الرابط في المتصفح الذي طلبته منه.", "افتحي الرابط في المتصفح الذي طلبتِه منه."), en: "Open the link in the browser you requested it from." },
 });

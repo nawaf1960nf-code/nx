@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
-import { checkAll, MemoryRateStore, rateKey, type RateDecision, type RateRule, type RateStore } from "@/lib/auth/rate-limit";
+import { checkAll, clientAddress, MemoryRateStore, rateKey, type RateDecision, type RateRule, type RateStore } from "@/lib/auth/rate-limit";
 import { fieldErrors } from "@/lib/auth/schemas";
 import { publicEnv } from "@/lib/env/public";
 import { assertServerEnv, isProduction, serverEnv } from "@/lib/env/server";
@@ -23,6 +23,9 @@ export type ApiErrorCode =
   | "forbidden"
   | "not_found"
   | "captcha"
+  | "captcha_required"
+  | "link_invalid"
+  | "link_other_browser"
   | "invalid_credentials"
   | "email_not_confirmed"
   | "signup_closed"
@@ -79,16 +82,43 @@ export function checkOrigin(request: Request): NextResponse | null {
 
 const MAX_BODY_BYTES = 32 * 1024;
 
+/** يقرأ الجسم بسقف: يتوقف عند تجاوزه بدل تحميل طلب كبير كله في الذاكرة. */
+async function readCapped(request: Request, max: number): Promise<string | null> {
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declared) && declared > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    all.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder().decode(all);
+}
+
 export async function readJson<S extends z.ZodType>(request: Request, schema: S): Promise<{ data: z.infer<S> } | { response: NextResponse }> {
   const type = request.headers.get("content-type") ?? "";
   if (!type.toLowerCase().startsWith("application/json")) return { response: fail("bad_request", 415) };
-  let text: string;
+  let text: string | null;
   try {
-    text = await request.text();
+    text = await readCapped(request, MAX_BODY_BYTES);
   } catch {
     return { response: fail("bad_request", 400) };
   }
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return { response: fail("bad_request", 413) };
+  if (text === null) return { response: fail("bad_request", 413) };
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -100,13 +130,13 @@ export async function readJson<S extends z.ZodType>(request: Request, schema: S)
   return { data: parsed.data };
 }
 
-/** عنوان العميل كما يراه الوسيط الموثوق (فيرسل يكتب x-forwarded-for). يُستخدم لبصمة حد المحاولات فقط ولا يُخزَّن. */
+/**
+ * عنوان العميل لبصمة حد المحاولات فقط (لا يُخزَّن). يُقرأ من ترويسة الوسيط الموثوق وحدها (TRUSTED_IP_HEADER،
+ * أو ترويسة فيرسل تلقائيًا على فيرسل). بلا وسيط موثوق كل العملاء عنوان واحد: ترويسة يكتبها العميل لا تُصدَّق.
+ * ⚠ سلوك فيرسل (أنه يكتب هذه الترويسة فوق ما يرسله العميل) من توثيقهم ولم يُجرَّب على نشر حقيقي.
+ */
 export function clientIp(request: Request): string {
-  const real = request.headers.get("x-real-ip");
-  if (real) return real.trim();
-  const fwd = request.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return "unknown";
+  return clientAddress(request.headers, serverEnv().trustedIpHeader);
 }
 
 class PgRateStore implements RateStore {
@@ -114,6 +144,15 @@ class PgRateStore implements RateStore {
     const admin = getAdminSupabase();
     if (!admin) throw new Error("rate store unavailable");
     const { data, error } = await admin.rpc("rate_limit_hit", { p_key: key, p_max: rule.max, p_window_seconds: rule.windowSeconds });
+    const row = Array.isArray(data) ? data[0] : data;
+    if (error || !row) throw new Error("rate store error");
+    return { allowed: row.allowed === true, remaining: Number(row.remaining ?? 0), retryAfterSeconds: Number(row.retry_after_seconds ?? 0) };
+  }
+
+  async peek(key: string, rule: RateRule): Promise<RateDecision> {
+    const admin = getAdminSupabase();
+    if (!admin) throw new Error("rate store unavailable");
+    const { data, error } = await admin.rpc("rate_limit_peek", { p_key: key, p_max: rule.max, p_window_seconds: rule.windowSeconds });
     const row = Array.isArray(data) ? data[0] : data;
     if (error || !row) throw new Error("rate store error");
     return { allowed: row.allowed === true, remaining: Number(row.remaining ?? 0), retryAfterSeconds: Number(row.retry_after_seconds ?? 0) };
@@ -139,6 +178,32 @@ export async function limit(request: Request, rules: readonly { rule: RateRule; 
     return decision.allowed ? null : rateLimited(decision);
   } catch {
     return isProduction ? fail("server", 503) : null;
+  }
+}
+
+/**
+ * عدّاد يُقرأ بلا زيادة (للمحاولات الفاشلة فقط). يرجع القرار؛ تعطّل القاعدة في الإنتاج = مرفوض (فشل مغلق).
+ */
+export async function peekLimit(rule: RateRule, subject: string): Promise<RateDecision> {
+  const key = await rateKey(rule, subject, serverEnv().rateLimitSalt);
+  const local = await memoryStore.peek(key, rule);
+  if (!local.allowed || !serverEnv().serviceRoleKey) return local;
+  try {
+    return await pgStore.peek(key, rule);
+  } catch {
+    return isProduction ? { allowed: false, remaining: 0, retryAfterSeconds: 60 } : local;
+  }
+}
+
+/** يسجّل محاولة فاشلة في العدّادين (الذاكرة والقاعدة). لا يرمي: فشل التسجيل لا يغيّر رد الطلب. */
+export async function countFailure(rule: RateRule, subject: string): Promise<void> {
+  const key = await rateKey(rule, subject, serverEnv().rateLimitSalt);
+  await memoryStore.hit(key, rule);
+  if (!serverEnv().serviceRoleKey) return;
+  try {
+    await pgStore.hit(key, rule);
+  } catch {
+    /* العدّاد المحلي سُجّل */
   }
 }
 

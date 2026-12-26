@@ -50,7 +50,7 @@ export async function api<T = Record<string, unknown>>(path: string, init: { met
 }
 
 const API_KEYS = new Set([
-  "not_configured", "bad_origin", "bad_request", "validation", "rate_limited", "unauthenticated", "forbidden", "not_found", "captcha",
+  "not_configured", "bad_origin", "bad_request", "validation", "rate_limited", "unauthenticated", "forbidden", "not_found", "captcha", "captcha_required", "link_invalid", "link_other_browser",
   "invalid_credentials", "email_not_confirmed", "signup_closed", "phone_taken", "confirm_mismatch", "share_exists", "server", "network",
 ]);
 

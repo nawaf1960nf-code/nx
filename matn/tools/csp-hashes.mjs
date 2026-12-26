@@ -4,6 +4,10 @@
 // الترويسة العامة (next.config.ts) تسمح بالمضمَّن إجمالًا، وهذه الوسمة تضيّقه إلى ما بُني فعلًا؛
 // المتصفح يطبق السياستين معًا، فأي سكربت مضمَّن محقون لاحقًا لا يعمل.
 // الصفحات التي يُكمل السيرفر رسمها عند الطلب (فيها postponed) تُترك للترويسة فقط، وتُطبع أسماؤها.
+//
+// حدّ هذه الأداة (AUD-02): ترى ناتج البناء فقط. صفحة يولّدها السيرفر وقت التشغيل (مسار ديناميكي لمعرّف غير مبني)
+// لا تمر من هنا فتخرج بلا وسمة. لذلك proxy.ts يخدّم كل /library/<id> من الهيكل المبني "/library/_"،
+// وهذه الأداة تُفشل البناء إذا كان ذلك الهيكل غير موجود أو غير مثبَّت، أو إذا ظهر مسار ديناميكي جديد لا تعرفه.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -74,5 +78,35 @@ for (const file of files.sort()) {
   patched++;
 }
 
-writeFileSync(path.join(dist, "csp-report.json"), JSON.stringify({ patched: report, headerOnly: skipped }, null, 2));
+// المسارات الديناميكية: كل واحد منها يجب أن يكون له هيكل مبني يعيد proxy.ts الكتابة إليه.
+const RUNTIME_SHELLS = { "/library/[id]": "/library/_" };
+const dynamicPages = [];
+(function walkPages(dir, route) {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (!statSync(full).isDirectory()) {
+      if (/^page\.(tsx|ts|jsx|js)$/.test(name) && /\[[^\]]+\]/.test(route)) dynamicPages.push(route || "/");
+      continue;
+    }
+    if (name === "api") continue;
+    // مجموعات المسارات "(app)" لا تدخل العنوان.
+    walkPages(full, /^\(.*\)$/.test(name) ? route : `${route}/${name}`);
+  }
+})(path.resolve("app"), "");
+const problems = [];
+for (const page of dynamicPages) {
+  const shell = RUNTIME_SHELLS[page];
+  if (!shell) problems.push(`dynamic page ${page} has no pinned shell (add a proxy rewrite and list it in tools/csp-hashes.mjs)`);
+  else if (!(shell in report)) problems.push(`pinned shell ${shell} for ${page} was not built or not patched`);
+}
+
+writeFileSync(
+  path.join(dist, "csp-report.json"),
+  JSON.stringify({ patched: report, headerOnly: skipped, runtimeShells: Object.fromEntries(dynamicPages.map((p) => [p, RUNTIME_SHELLS[p] ?? null])), problems }, null, 2),
+);
+if (problems.length > 0) {
+  console.error(`csp-hashes: ${problems.join("; ")}`);
+  process.exit(1);
+}
 console.log(`csp-hashes: ${patched} static pages pinned to their own inline scripts` + (skipped.length ? `; header-only: ${skipped.join(", ")}` : ""));

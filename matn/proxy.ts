@@ -3,13 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { parseOwnerEmails, parsePublicEnv } from "./lib/env/schema";
 import { isAllowedOrigin, isBlockedPath } from "./lib/server/security-headers";
 import { createIndexingCache, fetchIndexingFlag, robotsHeader } from "./lib/site/indexing-flag";
+import { SESSION_COOKIE_OPTIONS } from "./lib/supabase/cookie-options";
 
 /**
  * بوابة قبل كل طلب (بديل middleware في نكست 16):
  * 1. ملفات لا تُخدَّم أبدًا (.env، .git، نسخ احتياطية، خرائط مصدر) → 404.
  * 2. /api: نفس الأصل فقط (لا CORS مفتوح).
  * 3. كل صفحة: ترويسة X-Robots-Tag تمنع الفهرسة ما لم يفتحها المالك (الافتراضي مغلق).
- * 4. /account و/reset/update: تحتاج جلسة يتحقق منها خادم سوبابيس. /admin: تحتاج المالك؛ غيره يرى 404.
+ * 4. /library/<id>: دائمًا من الهيكل المبني (لا صفحات تُولَّد وقت التشغيل بلا بصمات CSP).
+ * 5. /account و/reset/update: تحتاج جلسة يتحقق منها خادم سوبابيس. /admin: تحتاج المالك؛ غيره يرى 404.
  * هذا خط الدفاع الأول فقط: كل مسار /api يعيد الفحص بنفسه، وصلاحيات الصف في القاعدة هي الحكم الأخير.
  */
 
@@ -68,6 +70,24 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return res;
   }
 
+  // AUD-02: صفحة تمرين غير مبنية مسبقًا لا يولّدها السيرفر وقت التشغيل (الصفحة المولَّدة بلا وسمة بصمات CSP).
+  // كل /library/<id> يُخدَّم من الهيكل المبني "/library/_" نفسه؛ الشاشة تقرأ المعرّف من عنوان المتصفح.
+  const exercise = /^\/library\/([^/]+)\/?$/.exec(pathname);
+  if (exercise && exercise[1] !== "_") {
+    const target = request.nextUrl.clone();
+    target.pathname = "/library/_";
+    return withRobots(pathname, NextResponse.rewrite(target));
+  }
+
+  if (under(pathname, "/auth/confirm")) {
+    // الرابط يحمل رمزًا لمرة واحدة: لا يُخزَّن ولا يُرسل في Referer.
+    const res = NextResponse.next();
+    res.headers.set("Cache-Control", "no-store");
+    res.headers.set("Referrer-Policy", "no-referrer");
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return res;
+  }
+
   const needsOwner = under(pathname, "/admin");
   const needsUser = needsOwner || under(pathname, "/account") || under(pathname, "/reset/update");
   if (!needsUser) return withRobots(pathname, NextResponse.next());
@@ -79,6 +99,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
+    cookieOptions: SESSION_COOKIE_OPTIONS,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (items) => {

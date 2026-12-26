@@ -3,6 +3,7 @@
 import { createBrowserClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { publicEnv } from "@/lib/env/public";
+import { SESSION_COOKIE_OPTIONS } from "./cookie-options";
 
 let client: SupabaseClient | null = null;
 
@@ -13,6 +14,10 @@ let client: SupabaseClient | null = null;
 export function getBrowserSupabase(): SupabaseClient | null {
   if (!publicEnv.accountsConfigured || !publicEnv.supabaseUrl || !publicEnv.supabaseAnonKey) return null;
   if (typeof window === "undefined") return null;
-  client ??= createBrowserClient(publicEnv.supabaseUrl, publicEnv.supabaseAnonKey);
+  client ??= createBrowserClient(publicEnv.supabaseUrl, publicEnv.supabaseAnonKey, {
+    cookieOptions: SESSION_COOKIE_OPTIONS,
+    // AUD-01: لا جلسة من عنوان الصفحة أبدًا (رمز في الرابط يصنعه أي أحد). الدخول من مسارات السيرفر فقط.
+    auth: { detectSessionInUrl: false },
+  });
   return client;
 }
