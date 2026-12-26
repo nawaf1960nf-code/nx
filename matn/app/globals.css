@@ -52,12 +52,35 @@
   --elev-2: 0 6px 16px -4px rgb(14 34 38 / 0.12), 0 2px 4px rgb(14 34 38 / 0.06);
   --elev-3: 0 24px 48px -12px rgb(14 34 38 / 0.28), 0 4px 12px rgb(14 34 38 / 0.1);
 
-  /* حركة */
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
+  /* مادة وعمق (DESIGN.md §15): ضوء علوي، شعرة، تخريش، حبيبات، توهج «الحين». */
+  --bg-lift: rgb(255 255 255 / 0.85);
+  --hi: rgb(255 255 255 / 0.9);
+  --hairline: rgb(14 34 38 / 0.09);
+  --knurl: rgb(14 34 38 / 0.055);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .13 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.07;
+  --glow: rgb(214 138 10 / 0.42);
+  --num-outline: #8fa3a0;
+  --chalk: #5d7371;
+  --elev-plate: 0 0 0 1px var(--hairline), 0 1px 2px rgb(14 34 38 / 0.05), 0 4px 12px -6px rgb(14 34 38 / 0.1);
+  --elev-cta: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -2px 0 rgb(90 50 0 / 0.16), 0 1px 2px rgb(14 34 38 / 0.18);
+  --elev-glow: 0 12px 28px -10px var(--glow);
+
+  /* حركة (DESIGN.md §15.2): لغة واحدة، دخول نابض وخروج أسرع. */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
   --dur-slow: 320ms;
+  --dur-slower: 400ms;
+  --dur-exit-base: 140ms;
+  --dur-exit-slow: 200ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dist-sm: 0.5rem;
+  --dist-md: 1rem;
+  --dist-lg: 2rem;
+  --stagger: 40ms;
 
   /* حواف آمنة للآيفون */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -110,6 +133,18 @@
   --elev-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.3);
   --elev-2: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 20px -6px rgb(0 0 0 / 0.5);
   --elev-3: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 56px -12px rgb(0 0 0 / 0.7);
+  --bg-lift: rgb(52 88 96 / 0.34);
+  --hi: rgb(255 255 255 / 0.07);
+  --hairline: rgb(255 255 255 / 0.055);
+  --knurl: rgb(255 255 255 / 0.04);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .95 0 0 0 0 .94 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.06;
+  --glow: rgb(244 178 62 / 0.4);
+  --num-outline: #3d5a61;
+  --chalk: #c9d6d3;
+  --elev-plate: inset 0 1px 0 var(--hi), 0 0 0 1px var(--hairline), 0 6px 14px -8px rgb(0 0 0 / 0.55);
+  --elev-cta: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -2px 0 rgb(90 50 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.4);
+  --elev-glow: 0 14px 32px -10px var(--glow);
 }
 
 /* بدون جافاسكربت: اتبع النظام. القيم نسخة من البلوك الداكن أعلاه. */
@@ -148,6 +183,25 @@
     --elev-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.3);
     --elev-2: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 20px -6px rgb(0 0 0 / 0.5);
     --elev-3: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 56px -12px rgb(0 0 0 / 0.7);
+    --bg-lift: rgb(52 88 96 / 0.34);
+    --hi: rgb(255 255 255 / 0.07);
+    --hairline: rgb(255 255 255 / 0.055);
+    --knurl: rgb(255 255 255 / 0.04);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .95 0 0 0 0 .94 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-opacity: 0.06;
+    --glow: rgb(244 178 62 / 0.4);
+    --num-outline: #3d5a61;
+    --chalk: #c9d6d3;
+    --elev-plate: inset 0 1px 0 var(--hi), 0 0 0 1px var(--hairline), 0 6px 14px -8px rgb(0 0 0 / 0.55);
+    --elev-cta: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -2px 0 rgb(90 50 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.4);
+    --elev-glow: 0 14px 32px -10px var(--glow);
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* نابض خفيف: يتجاوز الهدف ~6% مرة واحدة ثم يستقر. */
+    --ease-spring: linear(0, 0.36 8%, 0.72 16%, 0.94 24%, 1.035 32%, 1.062 40%, 1.05 50%, 1.022 62%, 1.004 78%, 1);
   }
 }
 
@@ -183,6 +237,9 @@
   --color-ring: var(--ring);
   --color-body-idle: var(--body-idle);
   --color-body-secondary: var(--body-secondary);
+  --color-hairline: var(--hairline);
+  --color-num-outline: var(--num-outline);
+  --color-chalk: var(--chalk);
 
   --font-sans: var(--font-plex-arabic), "Segoe UI", Tahoma, system-ui, sans-serif;
   --font-display: var(--font-alexandria), var(--font-plex-arabic), system-ui, sans-serif;
@@ -209,6 +266,14 @@
   --text-5xl--line-height: 1.3;
   --text-6xl: 5.5rem;
   --text-6xl--line-height: 1.3;
+  /* رقم العدّاد في شاشة التمرين: يكبر مع عرض الشاشة ولا يتجاوز خانته على 320px. */
+  --text-numeral: clamp(1.5rem, 14vw, 4rem);
+  --text-numeral--line-height: 1.15;
+  /* رقم مخطط خلف المسرح (رقم الأسبوع): عنصر رسومي لا نص قراءة. */
+  --text-stamp: 8.5rem;
+  --text-stamp--line-height: 1;
+  --text-stamp-lg: 11rem;
+  --text-stamp-lg--line-height: 1;
 
   --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
@@ -221,10 +286,15 @@
   --shadow-e1: var(--elev-1);
   --shadow-e2: var(--elev-2);
   --shadow-e3: var(--elev-3);
+  --shadow-plate: var(--elev-plate);
+  --shadow-cta: var(--elev-cta);
+  --shadow-cta-glow: var(--elev-cta), var(--elev-glow);
+  --shadow-glow: var(--elev-glow);
 
   --ease-*: initial;
   --ease-standard: var(--ease-standard);
   --ease-exit: var(--ease-exit);
+  --ease-spring: var(--ease-spring);
 
   /* مقاسات لمس: 48 حد أدنى، 56 للأزرار الأساسية، 72 لشاشة التمرين */
   --spacing-touch: 3rem;
@@ -234,10 +304,17 @@
   --spacing-side: var(--side-w);
 
   --animate-spin: spin 0.9s linear infinite;
-  --animate-sheet-in: sheet-in var(--dur-slow) var(--ease-standard);
-  --animate-pop-in: pop-in var(--dur-base) var(--ease-standard);
+  --animate-sheet-in: sheet-in var(--dur-slower) var(--ease-spring);
+  --animate-pop-in: pop-in var(--dur-base) var(--ease-spring);
   --animate-fade-in: fade-in var(--dur-base) linear;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-enter-up: enter-up var(--dur-slow) var(--ease-standard) backwards;
+  --animate-enter-scale: enter-scale var(--dur-slow) var(--ease-spring) backwards;
+  --animate-stamp: stamp var(--dur-slower) var(--ease-spring) backwards;
+  --animate-ring-pulse: ring-pulse 700ms var(--ease-standard) forwards;
+  --animate-bump: bump var(--dur-base) var(--ease-spring);
+  --animate-nav-pop: nav-pop var(--dur-slow) var(--ease-spring);
+  --animate-toast-in: toast-in var(--dur-slow) var(--ease-spring);
 
   @keyframes sheet-in {
     from {
@@ -247,7 +324,7 @@
   @keyframes pop-in {
     from {
       opacity: 0;
-      transform: translateY(0.5rem) scale(0.98);
+      transform: translateY(0.5rem) scale(0.96);
     }
   }
   @keyframes fade-in {
@@ -273,7 +350,8 @@
 
   body {
     min-height: 100dvh;
-    background: var(--bg);
+    /* الخلفية على html؛ الجسم شفاف حتى تظهر طبقتا الضوء والحبيبات الثابتتان خلف المحتوى. */
+    background: transparent;
     color: var(--fg);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -282,6 +360,31 @@
     -moz-osx-font-smoothing: grayscale;
     font-synthesis-weight: none;
     overflow-wrap: anywhere;
+  }
+
+  /* ضوء من أعلى الشاشة ثم حبيبات طباشير: طبقتان ثابتتان لا تعيدان الرسم مع التمرير. */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::before {
+    background: radial-gradient(130% 52% at 50% -6%, var(--bg-lift), transparent 72%);
+  }
+  body::after {
+    background-image: var(--grain);
+    background-size: 11.25rem;
+    opacity: var(--grain-opacity);
+  }
+
+  html {
+    --vt-dir: 1;
+  }
+  html[dir="rtl"] {
+    --vt-dir: -1;
   }
 
   h1,
@@ -347,19 +450,492 @@
   transition-timing-function: var(--ease-standard);
 }
 
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dist-md));
+  }
+}
+@keyframes enter-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes ring-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.08);
+  }
+}
+@keyframes nav-pop {
+  0% {
+    transform: translateY(0.2rem) scale(0.82);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+}
+
+@keyframes roll-up {
+  from {
+    opacity: 0;
+    transform: translateY(55%);
+  }
+}
+@keyframes roll-down {
+  from {
+    opacity: 0;
+    transform: translateY(-55%);
+  }
+}
+@keyframes shine {
+  to {
+    transform: translateX(calc(100% * var(--vt-dir)));
+  }
+}
+@keyframes muscle-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes now-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes load-plate {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1.25rem * var(--vt-dir))) scale(0.9);
+  }
+}
+@keyframes spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.6);
+  }
+}
+@keyframes tick-beat {
+  30% {
+    transform: scale(1.06);
+  }
+}
+@keyframes go-flash {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* عدّ الأرقام بـCSS فقط: النص الحقيقي يبقى في الصفحة (قارئ الشاشة والاختبارات) ويظهر بعد انتهاء العدّ. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes count-to {
+  from {
+    --count: 0;
+  }
+  to {
+    --count: var(--count-to);
+  }
+}
+@keyframes count-real {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes count-ghost {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.count-up[data-counting] {
+  position: relative;
+  display: inline-block;
+}
+.count-up[data-counting] > .count-real {
+  animation: count-real 700ms linear;
+}
+.count-up[data-counting]::after {
+  content: counter(c);
+  counter-reset: c var(--count);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+  animation:
+    count-to 700ms var(--ease-standard) both,
+    count-ghost 1ms linear 700ms forwards;
+}
+
+/* دخول مرة واحدة: الصنف يزيله Stagger/Reveal بعد انتهاء الحركة (لا تتكرر عند الرجوع لصفحة محفوظة). */
+[data-stagger] > * {
+  animation: enter-up var(--dur-slow) var(--ease-standard) backwards;
+  animation-delay: calc(var(--stagger) * 10);
+}
+[data-stagger] > :nth-child(1) {
+  animation-delay: 0ms;
+}
+[data-stagger] > :nth-child(2) {
+  animation-delay: calc(var(--stagger) * 1);
+}
+[data-stagger] > :nth-child(3) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+[data-stagger] > :nth-child(4) {
+  animation-delay: calc(var(--stagger) * 3);
+}
+[data-stagger] > :nth-child(5) {
+  animation-delay: calc(var(--stagger) * 4);
+}
+[data-stagger] > :nth-child(6) {
+  animation-delay: calc(var(--stagger) * 5);
+}
+[data-stagger] > :nth-child(7) {
+  animation-delay: calc(var(--stagger) * 6);
+}
+[data-stagger] > :nth-child(8) {
+  animation-delay: calc(var(--stagger) * 7);
+}
+[data-stagger] > :nth-child(9) {
+  animation-delay: calc(var(--stagger) * 8);
+}
+[data-stagger] > :nth-child(10) {
+  animation-delay: calc(var(--stagger) * 9);
+}
+/* القوائم الطويلة: أول 12 فقط يتحركون. */
+[data-stagger] > :nth-child(n + 13) {
+  animation: none;
+}
+[data-stagger="plates"] > * {
+  animation-name: load-plate;
+  animation-timing-function: var(--ease-spring);
+}
+[data-reveal="up"] {
+  animation: enter-up var(--dur-slow) var(--ease-standard) backwards;
+}
+[data-reveal="scale"] {
+  animation: enter-scale var(--dur-slow) var(--ease-spring) backwards;
+}
+[data-reveal="stamp"] {
+  animation: stamp var(--dur-slower) var(--ease-spring) backwards;
+}
+[data-reveal="spin"] {
+  animation: spin-in 520ms var(--ease-spring) backwards;
+}
+[data-reveal] {
+  animation-delay: var(--reveal-delay, 0ms);
+}
+/* رسوم: الخط يُرسم والأعمدة تنمو عند أول ظهور فقط (data-drawn يضعه useInView). */
+[data-chart]:not([data-drawn]) .chart-line,
+[data-chart]:not([data-drawn]) .chart-bar,
+[data-chart]:not([data-drawn]) .chart-dot {
+  opacity: 0;
+}
+[data-chart][data-drawn="in"] .chart-line {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-standard) backwards;
+}
+[data-chart][data-drawn="in"] .chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-y 520ms var(--ease-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+[data-chart][data-drawn="in"] .chart-dot {
+  animation: fade-in var(--dur-base) linear 700ms backwards;
+}
+
+/* النوافذ: الدخول بحركة مفاتيح (نابض)، والخروج بانتقال أسرع يبقي النافذة مرسومة حتى تنتهي. */
+dialog.ui-sheet,
+dialog.ui-dialog {
+  transition:
+    transform var(--dur-exit-slow) var(--ease-exit),
+    opacity var(--dur-exit-slow) var(--ease-exit),
+    display var(--dur-exit-slow) allow-discrete,
+    overlay var(--dur-exit-slow) allow-discrete;
+}
+dialog.ui-sheet::backdrop,
+dialog.ui-dialog::backdrop {
+  opacity: calc(1 - var(--sheet-drag, 0));
+  transition:
+    opacity var(--dur-exit-slow) linear,
+    display var(--dur-exit-slow) allow-discrete,
+    overlay var(--dur-exit-slow) allow-discrete;
+}
+dialog.ui-sheet:not([open]) {
+  transform: translateY(100%);
+}
+dialog.ui-dialog:not([open]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+dialog.ui-sheet:not([open])::backdrop,
+dialog.ui-dialog:not([open])::backdrop {
+  opacity: 0;
+}
+dialog.ui-sheet[data-dragging] {
+  transition: none;
+}
+@media (min-width: 48rem) {
+  dialog.ui-sheet:not([open]) {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+}
+
+/* انتقال الصفحات (View Transitions عبر <ViewTransition> من رياكت). «للأمام» يدخل من نهاية السطر. */
+::view-transition {
+  pointer-events: none;
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--vt-from, 0rem) * var(--vt-dir)) 0;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--vt-to, 0rem) * var(--vt-dir)) 0;
+  }
+}
+::view-transition-old(.page-fade),
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation: vt-out var(--dur-exit-base) var(--ease-exit) both;
+}
+::view-transition-new(.page-fade),
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation: vt-in var(--dur-slow) var(--ease-standard) both;
+}
+::view-transition-new(.page-fade) {
+  --vt-from: 0rem;
+}
+::view-transition-new(.nav-forward) {
+  --vt-from: 2rem;
+}
+::view-transition-old(.nav-forward) {
+  --vt-to: -0.75rem;
+}
+::view-transition-new(.nav-back) {
+  --vt-from: -2rem;
+}
+::view-transition-old(.nav-back) {
+  --vt-to: 0.75rem;
+}
+::view-transition-group(.page-fade),
+::view-transition-group(.nav-forward),
+::view-transition-group(.nav-back) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(.shared) {
+  animation-duration: var(--dur-slower);
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-old(.shared),
+::view-transition-new(.shared) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@utility plate {
+  /* سطح بلا إطار: لون + ضوء علوي + شعرة (DESIGN.md §15.1). */
+  background-color: var(--surface);
+  box-shadow: var(--elev-plate);
+}
+@utility plate-raised {
+  background-color: var(--raised);
+  box-shadow: var(--elev-plate);
+}
+@utility knurl {
+  background-image:
+    repeating-linear-gradient(45deg, var(--knurl) 0 1px, transparent 1px 0.4rem), repeating-linear-gradient(-45deg, var(--knurl) 0 1px, transparent 1px 0.4rem);
+}
+@utility press {
+  transition:
+    transform var(--dur-instant) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+@utility num-outline {
+  /* رقم مخطط كأنه مختوم على قرص. بلا دعم للخط الخارجي يبقى لونًا خافتًا. */
+  color: var(--num-outline);
+  @supports (-webkit-text-stroke: 1px black) {
+    color: transparent;
+    -webkit-text-stroke: 0.085rem var(--num-outline);
+  }
+}
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--border);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(calc(-100% * var(--vt-dir)));
+    background: linear-gradient(90deg, transparent, var(--hi), transparent);
+    animation: shine 1.4s var(--ease-standard) infinite;
+  }
+}
+@utility pulse-now {
+  /* حلقة تنبض حول عنصر «الحين» (قرص اليوم، النقطة النشطة). */
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 0.125rem solid var(--accent-graphic);
+    animation: now-pulse 2.2s var(--ease-standard) infinite;
+    pointer-events: none;
+  }
+}
+[data-paused] .body-pulse,
+[data-paused].pulse-now::after,
+[data-paused] .pulse-now::after {
+  animation-play-state: paused;
+}
+.body-pulse {
+  animation: muscle-pulse 2.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .body-pulse,
+  .pulse-now::after,
+  .skeleton::after,
+  .count-up[data-counting]::after {
+    animation: none !important;
+    display: none;
+  }
+  .body-pulse {
+    display: none;
+  }
+  .count-up[data-counting] > .count-real {
+    animation: none !important;
+  }
+  [data-chart] .chart-line,
+  [data-chart] .chart-bar,
+  [data-chart] .chart-dot {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }
 
 @media (pointer: fine) {
   html {
     overscroll-behavior: none;
+  }
+}
+
+/* أشرطة أفقية تنمو من بداية السطر، فقط داخل حاوية دخول لمرة واحدة (تُزال سمتها بعد الحركة). */
+[data-stagger] .bar-grow,
+[data-reveal] .bar-grow,
+[data-drawn="in"] .bar-grow {
+  transform-origin: left;
+  animation: grow-x 520ms var(--ease-spring) 180ms backwards;
+}
+[dir="rtl"] [data-stagger] .bar-grow,
+[dir="rtl"] [data-reveal] .bar-grow,
+[dir="rtl"] [data-drawn="in"] .bar-grow {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-grow {
+    animation: none !important;
+  }
+  .tick-ring-arc {
+    transition: none !important;
+  }
+}
+
+/* نبضة زر «تم»: تتسع رأسيًا أكثر من الأفقي حتى لا تتجاوز عرض الشاشة (الزر بعرض الصفحة). */
+@keyframes press-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.04, 1.45);
   }
 }

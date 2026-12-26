@@ -7,7 +7,8 @@ import { MUSCLE_NAMES } from "@/components/body/muscle-names";
 import { programRef, useCalendarState, useEffectiveDay } from "@/components/coach/hooks";
 import { ReminderBanner } from "@/components/coach/reminder";
 import { Button, ButtonLink, Sheet, Skeleton, SkeletonGroup, Surface, Tag, cn, useToast } from "@/components/ui";
-import { MusclePair, muscleNames, restText, targetText, useText } from "@/components/workout/shared";
+import { CountUp, NAV_FORWARD, Reveal, Stagger } from "@/components/ui/motion";
+import { muscleNames, restText, targetText, useText } from "@/components/workout/shared";
 import { weekNudge } from "@/lib/coach/motivation";
 import { planWithCalendar } from "@/lib/coach/schedule";
 import { useActiveSession } from "@/lib/db/hooks";
@@ -35,6 +36,7 @@ import {
 } from "@/lib/workout/program-state";
 import { startWorkout } from "@/lib/workout/session";
 import { loadReadinessChoice, saveReadinessChoice, type ReadinessChoice } from "@/lib/workout/store";
+import { BodyStage } from "./body-stage";
 import { CoachLinks, ModesCard, NudgeCard } from "./coach-cards";
 import { FirstRun } from "./first-run";
 import { CoachVerdict, ReadinessRows, ReadinessSheet } from "./readiness";
@@ -44,8 +46,12 @@ function TodaySkeleton() {
   return (
     <SkeletonGroup className="flex flex-col gap-4">
       <Skeleton className="h-5 w-56" />
-      <Skeleton className="h-20 w-full rounded-xl" />
-      <Skeleton className="h-60 w-full rounded-2xl" />
+      <div className="grid grid-cols-7 gap-1">
+        {Array.from({ length: 7 }, (_, i) => (
+          <Skeleton key={i} className="mx-auto size-11 rounded-full" />
+        ))}
+      </div>
+      <Skeleton className="h-[21rem] w-full rounded-2xl" />
       <Skeleton className="h-12 w-2/3" />
       <Skeleton className="h-[4.5rem] w-full rounded-xl" />
     </SkeletonGroup>
@@ -57,12 +63,12 @@ function ResumeBanner({ session }: { session: WorkoutSession }) {
   const { t } = useT();
   const router = useRouter();
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-accent-soft p-4" data-testid="resume-banner">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-accent-soft p-4 shadow-plate" data-testid="resume-banner">
       <div className="min-w-0">
         <p className="text-sm text-muted">{t("today.resume.label")}</p>
         <p className="font-display text-lg font-bold">{session.title}</p>
       </div>
-      <Button size="lg" iconStart={<Play fill="currentColor" />} onClick={() => router.push("/workout")} data-testid="resume-button">
+      <Button size="lg" iconStart={<Play fill="currentColor" />} onClick={() => router.push("/workout", { transitionTypes: NAV_FORWARD })} data-testid="resume-button">
         {t("today.resume")}
       </Button>
     </div>
@@ -86,7 +92,14 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
     selectedRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
   }, [selected]);
   return (
-    <ol aria-label={t("today.weekStrip")} className="relative -mx-4 grid grid-cols-[repeat(7,minmax(3rem,1fr))] gap-0.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:gap-1.5 sm:px-0" data-testid="week-strip">
+    // بار عليه أقراص: كل يوم قرص، والخط خلفها هو البار. الأقراص تنزلق عليه عند أول ظهور فقط.
+    <Stagger
+      as="ol"
+      kind="plates"
+      aria-label={t("today.weekStrip")}
+      className="relative -mx-4 grid grid-cols-[repeat(7,minmax(3rem,1fr))] overflow-x-auto px-4 pt-1 pb-1 sm:mx-0 sm:px-0"
+      data-testid="week-strip"
+    >
       {plan.days.map((day, index) => {
         const status = statuses[index];
         const value = dateForDisplay(day.date);
@@ -101,25 +114,43 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
               data-testid={`week-day-${index}`}
               data-status={status}
               onClick={() => onSelect(index)}
-              className={cn(
-                "flex min-h-touch w-full min-w-0 flex-col items-center gap-0.5 rounded-lg border py-2 transition-ui active:scale-[0.97]",
-                isSelected ? "border-fg bg-fg text-bg" : isToday ? "border-border-strong bg-sunken text-muted" : "border-transparent bg-sunken text-muted hover:border-border-strong",
-              )}
+              className="group flex min-h-touch w-full min-w-0 flex-col items-center gap-0.5 rounded-lg pb-1 press"
             >
-              <span className="text-xs" aria-hidden="true">
+              <span className={cn("text-xs", isSelected ? "font-bold text-fg" : "text-muted")} aria-hidden="true">
                 {date(value, { weekday: "narrow", timeZone: "UTC" })}
               </span>
               <span className="sr-only">{date(value, { weekday: "long", timeZone: "UTC" })}</span>
-              <Num value={value.getUTCDate()} className={cn("font-display text-lg font-bold leading-none", !isSelected && "text-fg")} />
-              <span className="mt-1 flex h-4 items-center" aria-hidden="true">
-                {status === "done" && <Check className={cn("size-4", isSelected ? "text-bg" : "text-success")} strokeWidth={3} />}
-                {status === "missed" && <X className={cn("size-4", isSelected ? "text-bg" : "text-danger")} strokeWidth={3} />}
-                {status === "today" && <span className="size-2 rounded-full bg-accent" />}
+              {/* القرص على البار: الخط يمتد خلف كل قرص بعرض الخانة فيتصل بين الأيام. */}
+              <span className={cn("relative flex h-12 w-full items-center justify-center before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:bg-border", index === 0 && "before:start-1/2", index === plan.days.length - 1 && "before:end-1/2")}>
+                <span
+                  className={cn(
+                    "relative flex items-center justify-center rounded-full transition-[transform,background-color,color,box-shadow] duration-(--dur-base) ease-spring",
+                    status === "rest" ? "size-8" : "size-11",
+                    isSelected
+                      ? "scale-110 bg-fg text-bg shadow-e2"
+                      : status === "done"
+                        ? "bg-success-soft text-success shadow-plate"
+                        : status === "missed"
+                          ? "bg-danger-soft text-danger shadow-plate"
+                          : status === "rest"
+                            ? "bg-sunken text-muted shadow-plate"
+                            : "bg-raised text-fg shadow-plate group-hover:bg-surface",
+                    isToday && !isSelected && "outline-2 outline-offset-2 outline-accent-graphic",
+                    isToday && status === "today" && "pulse-now",
+                  )}
+                >
+                  <Num value={value.getUTCDate()} className={cn("font-display font-bold leading-none", status === "rest" ? "text-sm" : "text-lg")} />
+                </span>
+              </span>
+              <span className="flex h-4 items-center" aria-hidden="true">
+                {status === "done" && <Check className="size-4 text-success" strokeWidth={3} />}
+                {status === "missed" && <X className="size-4 text-danger" strokeWidth={3} />}
+                {status === "today" && <span className="size-2 rounded-full bg-accent-graphic" />}
                 {status === "upcoming" && <span className="size-2 rounded-full border border-border-strong" />}
                 {status === "rest" && <span className="h-0.5 w-3 rounded-full bg-border-strong" />}
               </span>
               {/* الاسم القصير يلتف على سطرين بدل أن يُقص. */}
-              <span className="max-w-full px-0.5 text-center text-xs leading-tight [overflow-wrap:anywhere]" data-testid={`week-day-name-${index}`}>
+              <span className={cn("max-w-full px-0.5 text-center text-xs leading-tight [overflow-wrap:anywhere]", isSelected ? "font-bold text-fg" : "text-muted")} data-testid={`week-day-name-${index}`}>
                 {name}
                 <span className="sr-only">
                   {t("list.separator")}
@@ -130,7 +161,7 @@ function WeekStrip({ plan, statuses, today, selected, onSelect }: { plan: WeekPl
           </li>
         );
       })}
-    </ol>
+    </Stagger>
   );
 }
 
@@ -327,7 +358,7 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
       // الورقة تُغلق قبل الانتقال: شاشة اليوم تبقى محفوظة في الخلفية.
       setSheet(null);
       setBusy(false);
-      router.push("/workout");
+      router.push("/workout", { transitionTypes: NAV_FORWARD });
     } catch {
       toast.show({ tone: "danger", message: t("today.startError") });
       setBusy(false);
@@ -336,7 +367,7 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
 
   const onStart = () => {
     if (activeSession) {
-      router.push("/workout");
+      router.push("/workout", { transitionTypes: NAV_FORWARD });
       return;
     }
     if (!readiness || (adjusts && choice === null)) setSheet("readiness");
@@ -398,30 +429,33 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
         </p>
       )}
 
-      <div className="mt-3">
+      <div className="mt-2">
         <WeekStrip plan={plan} statuses={statuses} today={today} selected={selected} onSelect={setPicked} />
       </div>
 
-      <div className="mt-3 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
-        <div className="relative overflow-hidden rounded-2xl bg-sunken">
-          <MusclePair
+      <div className="mt-2 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
+        {/* المسرح: الجسم في طرف، رقم الأسبوع مخطط خلفه، واسم التمرين فوق أسفله. عنصر واحد بدل بطاقات متراصة. */}
+        <Reveal as="section" kind="scale" aria-labelledby="day-heading" className="knurl relative isolate overflow-hidden rounded-2xl bg-sunken shadow-plate lg:sticky lg:top-8" data-testid="stage">
+          <span aria-hidden="true" className="num-outline pointer-events-none absolute -top-5 start-3 -z-10 select-none font-display text-stamp font-black lg:text-stamp-lg">
+            <bdi data-num="" dir="ltr">
+              {plan.week}
+            </bdi>
+          </span>
+          <BodyStage
             sex={sex}
             primary={summary.primary}
             secondary={summary.secondary}
             label={day ? t("today.body.alt", { muscles: muscleNames(muscles, locale) }) : t("today.body.rest")}
-            className="h-48 px-6 pt-3 pb-2 lg:h-[30rem] lg:pt-8 lg:pb-5"
+            className="ms-auto h-60 w-[66%] pt-3 pe-2 lg:h-[26rem] lg:w-[70%] lg:pt-6"
           />
-        </div>
-
-        <div className="mt-4 flex flex-col gap-4 lg:mt-0 lg:gap-6">
-          {day ? (
-            <>
-              <div>
+          <div className="relative -mt-24 bg-linear-to-t from-sunken from-55% to-transparent px-4 pt-12 pb-4 lg:-mt-20 lg:px-6 lg:pb-6">
+            {day ? (
+              <>
                 <p className="text-sm font-medium text-muted">{isToday ? t("today.workout") : date(dateForDisplay(slot.date), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
-                <h1 className="pb-[0.12em] text-3xl font-black lg:text-5xl" data-testid="day-name">
+                <h1 id="day-heading" className="pb-[0.12em] text-4xl font-black lg:text-5xl" data-testid="day-name">
                   {text(day.shortName ?? day.name)}
                 </h1>
-                <p className="text-lg font-medium text-muted">{text(day.name)}</p>
+                <p className="font-medium text-muted lg:text-lg">{text(day.name)}</p>
                 <ul className="mt-2 hidden flex-wrap gap-1.5 lg:flex" aria-label={t("today.muscles")}>
                   {summary.primary.slice(0, 6).map((id) => (
                     <li key={id}>
@@ -429,25 +463,44 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
                     </li>
                   ))}
                 </ul>
+              </>
+            ) : (
+              <div data-testid="rest-day">
+                <p className="text-sm font-medium text-muted">{isToday ? t("today.title") : date(dateForDisplay(slot.date), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
+                <h1 id="day-heading" className="flex items-center gap-3 pb-[0.12em] text-4xl font-black lg:text-5xl">
+                  <BedDouble className="size-9 shrink-0 text-muted" aria-hidden="true" />
+                  {t("today.rest.title")}
+                </h1>
+                <p className="mt-1 text-muted lg:text-lg">{t("today.rest.body")}</p>
               </div>
+            )}
+          </div>
+        </Reveal>
 
-              <dl className="flex lg:border-y lg:border-border lg:py-4">
+        <div className="mt-4 flex flex-col gap-4 lg:mt-0 lg:gap-6">
+          {day && (
+            <>
+              <Reveal as="dl" delay={120} className="flex px-1 lg:border-y lg:border-border lg:px-0 lg:py-4">
                 {[
-                  { label: t("today.duration"), value: duration && duration.min !== duration.max ? `${duration.min}–${duration.max}` : String(duration?.min ?? day.estMinutes), unit: t("unit.min.short"), id: "duration" },
-                  { label: t("today.exercises"), value: String(summary.exercises), id: "exercises" },
-                  { label: t("today.sets"), value: String(summary.sets), id: "sets" },
+                  { label: t("today.duration"), value: duration && duration.min !== duration.max ? `${duration.min}–${duration.max}` : String(duration?.min ?? day.estMinutes), unit: t("unit.min.short"), id: "duration", count: null },
+                  { label: t("today.exercises"), value: String(summary.exercises), id: "exercises", count: summary.exercises },
+                  { label: t("today.sets"), value: String(summary.sets), id: "sets", count: summary.sets },
                 ].map((stat) => (
-                  <div key={stat.id} className="flex-1 border-s border-border ps-4 first:border-s-0 first:ps-0">
+                  <div key={stat.id} className="min-w-0 flex-auto border-s border-border ps-3 first:border-s-0 first:ps-0">
                     <dt className="text-sm text-muted">{stat.label}</dt>
-                    <dd className="font-display text-2xl font-extrabold leading-tight" data-testid={`stat-${stat.id}`}>
-                      <bdi data-num="" dir="ltr">
-                        {stat.value}
-                      </bdi>
+                    <dd className="whitespace-nowrap font-display text-2xl font-black leading-tight sm:text-3xl" data-testid={`stat-${stat.id}`}>
+                      {stat.count !== null ? (
+                        <CountUp value={stat.count} />
+                      ) : (
+                        <bdi data-num="" dir="ltr">
+                          {stat.value}
+                        </bdi>
+                      )}
                       {stat.unit && <span className="ms-1 font-sans text-sm font-medium text-muted">{stat.unit}</span>}
                     </dd>
                   </div>
                 ))}
-              </dl>
+              </Reveal>
 
               {doneToday && !activeSession && (
                 <p className="flex items-center gap-2 rounded-xl bg-success-soft p-3 font-medium text-success" data-testid="day-done">
@@ -456,18 +509,19 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
                 </p>
               )}
 
-              <Button
-                size="xl"
-                fullWidth
-                loading={busy}
-                variant={doneToday && !activeSession ? "secondary" : "primary"}
-                iconStart={doneToday && !activeSession ? <RotateCcw /> : <Play fill="currentColor" />}
-                className="lg:max-w-md"
-                onClick={onStart}
-                data-testid="start-workout"
-              >
-                {busy ? t("today.starting") : activeSession ? t("today.resume") : doneToday ? t("today.again") : t("today.start")}
-              </Button>
+              <Reveal delay={180} className="lg:max-w-md">
+                <Button
+                  size="xl"
+                  fullWidth
+                  loading={busy}
+                  variant={doneToday && !activeSession ? "secondary" : "primary"}
+                  iconStart={doneToday && !activeSession ? <RotateCcw /> : <Play fill="currentColor" />}
+                  onClick={onStart}
+                  data-testid="start-workout"
+                >
+                  {busy ? t("today.starting") : activeSession ? t("today.resume") : doneToday ? t("today.again") : t("today.start")}
+                </Button>
+              </Reveal>
 
               {adjustment && !activeSession && <CoachVerdict adjustment={adjustment} choice={choice} onChoose={choose} />}
 
@@ -485,15 +539,6 @@ function TodayView({ active, today, userId }: { active: ActiveProgram; today: IS
                 </Surface>
               )}
             </>
-          ) : (
-            <div data-testid="rest-day">
-              <p className="text-sm font-medium text-muted">{isToday ? t("today.title") : date(dateForDisplay(slot.date), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
-              <h1 className="flex items-center gap-3 pb-[0.12em] text-3xl font-black lg:text-5xl">
-                <BedDouble className="size-9 shrink-0 text-muted" aria-hidden="true" />
-                {t("today.rest.title")}
-              </h1>
-              <p className="mt-2 text-lg text-muted">{t("today.rest.body")}</p>
-            </div>
           )}
 
           {plan.stepsPerDay && (

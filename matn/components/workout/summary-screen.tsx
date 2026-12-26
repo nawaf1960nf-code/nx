@@ -6,6 +6,7 @@ import { CalendarCheck, Check, CircleDashed, Dumbbell, Trophy } from "lucide-rea
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isRouteReady } from "@/components/shell/nav";
 import { ButtonLink, EmptyState, Skeleton, SkeletonGroup, Tag, cn, useToast } from "@/components/ui";
+import { ChalkBurst, CountUp, PageTransition, Reveal, Stagger, TickRing } from "@/components/ui/motion";
 import { getRepo } from "@/lib/db";
 import type { SetLog } from "@/lib/domain/types";
 import { MACHINE_BOUND_LOAD_TYPES, detectSetPRs, type PR } from "@/lib/engine";
@@ -56,21 +57,24 @@ async function findPRs(userId: string, sessionId: string, gymId: string | null, 
   return out;
 }
 
-function Celebration({ count }: { count: number }) {
+function Celebration({ count, medalRef }: { count: number; medalRef: React.RefObject<HTMLSpanElement | null> }) {
   const { t } = useT();
   return (
-    <div className="relative flex items-center gap-4 overflow-hidden rounded-2xl bg-accent-soft p-5" data-testid="pr-celebration">
-      <span className="relative flex size-16 shrink-0 items-center justify-center">
-        <span className="absolute inset-0 rounded-full border-2 border-accent motion-safe:animate-ping motion-reduce:hidden" style={{ animationIterationCount: 2 }} aria-hidden="true" />
-        <span className="flex size-16 items-center justify-center rounded-full bg-accent text-on-accent motion-safe:animate-pop-in">
-          <Trophy className="size-8" aria-hidden="true" />
-        </span>
+    <Reveal kind="scale" delay={150} className="knurl relative flex items-center gap-4 overflow-hidden rounded-2xl bg-accent-soft p-4 shadow-plate sm:p-5" data-testid="pr-celebration">
+      {/* وسام على شكل قرص بتدريجاته: يُختم في مكانه، ومنه يخرج انفجار الطباشير. */}
+      <span ref={medalRef} className="relative flex size-24 shrink-0 items-center justify-center">
+        <Reveal as="span" kind="spin" delay={200} className="absolute inset-0">
+          <TickRing value={1} thickness={8} />
+        </Reveal>
+        <Reveal as="span" kind="stamp" delay={380} className="flex size-14 items-center justify-center rounded-full bg-accent text-on-accent shadow-cta-glow">
+          <Trophy className="size-7" aria-hidden="true" />
+        </Reveal>
       </span>
-      <div>
-        <p className="font-display text-2xl font-extrabold">{count === 1 ? t("summary.pr.one") : t("summary.pr.many", { n: count })}</p>
+      <div className="min-w-0">
+        <p className="font-display text-2xl font-black leading-tight sm:text-3xl">{count === 1 ? t("summary.pr.one") : t("summary.pr.many", { n: count })}</p>
         <p className="text-muted">{t("summary.pr.body")}</p>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -127,6 +131,30 @@ export function SummaryScreen() {
     if (soundOn) playCue("pr");
   }, [prs, settings, soundOn]);
 
+  // الاحتفال مرة واحدة لكل جلسة (حتى لو فُتح الملخص مرة ثانية): طباشير وحلقات قرص مع الرقم القياسي، غبار خفيف بدونه.
+  const medalRef = useRef<HTMLSpanElement>(null);
+  const kickerRef = useRef<HTMLParagraphElement>(null);
+  const celebrated = useRef(false);
+  const [burst, setBurst] = useState<{ kind: "pr" | "done"; origin: { x: number; y: number } | null } | null>(null);
+  const finished = session?.status === "done";
+  useEffect(() => {
+    if (celebrated.current || !id || !prs || !finished) return;
+    celebrated.current = true;
+    const key = `matn-celebrated-${id}`;
+    try {
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      /* بلا تخزين: يُعرض مرة في هذه الزيارة */
+    }
+    const kind = prs.length > 0 ? "pr" : "done";
+    const frame = window.requestAnimationFrame(() => {
+      const rect = (kind === "pr" ? medalRef.current : kickerRef.current)?.getBoundingClientRect();
+      setBurst({ kind, origin: rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [id, prs, finished]);
+
   const steps: PlanStep[] = useMemo(() => (plan ? buildSteps(plan.day, { swaps: plan.swaps, adjust: plan.adjust, lookup: (x) => plan.facts[x] }) : []), [plan]);
 
   if (!id || session === null) {
@@ -162,42 +190,48 @@ export function SummaryScreen() {
   };
 
   return (
+    <PageTransition>
     <div className="mx-auto flex max-w-3xl flex-col gap-6" data-testid="summary" data-reduced={reduced}>
-      <div>
-        <p className="flex items-center gap-2 text-sm font-medium text-success">
-          <Check className="size-5" strokeWidth={3} aria-hidden="true" />
+      {burst && <ChalkBurst kind={burst.kind} origin={burst.origin} onDone={() => setBurst(null)} />}
+      <Reveal>
+        <p ref={kickerRef} className="flex items-center gap-2 text-sm font-bold text-success">
+          <span className="flex size-7 animate-stamp items-center justify-center rounded-full bg-success-soft">
+            <Check className="size-4" strokeWidth={3.5} aria-hidden="true" />
+          </span>
           {session.status === "abandoned" ? t("summary.abandoned") : t("summary.kicker")}
         </p>
-        <h1 className="pb-[0.1em] text-3xl font-black lg:text-4xl">{session.title}</h1>
+        <h1 className="mt-1 pb-[0.1em] text-3xl font-black lg:text-4xl">{session.title}</h1>
         <p className="text-muted">{date(new Date(session.startedAt), { weekday: "long", day: "numeric", month: "long" })}</p>
-      </div>
+      </Reveal>
 
-      {prs && prs.length > 0 && <Celebration count={prs.length} />}
+      {prs && prs.length > 0 && <Celebration count={prs.length} medalRef={medalRef} />}
 
-      <dl className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-surface rtl:divide-x-reverse">
+      <Reveal as="dl" delay={100} className="grid grid-cols-3">
         {[
           { id: "time", label: t("summary.time"), value: <Clock seconds={durationSec} /> },
-          { id: "sets", label: t("summary.sets"), value: <Num value={work.length} /> },
+          { id: "sets", label: t("summary.sets"), value: <CountUp value={work.length} /> },
           { id: "exercises", label: t("summary.exercises"), value: steps.length > 0 ? <bdi dir="ltr" data-num="">{doneSteps.length + partial.length}/{steps.length}</bdi> : <Num value={new Set(work.map((s) => s.exerciseId)).size} /> },
         ].map((stat) => (
-          <div key={stat.id} className="min-w-0 p-3 sm:p-4">
+          <div key={stat.id} className="min-w-0 border-s border-border ps-3 first:border-s-0 first:ps-0 sm:ps-4">
             <dt className="text-sm text-muted">{stat.label}</dt>
-            <dd className="whitespace-nowrap font-display text-2xl font-extrabold leading-tight sm:text-3xl" data-testid={`summary-${stat.id}`}>
+            <dd className="whitespace-nowrap font-display text-3xl font-black leading-tight sm:text-4xl" data-testid={`summary-${stat.id}`}>
               {stat.value}
             </dd>
           </div>
         ))}
-      </dl>
+      </Reveal>
 
       {prs && prs.length > 0 && (
         <section aria-labelledby="summary-prs">
           <h2 id="summary-prs" className="text-lg font-bold">
             {t("summary.prs")}
           </h2>
-          <ul className="mt-2 flex flex-col gap-2" data-testid="pr-list">
-            {prs.map(({ pr, set }, i) => (
-              <li key={`${pr.exerciseId}-${pr.kind}`} className={cn("flex items-center gap-3 rounded-xl border border-border bg-surface p-3 motion-safe:animate-pop-in")} style={{ animationDelay: `${i * 80}ms`, animationFillMode: "backwards" }}>
-                <Trophy className="size-6 shrink-0 text-accent-graphic" aria-hidden="true" />
+          <Stagger as="ul" className="mt-2 flex flex-col gap-2" data-testid="pr-list">
+            {prs.map(({ pr, set }) => (
+              <li key={`${pr.exerciseId}-${pr.kind}`} className="plate flex items-center gap-3 rounded-xl p-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft">
+                  <Trophy className="size-5 text-accent-graphic" aria-hidden="true" />
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold">{name(pr.exerciseId)}</span>
                   <span className="block text-sm text-muted">{reasonText(pr.reason)}</span>
@@ -206,7 +240,7 @@ export function SummaryScreen() {
                 {pr.estimated && <Tag tone="neutral">{t("summary.estimated")}</Tag>}
               </li>
             ))}
-          </ul>
+          </Stagger>
         </section>
       )}
 
@@ -217,7 +251,7 @@ export function SummaryScreen() {
           </h2>
           <ol className="mt-2 flex flex-wrap gap-2" data-testid="summary-circuit-times">
             {circuitTimes.map((s, i) => (
-              <li key={s.id} className="flex items-baseline gap-2 rounded-lg bg-sunken px-3 py-2">
+              <li key={s.id} className="flex items-baseline gap-2 rounded-lg bg-sunken px-3 py-2 shadow-plate">
                 <Num value={i + 1} className="text-xs text-muted" />
                 <bdi dir="ltr" data-num="" className="font-display text-lg font-bold">
                   {formatClock(s.durationSec ?? 0)}
@@ -285,5 +319,6 @@ export function SummaryScreen() {
         )}
       </div>
     </div>
+    </PageTransition>
   );
 }

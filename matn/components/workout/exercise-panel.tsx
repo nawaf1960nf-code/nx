@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowLeftRight, BookOpen, Check, Flame, Lightbulb, Plus, Video } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Skeleton, Tag, cn, useToast } from "@/components/ui";
+import { ChalkBurst, flyFrom } from "@/components/ui/motion";
 import { useLastPerformances } from "@/lib/db/hooks";
 import type { SetLog } from "@/lib/domain/types";
 import { MACHINE_BOUND_LOAD_TYPES } from "@/lib/engine";
@@ -120,7 +121,22 @@ export function useExercisePanel({
     [setUi, item.id, item.exerciseId, w.userId, session.id, done],
   );
 
+  // طيران شريحة المجموعة من زر «تم» إلى صف المجموعات: نحفظ مكان الزر قبل الحفظ،
+  // وعند ظهور الشريحة الجديدة (من القاعدة) تطير من هناك وتستقر. المجموعة محفوظة قبل أي حركة.
+  const listRef = useRef<HTMLOListElement>(null);
+  const flyRef = useRef<{ rect: DOMRect; count: number } | null>(null);
+  const [burst, setBurst] = useState<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const pending = flyRef.current;
+    if (!pending || itemSets.length <= pending.count) return;
+    flyRef.current = null;
+    const chip = listRef.current?.lastElementChild?.firstElementChild;
+    if (chip instanceof HTMLElement) flyFrom(chip, pending.rect);
+  }, [itemSets.length]);
+
   const onLog = async (values: SetValues, fields: EntryFields) => {
+    const origin = [...document.querySelectorAll<HTMLElement>("[data-fly-origin]")].find((el) => el.offsetParent !== null)?.getBoundingClientRect() ?? null;
+    if (origin) flyRef.current = { rect: origin, count: itemSets.length };
     try {
       const { set, prs } = await logSetNow({
         sessionId: session.id,
@@ -140,9 +156,14 @@ export function useExercisePanel({
         return { ...ui, fields: rest };
       });
       setExtra(false);
-      if (prs.length > 0) toast.show({ tone: "success", message: reasonText(prs[0].reason) });
+      if (prs.length > 0) {
+        toast.show({ tone: "success", message: reasonText(prs[0].reason) });
+        // رقم قياسي: انفجار طباشير قصير من مكان الزر (لا يلتقط اللمس، ويتوقف بأي لمسة).
+        if (origin) setBurst({ x: origin.left + origin.width / 2, y: origin.top + origin.height / 2 });
+      }
       callbacks.onLogged(step, item, set);
     } catch {
+      flyRef.current = null;
       toast.show({ tone: "danger", message: t("workout.log.error") });
     }
   };
@@ -177,7 +198,7 @@ export function useExercisePanel({
           </p>
         )}
         <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-muted" data-testid="exercise-target">
-          <bdi className="font-display text-lg font-bold text-fg">
+          <bdi className="font-display text-2xl font-black text-fg">
             {required} × {targetText(t, item.target)}
           </bdi>
           {step.kind === "straight" && item.restSec > 0 && <span>{t("workout.restShort", { rest: restText(t, item.restSec, item.restRangeSec) })}</span>}
@@ -208,7 +229,7 @@ export function useExercisePanel({
   const suggestion =
     // بند بلا وزن وبلا سجل سابق: الهدف المكتوب يكفي، ولا نعرض نص اختيار الوزن.
     active && !complete && (next || (today && (hasWeight || (performances?.length ?? 0) > 0))) ? (
-      <div className="rounded-xl border border-border bg-surface px-3 py-2.5" data-testid="suggestion">
+      <div className="plate rounded-xl px-3 py-2.5" data-testid="suggestion">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <p className="text-sm font-bold text-muted">{prev ? t("workout.suggest.next") : t("workout.suggest.today")}</p>
         {!prev && today && (today.weightG !== null || today.reps !== null || today.durationSec !== null || today.distanceM !== null) && (
@@ -230,7 +251,8 @@ export function useExercisePanel({
     ) : null;
 
   const logged = itemSets.length > 0 && (
-    <ol className="flex flex-wrap gap-2" aria-label={t("workout.logged")} data-testid={`logged-${item.id}`}>
+    <>
+    <ol ref={listRef} className="flex flex-wrap gap-2" aria-label={t("workout.logged")} data-testid={`logged-${item.id}`}>
       {itemSets.map((set) => (
         <li key={set.id}>
           <button
@@ -239,17 +261,19 @@ export function useExercisePanel({
             data-testid="logged-set"
             aria-label={t("workout.edit.open", { n: set.setIndex + 1 })}
             className={cn(
-              "flex min-h-touch items-center gap-2 rounded-lg border px-3 transition-ui active:scale-95",
-              set.kind === "warmup" ? "border-dashed border-border-strong text-muted" : "border-success bg-success-soft",
+              "flex min-h-touch items-center gap-2 rounded-lg border px-3 press",
+              set.kind === "warmup" ? "border-dashed border-border-strong text-muted" : "border-transparent bg-success-soft shadow-plate",
             )}
           >
             {set.kind === "warmup" ? <Flame className="size-4" aria-hidden="true" /> : <Check className="size-4 text-success" strokeWidth={3} aria-hidden="true" />}
             <SetValue set={set} unit={w.unit} className="font-display text-lg font-bold" />
-            {set.isPR && <span className="size-2 rounded-full bg-accent" aria-label={t("workout.pr")} />}
+            {set.isPR && <span className="size-2.5 rounded-full bg-accent shadow-glow" aria-label={t("workout.pr")} />}
           </button>
         </li>
       ))}
     </ol>
+    {burst && <ChalkBurst origin={burst} kind="pr" onDone={() => setBurst(null)} />}
+    </>
   );
 
   const tools = (
@@ -277,9 +301,9 @@ export function useExercisePanel({
     (performances === undefined ? (
       <Skeleton className="h-64 w-full rounded-xl" />
     ) : complete ? (
-      <div className="flex flex-col gap-2 rounded-xl bg-success-soft p-4" data-testid="item-complete">
+      <div className="flex animate-pop-in flex-col gap-2 rounded-xl bg-success-soft p-4 shadow-plate" data-testid="item-complete">
         <p className="flex items-center gap-2 font-bold text-success">
-          <Check className="size-5" strokeWidth={3} aria-hidden="true" />
+          <Check className="size-5 animate-stamp" strokeWidth={3} aria-hidden="true" />
           {t("workout.itemComplete", { n: done })}
         </p>
         <Button variant="ghost" size="md" iconStart={<Plus />} onClick={() => setExtra(true)} className="self-start" data-testid="extra-set">
@@ -304,6 +328,7 @@ export function useExercisePanel({
         stopwatch={w.ui.stopwatch}
         onStopwatch={(stopwatch) => setUi((ui) => ({ ...ui, stopwatch }))}
         onLog={onLog}
+        haptics={w.prefs.vibrate}
         onPlates={callbacks.onPlates}
         onVoice={() =>
           callbacks.onVoice((v) => {
@@ -320,8 +345,8 @@ export function useExercisePanel({
   const aside = showAside && (
     <div className="flex flex-col gap-5">
       <LastTime performances={performances} unit={w.unit} machineBound={machineBound} />
-      <section aria-label={t("today.muscles")} className="flex items-center gap-4">
-        <MusclePair sex={sex} primary={item.primaryMuscles} secondary={item.secondaryMuscles} label={t("today.body.alt", { muscles: muscleNames(item.primaryMuscles, locale) })} className="h-36 w-36 shrink-0 rounded-xl bg-sunken p-2" />
+      <section aria-label={t("today.muscles")} className="flex flex-wrap items-center gap-4">
+        <MusclePair sex={sex} primary={item.primaryMuscles} secondary={item.secondaryMuscles} label={t("today.body.alt", { muscles: muscleNames(item.primaryMuscles, locale) })} className="h-36 w-36 max-w-full shrink-0 rounded-xl bg-sunken p-2" />
         <dl className="min-w-0 text-sm">
           <dt className="text-muted">{t("today.muscles.primary")}</dt>
           <dd className="font-medium">{muscleNames(item.primaryMuscles, locale) || "–"}</dd>

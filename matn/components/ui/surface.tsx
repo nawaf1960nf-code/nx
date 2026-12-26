@@ -5,7 +5,7 @@ export type SurfaceTone = "flat" | "raised" | "sunken" | "accent";
 export type SurfacePadding = "none" | "sm" | "md" | "lg";
 
 const TONE: Record<SurfaceTone, string> = {
-  flat: "border border-border bg-surface",
+  flat: "plate",
   raised: "bg-raised shadow-e2",
   sunken: "bg-sunken",
   accent: "bg-accent-soft",

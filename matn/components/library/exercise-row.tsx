@@ -5,6 +5,7 @@ import { BadgeCheck, ChevronLeft, ChevronRight, Dumbbell, PersonStanding, Stretc
 import { useState, type ReactNode } from "react";
 import { MUSCLE_NAMES } from "@/components/body/muscle-names";
 import { cn } from "@/components/ui";
+import { NAV_FORWARD, SharedElement } from "@/components/ui/motion";
 import type { Level } from "@/lib/domain/types";
 import type { ExerciseIndexEntry } from "@/lib/exercises";
 import { Ltr, useT } from "@/lib/i18n/react";
@@ -45,7 +46,7 @@ export function ExerciseThumb({ entry, className }: { entry: ExerciseIndexEntry;
   const [failed, setFailed] = useState(false);
   const src = entry.review.image && !failed ? entry.media.images[0] : undefined;
   return (
-    <span className={cn("flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-sunken", className)}>
+    <span className={cn("flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-sunken shadow-plate", className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- الصورة تُخدم كما هي من public حتى يخزّنها الـ Service Worker بنفس العنوان للعمل بدون نت.
         <img src={src} alt="" loading="lazy" decoding="async" width={64} height={64} className="size-full object-cover" onError={() => setFailed(true)} />
@@ -63,13 +64,15 @@ export interface ExerciseRowProps {
   /** سطر إضافي تحت الاسم (مجموعات × تكرارات). */
   detail?: ReactNode;
   className?: string;
+  /** الصورة عنصر مشترك مع صفحة التمرين (فقط حيث لا يتكرر التمرين في نفس الصفحة). */
+  shared?: boolean;
 }
 
 /**
  * صف تمرين: صورة البداية (أو رمز نوعه)، الاسم بلغة الواجهة، الاسم باللغة الأخرى،
  * ثم العضلة الأساسية والمعدات والمستوى. الصف كله رابط لصفحة التمرين.
  */
-export function ExerciseRow({ entry, trailing, detail, className }: ExerciseRowProps) {
+export function ExerciseRow({ entry, trailing, detail, className, shared = false }: ExerciseRowProps) {
   const { t, pick, locale, dir } = useT();
   const other = locale === "ar" ? entry.name.en : entry.name.ar;
   const muscle = entry.primary[0];
@@ -81,9 +84,16 @@ export function ExerciseRow({ entry, trailing, detail, className }: ExerciseRowP
         href={`/library/${entry.id}`}
         data-testid="exercise-row"
         data-exercise-id={entry.id}
-        className="group flex min-h-touch-xl min-w-0 flex-1 items-center gap-3 rounded-md py-2 ps-1 pe-1 transition-ui hover:bg-sunken active:bg-border"
+        transitionTypes={NAV_FORWARD}
+        className="group flex min-h-touch-xl min-w-0 flex-1 items-center gap-3 rounded-lg py-2 ps-1 pe-1 press hover:bg-sunken active:bg-border"
       >
-        <ExerciseThumb entry={entry} />
+        {shared ? (
+          <SharedElement name={`exercise-${entry.id}`}>
+            <ExerciseThumb entry={entry} />
+          </SharedElement>
+        ) : (
+          <ExerciseThumb entry={entry} />
+        )}
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="flex items-center gap-1.5">
             <span className="truncate font-display font-bold">{pick(entry.name)}</span>
@@ -98,7 +108,7 @@ export function ExerciseRow({ entry, trailing, detail, className }: ExerciseRowP
             </span>
           )}
         </span>
-        {!trailing && <Chevron className="size-5 shrink-0 text-subtle transition-ui group-hover:text-fg" aria-hidden="true" />}
+        {!trailing && <Chevron className="size-5 shrink-0 text-subtle transition-ui group-hover:text-fg group-hover:ltr:translate-x-1 group-hover:rtl:-translate-x-1" aria-hidden="true" />}
       </Link>
       {trailing}
     </div>

@@ -11,7 +11,7 @@ export interface SkeletonProps {
 
 /** مستطيل تحميل. زخرفي: الإعلان لقارئ الشاشة من SkeletonGroup. */
 export function Skeleton({ className }: SkeletonProps) {
-  return <span aria-hidden="true" className={cn("block animate-shimmer rounded-md bg-border", className)} />;
+  return <span aria-hidden="true" className={cn("skeleton block rounded-md", className)} />;
 }
 
 /** يجمع عدة هياكل تحت إعلان واحد «جارٍ التحميل…». */

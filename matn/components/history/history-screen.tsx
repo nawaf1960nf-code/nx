@@ -14,6 +14,7 @@ import { Num, useT } from "@/lib/i18n/react";
 import { useUnit } from "@/lib/session/settings";
 import { useUserId } from "@/lib/session/user";
 import { isBlockExerciseId } from "@/lib/workout/plan";
+import { Stagger } from "@/components/ui/motion";
 
 const KEEP_DAYS = 30;
 
@@ -30,7 +31,7 @@ function SessionRow({ session, sets }: { session: WorkoutSession; sets: readonly
     <li>
       <Link
         href={session.status === "active" ? "/workout" : `/history/session?id=${session.id}`}
-        className="flex min-h-touch-lg items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-ui hover:bg-sunken active:scale-[0.99]"
+        className="flex min-h-touch-lg items-center gap-3 plate rounded-2xl p-4 transition-ui hover:bg-sunken active:scale-[0.99]"
         data-testid="history-session"
       >
         <span className="min-w-0 flex-1">
@@ -100,11 +101,11 @@ export function HistoryScreen() {
     live.length === 0 ? (
       <EmptyState icon={<History />} title={t("history.empty.title")} body={t("history.empty.body")} action={<ButtonLink href="/">{t("history.empty.action")}</ButtonLink>} />
     ) : (
-      <ol className="flex flex-col gap-3" data-testid="history-list">
+      <Stagger as="ol" className="flex flex-col gap-3" data-testid="history-list">
         {live.map((session) => (
           <SessionRow key={session.id} session={session} sets={bySession.get(session.id) ?? []} />
         ))}
-      </ol>
+      </Stagger>
     );
 
   const deletedCount = deletedSessions.length + deletedSets.length;
@@ -118,7 +119,7 @@ export function HistoryScreen() {
         <p className="text-sm text-muted">{t("history.deleted.body")}</p>
         <ul className="mt-3 flex flex-col gap-2">
           {deletedSessions.map((s) => (
-            <li key={s.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3" data-testid="deleted-session">
+            <li key={s.id} className="flex items-center gap-3 plate rounded-xl p-3" data-testid="deleted-session">
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">{s.title}</span>
                 <span className="block text-sm text-muted">
@@ -131,7 +132,7 @@ export function HistoryScreen() {
             </li>
           ))}
           {deletedSets.map((s) => (
-            <li key={s.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3" data-testid="deleted-set">
+            <li key={s.id} className="flex items-center gap-3 plate rounded-xl p-3" data-testid="deleted-set">
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">
                   {name(s.exerciseId)} · <SetValue set={s} unit={unit} />

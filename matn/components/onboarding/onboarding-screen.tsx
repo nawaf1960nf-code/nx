@@ -2,8 +2,9 @@
 
 import { ArrowLeft, ArrowRight, Building2, Dumbbell, House } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Button, IconButton, Input, SegmentedControl, Skeleton, SkeletonGroup, useToast } from "@/components/ui";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Button, IconButton, Input, LogoMark, SegmentedControl, Skeleton, SkeletonGroup, useToast } from "@/components/ui";
+import { Reveal, TickRing } from "@/components/ui/motion";
 import type { ISODate, Joint, Sex, Unit } from "@/lib/domain/types";
 import type { MessageKey } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/react";
@@ -95,6 +96,9 @@ function Flow({ initial, initialUnit, today }: { initial: OnboardingProfile | nu
   const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
   const Forward = dir === "rtl" ? ArrowLeft : ArrowRight;
   const optional = !REQUIRED_STEPS.includes(step);
+  // اتجاه دخول السؤال: التالي من نهاية السطر والرجوع من بدايته.
+  const [seen, setSeen] = useState({ index, dir: 0 });
+  if (seen.index !== index) setSeen({ index, dir: index > seen.index ? 1 : -1 });
 
   const persist = async (next: OnboardingProfile, opts: Parameters<typeof saveProfile>[2] = {}): Promise<boolean> => {
     setBusy(true);
@@ -501,7 +505,7 @@ function Flow({ initial, initialUnit, today }: { initial: OnboardingProfile | nu
                 aria-valuetext={t("onb.progress", { n: index + 1, total: questions })}
                 className="h-1.5 overflow-hidden rounded-full bg-sunken"
               >
-                <div className="h-full rounded-full bg-accent transition-ui" style={{ inlineSize: `${((index + 1) / questions) * 100}%` }} />
+                <div className="h-full rounded-full bg-accent transition-[inline-size] duration-(--dur-slow) ease-spring" style={{ inlineSize: `${((index + 1) / questions) * 100}%` }} />
               </div>
               <p className="mt-1.5 text-center text-sm text-muted" data-testid="progress">
                 {t("onb.progress", { n: index + 1, total: questions })}
@@ -517,7 +521,22 @@ function Flow({ initial, initialUnit, today }: { initial: OnboardingProfile | nu
       </div>
 
       <main id="main" className="flex-1">
-        {body}
+        {step === "sex" && (
+          // الشاشة الأولى: الشعار داخل قرص بتدريجاته يدور لمكانه مرة واحدة.
+          <div className="mb-6 flex justify-center" aria-hidden="true">
+            <span className="relative flex size-28 items-center justify-center">
+              <Reveal as="span" kind="spin" className="absolute inset-0">
+                <TickRing value={1} thickness={6} />
+              </Reveal>
+              <Reveal as="span" kind="stamp" delay={260}>
+                <LogoMark size={3.5} />
+              </Reveal>
+            </span>
+          </div>
+        )}
+        <div key={step} style={seen.dir !== 0 ? ({ animation: "vt-in var(--dur-slow) var(--ease-standard) backwards", "--vt-from": seen.dir > 0 ? "2rem" : "-2rem" } as CSSProperties) : undefined}>
+          {body}
+        </div>
       </main>
 
       {!isResult && (

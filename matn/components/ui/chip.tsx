@@ -47,11 +47,11 @@ export function Chip({ selected = false, icon, children, className, type = "butt
       type={type}
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-touch select-none items-center gap-2 rounded-full border px-4 text-sm transition-ui active:scale-[0.97]",
+        "inline-flex min-h-touch select-none items-center gap-2 rounded-full border px-4 text-sm press",
         "disabled:pointer-events-none disabled:border-transparent disabled:bg-sunken disabled:text-subtle",
         selected
           ? "border-fg bg-fg font-bold text-bg"
-          : "border-border-strong bg-surface font-medium text-fg hover:bg-sunken active:bg-border",
+          : "border-transparent bg-raised font-medium text-fg shadow-plate hover:bg-sunken active:bg-border",
         className,
       )}
     >

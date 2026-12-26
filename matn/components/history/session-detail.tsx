@@ -16,6 +16,7 @@ import { Num, useT } from "@/lib/i18n/react";
 import { useUnit } from "@/lib/session/settings";
 import { useUserId } from "@/lib/session/user";
 import { isBlockExerciseId } from "@/lib/workout/plan";
+import { Stagger } from "@/components/ui/motion";
 
 function ExerciseQuickView({ exerciseId, title, onClose }: { exerciseId: string | null; title: string; onClose: () => void }) {
   const userId = useUserId();
@@ -124,11 +125,11 @@ export function SessionDetail() {
           {t("history.session.empty")}
         </p>
       ) : (
-        <ol className="flex flex-col gap-4" data-testid="session-exercises">
+        <Stagger as="ol" className="flex flex-col gap-4" data-testid="session-exercises">
           {groups.map((group) => {
             const block = isBlockExerciseId(group.exerciseId);
             return (
-              <li key={group.exerciseId} className="rounded-2xl border border-border bg-surface p-4" data-testid={`session-exercise-${group.exerciseId}`}>
+              <li key={group.exerciseId} className="plate rounded-2xl p-4" data-testid={`session-exercise-${group.exerciseId}`}>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-lg font-bold">{name(group.exerciseId)}</h2>
                   {!block && (
@@ -158,7 +159,7 @@ export function SessionDetail() {
               </li>
             );
           })}
-        </ol>
+        </Stagger>
       )}
 
       {deleted.length > 0 && !sessionDeleted && (

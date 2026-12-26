@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, FileQuestion, Info, Lang
 import { useEffect, useState } from "react";
 import { MUSCLE_NAMES, MUSCLE_SIDE } from "@/components/body/muscle-names";
 import { ButtonLink, EmptyState, Skeleton, SkeletonGroup, Tag } from "@/components/ui";
+import { NAV_BACK, SharedElement } from "@/components/ui/motion";
 import type { Exercise, LoadType, MuscleId } from "@/lib/domain/types";
 import { getExercise, getExerciseEntry, loadExerciseLibrary, resolveExerciseId, type ExerciseIndexEntry } from "@/lib/exercises";
 import type { MessageKey } from "@/lib/i18n";
@@ -103,7 +104,7 @@ function BackLink() {
   const { t, dir } = useT();
   const Chevron = dir === "rtl" ? ChevronRight : ChevronLeft;
   return (
-    <Link href="/library" className="-ms-2 inline-flex min-h-touch items-center gap-1 rounded-md px-2 font-medium text-muted transition-ui hover:bg-sunken hover:text-fg">
+    <Link href="/library" transitionTypes={NAV_BACK} className="-ms-2 inline-flex min-h-touch items-center gap-1 rounded-md px-2 font-medium text-muted transition-ui hover:bg-sunken hover:text-fg">
       <Chevron className="size-5" aria-hidden="true" />
       {t("exercise.back")}
     </Link>
@@ -130,8 +131,8 @@ function Images({ entry }: { entry: ExerciseIndexEntry }) {
       <div className="grid grid-cols-2 gap-2">
         {images.map((src) => {
           const index = entry.media.images.indexOf(src);
-          return (
-          <figure key={src} className="overflow-hidden rounded-xl bg-sunken">
+          const figure = (
+          <figure key={src} className="overflow-hidden rounded-xl bg-sunken shadow-plate">
             {/* eslint-disable-next-line @next/next/no-img-element -- نفس العنوان الذي يخزّنه الـ Service Worker للعمل بدون نت. */}
             <img
               src={src}
@@ -144,6 +145,13 @@ function Images({ entry }: { entry: ExerciseIndexEntry }) {
             />
             {entry.media.images.length > 1 && <figcaption className="px-3 py-1.5 text-center text-sm font-medium text-muted">{positions[index]}</figcaption>}
           </figure>
+          );
+          return index === 0 ? (
+            <SharedElement key={src} name={`exercise-${entry.id}`}>
+              {figure}
+            </SharedElement>
+          ) : (
+            figure
           );
         })}
       </div>

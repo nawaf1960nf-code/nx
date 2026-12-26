@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, CircleAlert, Dumbbell, Flag, ListOrdered, Menu, Play, StretchHorizontal, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Button, ButtonLink, Dialog, EmptyState, IconButton, Skeleton, SkeletonGroup, cn, useToast } from "@/components/ui";
+import { NAV_BACK, NAV_FORWARD, PageTransition, Stagger } from "@/components/ui/motion";
 import { getRepo } from "@/lib/db";
 import type { SetLog } from "@/lib/domain/types";
 import { useT } from "@/lib/i18n/react";
@@ -61,7 +62,7 @@ function PrepView({ w, onBegin }: { w: Workout; onBegin: () => void }) {
   const text = useText();
   const day = w.plan!.day;
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-5" data-testid="prep">
+    <Stagger className="mx-auto flex max-w-2xl flex-col gap-5" data-testid="prep">
       <div>
         <p className="text-sm font-medium text-muted">{t("workout.prep.kicker")}</p>
         <h1 className="pb-[0.1em] text-3xl font-black">{text(day.shortName ?? day.name)}</h1>
@@ -89,7 +90,7 @@ function PrepView({ w, onBegin }: { w: Workout; onBegin: () => void }) {
       <Button size="xl" fullWidth iconStart={<Play fill="currentColor" />} onClick={onBegin} data-testid="prep-begin">
         {t("workout.prep.begin")}
       </Button>
-    </div>
+    </Stagger>
   );
 }
 
@@ -97,7 +98,7 @@ function CooldownView({ w, onFinish, onBack }: { w: Workout; onFinish: () => voi
   const { t } = useT();
   const hasMobility = (w.plan?.day.mobility?.length ?? 0) > 0;
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-5" data-testid="cooldown">
+    <Stagger className="mx-auto flex max-w-2xl flex-col gap-5" data-testid="cooldown">
       <div>
         <p className="text-sm font-medium text-muted">{t("workout.cooldown.kicker")}</p>
         <h1 className="pb-[0.1em] text-3xl font-black">{t("workout.cooldown.title")}</h1>
@@ -114,7 +115,7 @@ function CooldownView({ w, onFinish, onBack }: { w: Workout; onFinish: () => voi
       <Button variant="ghost" size="md" onClick={onBack} className="self-center" data-testid="cooldown-back">
         {t("workout.cooldown.back")}
       </Button>
-    </div>
+    </Stagger>
   );
 }
 
@@ -131,6 +132,9 @@ export function WorkoutScreen() {
   const { ui, setUi, steps, sets, session } = w;
   const stepIndex = Math.min(ui.stepIndex, Math.max(0, steps.length - 1));
   const step: PlanStep | undefined = steps[stepIndex];
+  // اتجاه دخول التمرين عند التنقل بين الخطوات: التالي يدخل من نهاية السطر والسابق من بدايته.
+  const [seenStep, setSeenStep] = useState({ index: stepIndex, dir: 0 });
+  if (seenStep.index !== stepIndex) setSeenStep({ index: stepIndex, dir: stepIndex > seenStep.index ? 1 : -1 });
 
   useWakeLock(w.status === "ready");
 
@@ -186,8 +190,8 @@ export function WorkoutScreen() {
       await clearUi(session.id).catch(() => {});
       if (status === "done") {
         playCue("finish");
-        router.replace(`/workout/summary?id=${session.id}`);
-      } else router.replace("/");
+        router.replace(`/workout/summary?id=${session.id}`, { transitionTypes: NAV_FORWARD });
+      } else router.replace("/", { transitionTypes: NAV_BACK });
     } catch {
       toast.show({ tone: "danger", message: t("workout.finish.error") });
       setBusy(false);
@@ -238,11 +242,13 @@ export function WorkoutScreen() {
   const restHint = rest && step && stepComplete && nextStep ? t("workout.rest.next", { name: nextStep.kind === "circuit" ? t("workout.kind.circuit") : text(nextStep.items[0].name) }) : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg" onPointerDownCapture={unlockAudio} data-testid="workout" data-phase={ui.phase} data-step={stepIndex}>
-      <header className="sticky top-0 z-20 border-b border-border bg-bg/95 pt-safe backdrop-blur">
-        <div className="@container mx-auto flex max-w-6xl items-center gap-1 px-2 py-1.5">
-          <IconButton label={t("workout.leave")} icon={<X />} onClick={() => router.push("/")} data-testid="workout-leave" />
-          <div className="min-w-0 flex-1 px-1">
+    <PageTransition>
+    <div className="flex min-h-dvh flex-col" onPointerDownCapture={unlockAudio} data-testid="workout" data-phase={ui.phase} data-step={stepIndex}>
+      <header className="@container sticky top-0 z-20 border-b border-hairline bg-bg/90 pt-safe shadow-e1 backdrop-blur-md">
+        {/* شاشة ضيقة مع خط مكبّر: نلغي الفراغات حتى تبقى الأزرار الثلاثة داخل العرض. */}
+        <div className="mx-auto flex max-w-6xl items-center gap-1 px-2 py-1.5 @max-[20rem]:gap-0 @max-[20rem]:px-0">
+          <IconButton label={t("workout.leave")} icon={<X />} onClick={() => router.push("/", { transitionTypes: NAV_BACK })} data-testid="workout-leave" />
+          <div className="min-w-0 flex-1 px-1 @max-[20rem]:px-0">
             <p className="truncate font-display font-bold leading-tight">{session.title}</p>
             <p className="text-xs text-muted" data-testid="progress-text">
               {ui.phase === "prep" ? t("workout.phase.prep") : ui.phase === "cooldown" ? t("workout.phase.cooldown") : t("workout.progress", { n: stepIndex + 1, total: steps.length })}
@@ -252,7 +258,7 @@ export function WorkoutScreen() {
             type="button"
             onClick={() => setSheet({ kind: "safety" })}
             data-testid="safety-open"
-            className="flex min-h-touch shrink-0 items-center gap-1.5 rounded-md border border-danger px-3 text-sm font-bold text-danger transition-ui hover:bg-danger-soft active:scale-95"
+            className="flex min-h-touch shrink-0 items-center gap-1.5 rounded-full bg-danger-soft px-3 text-sm font-bold text-danger press hover:brightness-110"
           >
             <CircleAlert className="size-5 shrink-0" aria-hidden="true" />
             {/* شاشة ضيقة أو خط مكبّر: تبقى الأيقونة والاسم لقارئ الشاشة. */}
@@ -260,8 +266,24 @@ export function WorkoutScreen() {
           </button>
           <IconButton label={t("workout.menu.title")} icon={<Menu />} onClick={() => setSheet({ kind: "menu" })} data-testid="menu-open" />
         </div>
-        <div className="h-1 bg-border" role="progressbar" aria-label={t("workout.progress.label")} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={completeCount}>
-          <div className="h-full bg-accent transition-ui" style={{ width: `${steps.length ? (completeCount / steps.length) * 100 : 0}%` }} />
+        {/* تقدم التمرين: شرطة لكل تمرين (مكتمل ممتلئ، الحالي زعفراني). تمارين كثيرة جدًا ترجع لشريط واحد. */}
+        <div className="mx-auto flex h-1.5 max-w-6xl gap-0.5 px-2" role="progressbar" aria-label={t("workout.progress.label")} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={completeCount}>
+          {steps.length <= 24 ? (
+            steps.map((s, i) => {
+              const done = isStepComplete(s, sets);
+              return (
+                <span key={s.id} className="relative flex-1 overflow-hidden rounded-full bg-border">
+                  <span
+                    className={cn("absolute inset-0 rounded-full transition-transform duration-(--dur-slow) ease-spring rtl:origin-right ltr:origin-left", done ? "scale-x-100 bg-success" : i === stepIndex && ui.phase === "work" ? "scale-x-100 bg-accent-graphic" : "scale-x-0 bg-success")}
+                  />
+                </span>
+              );
+            })
+          ) : (
+            <span className="relative flex-1 overflow-hidden rounded-full bg-border">
+              <span className="absolute inset-0 rounded-full bg-accent-graphic transition-transform duration-(--dur-slow) rtl:origin-right ltr:origin-left" style={{ transform: `scaleX(${steps.length ? completeCount / steps.length : 0})` }} />
+            </span>
+          )}
         </div>
       </header>
 
@@ -286,10 +308,12 @@ export function WorkoutScreen() {
                 {text(step.sectionName)}
               </p>
             )}
-            {step.kind === "straight" && <StraightView key={step.id} w={w} step={step} callbacks={callbacks} />}
-            {step.kind === "superset" && <SupersetView key={step.id} w={w} step={step} callbacks={callbacks} />}
-            {step.kind === "circuit" && <CircuitView key={step.id} w={w} step={step} />}
-            {step.kind === "interval" && <IntervalView key={step.id} w={w} step={step} />}
+            <div key={step.id} style={seenStep.dir !== 0 ? ({ animation: "vt-in var(--dur-slow) var(--ease-standard) backwards", "--vt-from": seenStep.dir > 0 ? "2rem" : "-2rem" } as CSSProperties) : undefined} data-testid="step-view">
+              {step.kind === "straight" && <StraightView key={step.id} w={w} step={step} callbacks={callbacks} />}
+              {step.kind === "superset" && <SupersetView key={step.id} w={w} step={step} callbacks={callbacks} />}
+              {step.kind === "circuit" && <CircuitView key={step.id} w={w} step={step} />}
+              {step.kind === "interval" && <IntervalView key={step.id} w={w} step={step} />}
+            </div>
 
             <nav aria-label={t("workout.nav.label")} className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4">
               <IconButton label={t("workout.nav.prev")} icon={<Prev />} variant="secondary" size="lg" disabled={stepIndex === 0} onClick={() => goTo(stepIndex - 1)} data-testid="step-prev" />
@@ -406,5 +430,6 @@ export function WorkoutScreen() {
         {rest?.alerted ? t("workout.rest.over") : ""}
       </span>
     </div>
+    </PageTransition>
   );
 }

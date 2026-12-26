@@ -7,14 +7,15 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "md" | "lg" | "xl";
 
 const BASE =
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-lg font-display font-bold transition-ui " +
-  "active:scale-[0.98] disabled:pointer-events-none aria-disabled:pointer-events-none " +
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-lg font-display font-bold press " +
+  "disabled:pointer-events-none aria-disabled:pointer-events-none " +
   "disabled:bg-sunken disabled:text-subtle disabled:border-transparent disabled:shadow-none " +
   "aria-disabled:bg-sunken aria-disabled:text-subtle aria-disabled:border-transparent";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-on-accent shadow-e1 hover:bg-accent-hover active:bg-accent-press",
-  secondary: "border border-border-strong bg-surface text-fg hover:bg-sunken active:bg-border",
+  primary: "bg-accent text-on-accent shadow-cta hover:bg-accent-hover active:bg-accent-press",
+  // ممتلئ (tonal) بلا إطار: السطح المرفوع + ضوء علوي (DESIGN.md §15.1 بند 6).
+  secondary: "bg-raised text-fg shadow-plate hover:bg-sunken active:bg-border",
   ghost: "text-fg hover:bg-sunken active:bg-border",
   danger: "bg-danger-solid text-on-danger hover:bg-danger-solid-hover active:bg-danger-solid",
 };
@@ -35,7 +36,8 @@ export interface ButtonStyleProps {
 }
 
 export function buttonClasses({ variant = "primary", size = "md", fullWidth = false }: ButtonStyleProps = {}): string {
-  return cn(BASE, VARIANT[variant], SIZE[size], fullWidth && "w-full");
+  // التوهج الزعفراني للفعل الأساسي الكبير فقط (معناه «الحين»).
+  return cn(BASE, VARIANT[variant], SIZE[size], variant === "primary" && size === "xl" && "shadow-cta-glow", fullWidth && "w-full");
 }
 
 interface ContentProps {

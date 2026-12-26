@@ -19,6 +19,7 @@ import { useToday } from "@/lib/workout/program-state";
 import { BackLink } from "./back-link";
 import { saveLevel, useUserLevel } from "./hooks";
 import { ReasonLine } from "./reason";
+import { Stagger } from "@/components/ui/motion";
 
 type TestKind = LevelTestResult["items"][number]["test"];
 const TESTS: readonly { kind: TestKind; max: number }[] = [
@@ -122,11 +123,11 @@ export function LevelScreen() {
             <span>{t("level.safety")}</span>
           </p>
 
-          <ol className="flex flex-col gap-3">
+          <Stagger as="ol" className="flex flex-col gap-3">
             {TESTS.map(({ kind, max }, i) => {
               const unit = t(`level.unit.${FITNESS_TESTS[kind].unit}`);
               return (
-                <li key={kind} className="rounded-xl border border-border bg-surface p-4">
+                <li key={kind} className="plate rounded-xl p-4">
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-lg font-bold text-subtle">
                       <Num value={i + 1} />
@@ -156,7 +157,7 @@ export function LevelScreen() {
                 </li>
               );
             })}
-          </ol>
+          </Stagger>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted" data-testid="level-count">

@@ -1,6 +1,7 @@
 "use client";
 
 import { CloudCheck, Smartphone, TriangleAlert } from "lucide-react";
+import { useState } from "react";
 import type { SyncState } from "@/lib/domain/types";
 import { useT } from "@/lib/i18n/react";
 import type { MessageKey } from "@/lib/i18n";
@@ -36,14 +37,19 @@ export function SyncBadge({ state, onClick, className }: SyncBadgeProps) {
   const { t } = useT();
   const { icon: Icon, label, hint, tone } = CONFIG[state];
   const classes = cn(
-    "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full px-3 text-sm font-medium",
+    "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-[background-color,color] duration-(--dur-base)",
     tone,
     className,
   );
+  // تغيّر الحالة (على الجوال ← في حسابك ← مشكلة) يُختم بحركة قصيرة؛ أول رسم بلا حركة.
+  const [seen, setSeen] = useState({ state, changed: false });
+  if (seen.state !== state) setSeen({ state, changed: true });
   const content = (
     <>
-      <Icon className="size-4 shrink-0" aria-hidden="true" />
-      <span className="truncate">{t(label)}</span>
+      <Icon key={state} className={cn("size-4 shrink-0", seen.changed && "animate-stamp")} aria-hidden="true" />
+      <span key={`${state}-label`} className={cn("truncate", seen.changed && "animate-fade-in")}>
+        {t(label)}
+      </span>
     </>
   );
 

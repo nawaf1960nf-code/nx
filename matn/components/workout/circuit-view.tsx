@@ -192,7 +192,7 @@ export function CircuitView({ w, step }: { w: Workout; step: PlanStep }) {
             const fields = entryFields(item.target, facts, false);
             const weightG = w.plan?.stationWeights[item.id] ?? 0;
             return (
-              <li key={item.id} className="rounded-xl border border-border bg-surface p-3">
+              <li key={item.id} className="plate rounded-xl p-3">
                 <div className="flex items-baseline gap-3">
                   <Num value={i + 1} className="font-display text-lg font-bold text-muted" />
                   <span className="min-w-0 flex-1">

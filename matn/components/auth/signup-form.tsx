@@ -115,7 +115,7 @@ export function SignupForm() {
   if (done) {
     return (
       <AuthShell title={t("auth.confirm.title")} testId="signup-done" footer={<AuthLink href="/login">{t("auth.confirm.toLogin")}</AuthLink>}>
-        <div className="flex gap-3 rounded-lg border border-border bg-surface p-4">
+        <div className="flex gap-3 plate rounded-lg p-4">
           <MailCheck className="mt-0.5 size-6 shrink-0 text-muted" aria-hidden="true" />
           <div className="flex flex-col gap-2">
             <p>{t("auth.confirm.body")}</p>

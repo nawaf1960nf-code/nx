@@ -22,7 +22,7 @@ import { showSystemNotification, useCapability, useReminderPrefs } from "./remin
 
 function ModeSection({ id, icon, children }: { id: string; icon: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-4" data-testid={`mode-${id}`}>
+    <section className="plate rounded-xl p-4" data-testid={`mode-${id}`}>
       <div className="flex gap-3">
         <span className="mt-3 hidden size-6 shrink-0 text-muted sm:block [&>svg]:size-full" aria-hidden="true">
           {icon}

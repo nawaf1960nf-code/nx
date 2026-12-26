@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "@/components/ui";
+import { useDrawOnce } from "@/components/ui/motion";
 import type { ISODate } from "@/lib/domain/types";
 import { diffDays } from "@/lib/engine";
 
@@ -46,7 +47,7 @@ export function niceScale(min: number, max: number): { lo: number; hi: number; t
 
 /**
  * منحنى زمني مكتوب يدويًا (SVG). الرسم بمقاس حاويته الفعلي فتبقى النصوص بمقاس rem،
- * والزمن يتبع اتجاه القراءة (الأقدم في بداية السطر). لا حركة إطلاقًا.
+ * والزمن يتبع اتجاه القراءة (الأقدم في بداية السطر). الخط يُرسم مرة واحدة عند أول ظهور (ولا شيء مع «تقليل الحركة»).
  * لقارئ الشاشة: عنوان ووصف + جدول مخفي بصريًا بكل القيم.
  */
 export function LineChart({ title, description, line, lineLabel, dots, dotsLabel, formatValue, formatDate, dateHeader, testId, className }: LineChartProps) {
@@ -55,6 +56,7 @@ export function LineChart({ title, description, line, lineLabel, dots, dotsLabel
   const [picked, setPicked] = useState<number | null>(null);
   const titleId = useId();
   const descId = useId();
+  const drawn = useDrawOnce(ref);
 
   useEffect(() => {
     const node = ref.current;
@@ -116,12 +118,12 @@ export function LineChart({ title, description, line, lineLabel, dots, dotsLabel
           </text>
         )}
         {dots?.map((p, i) => (
-          <circle key={`d${i}`} cx={fx(p.date)} cy={fy(p.value)} r={3.5 * k} className="fill-subtle" />
+          <circle key={`d${i}`} cx={fx(p.date)} cy={fy(p.value)} r={3.5 * k} className="chart-dot fill-subtle" />
         ))}
-        {line.length > 1 && <path d={path} fill="none" className="stroke-accent-graphic" strokeWidth={2.5 * k} strokeLinejoin="round" strokeLinecap="round" />}
+        {line.length > 1 && <path d={path} pathLength={1} fill="none" className="chart-line stroke-accent-graphic" strokeWidth={2.5 * k} strokeLinejoin="round" strokeLinecap="round" />}
         {current && <line x1={fx(current.date)} x2={fx(current.date)} y1={top} y2={height - bottom} className="stroke-border-strong" strokeWidth={1} strokeDasharray={`${3 * k} ${3 * k}`} />}
         {line.map((p, i) => (
-          <circle key={`l${i}`} cx={fx(p.date)} cy={fy(p.value)} r={(i === selected ? 6 : 4.5) * k} className="fill-accent-graphic stroke-surface" strokeWidth={2 * k} />
+          <circle key={`l${i}`} cx={fx(p.date)} cy={fy(p.value)} r={(i === selected ? 6 : 4.5) * k} className="chart-dot fill-accent-graphic stroke-surface" strokeWidth={2 * k} />
         ))}
         {line.map((p, i) => (
           // هدف لمس أكبر من العلامة؛ القيمة تظهر في السطر تحت الرسم.
@@ -132,7 +134,7 @@ export function LineChart({ title, description, line, lineLabel, dots, dotsLabel
   }
 
   return (
-    <figure className={cn("min-w-0", className)} data-testid={testId}>
+    <figure className={cn("min-w-0", className)} data-testid={testId} data-chart="" data-drawn={drawn}>
       <div ref={ref} className="min-h-[11.5rem] w-full">
         {plot}
       </div>

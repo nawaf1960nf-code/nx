@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/shell/page-header";
 import { Button, Chip, EmptyState, IconButton, Input, Sheet, Skeleton, SkeletonGroup } from "@/components/ui";
 import type { ExerciseIndexEntry } from "@/lib/exercises";
 import { useT } from "@/lib/i18n/react";
+import { Stagger } from "@/components/ui/motion";
 import { ExerciseRow } from "./exercise-row";
 import { FiltersPanel } from "./filters-panel";
 import { CATEGORY_LABEL, EMPTY_FILTERS, LIBRARY_CATEGORIES, countFilters, inCategory, type LibraryCategory, type LibraryFilters } from "./taxonomy";
@@ -187,13 +188,13 @@ export function LibraryScreen() {
                   }
                 />
               ) : (
-                <ul data-testid="library-list" className="divide-y divide-border">
+                <Stagger as="ul" data-testid="library-list" className="divide-y divide-border">
                   {results.slice(0, shown).map((entry) => (
                     <li key={entry.id} className="[contain-intrinsic-size:auto_5.25rem] [content-visibility:auto]">
-                      <ExerciseRow entry={entry} />
+                      <ExerciseRow entry={entry} shared />
                     </li>
                   ))}
-                </ul>
+                </Stagger>
               )}
               {hasMore && (
                 <div ref={sentinel} className="flex flex-col items-center gap-2 py-6">
@@ -208,7 +209,7 @@ export function LibraryScreen() {
           )}
         </div>
 
-        <aside className="sticky top-8 hidden max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-xl border border-border bg-surface p-5 lg:block" aria-label={t("library.filters.title")}>
+        <aside className="sticky top-8 hidden max-h-[calc(100dvh-4rem)] overflow-y-auto plate rounded-xl p-5 lg:block" aria-label={t("library.filters.title")}>
           <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold">{t("library.filters.title")}</h2>
             {activeFilters > 0 && (

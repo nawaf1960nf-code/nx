@@ -12,6 +12,7 @@ import { OWNER_PROGRAM_ID, getProgram, phaseForWeek, resolveDay, type ResolvedBl
 import { useUserId } from "@/lib/session/user";
 import { planFor, useActiveProgram, useToday } from "@/lib/workout/program-state";
 import { ProgramSwitcher } from "./program-switcher";
+import { Stagger } from "@/components/ui/motion";
 
 function ItemRow({ item, block }: { item: ResolvedItem; block: ResolvedBlock }) {
   const { t, tn } = useT();
@@ -112,7 +113,7 @@ function DayCard({ day, index, defaultOpen }: { day: ResolvedDay; index: number;
     else groups.push({ ...section, blocks: [block] });
   }
   return (
-    <details className="group rounded-2xl border border-border bg-surface" open={defaultOpen} data-testid={`program-day-${day.id}`}>
+    <details className="group plate rounded-2xl" open={defaultOpen} data-testid={`program-day-${day.id}`}>
       <summary className="flex min-h-touch-lg cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sunken font-display font-bold">
           <Num value={index + 1} />
@@ -142,9 +143,9 @@ function DayCard({ day, index, defaultOpen }: { day: ResolvedDay; index: number;
             </h3>
             <ul className="divide-y divide-border">
               {day.mobility?.map((m) => (
-                <li key={m.name.ar} className="flex items-baseline justify-between gap-3 py-2">
+                <li key={m.name.ar} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
                   <span dir="auto">{text(m.name)}</span>
-                  <span className="shrink-0 text-end text-sm text-muted" dir="auto">
+                  <span className="min-w-0 text-end text-sm text-muted" dir="auto">
                     {text(m.dose)}
                   </span>
                 </li>
@@ -226,11 +227,11 @@ function ProgramView({ program, currentWeek, activeDayId }: { program: Program; 
   );
 
   const phasesTab = (
-    <ol className="flex flex-col gap-3" data-testid="program-phases">
+    <Stagger as="ol" className="flex flex-col gap-3" data-testid="program-phases">
       {program.phases.map((p) => {
         const current = currentWeek !== null && currentWeek >= p.weekFrom && currentWeek <= p.weekTo;
         return (
-          <li key={p.id} className="rounded-2xl border border-border bg-surface p-4" data-current={current}>
+          <li key={p.id} className="plate rounded-2xl p-4" data-current={current}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-display text-xl font-bold">{text(p.name)}</h3>
               <p className="text-sm text-muted">
@@ -249,13 +250,13 @@ function ProgramView({ program, currentWeek, activeDayId }: { program: Program; 
           </li>
         );
       })}
-    </ol>
+    </Stagger>
   );
 
   const tipsTab = (
-    <ul className="grid gap-3 sm:grid-cols-2" data-testid="program-tips">
+    <Stagger as="ul" className="grid gap-3 sm:grid-cols-2" data-testid="program-tips">
       {(program.tips ?? []).map((tip) => (
-        <li key={tip.title.ar} className="rounded-2xl border border-border bg-surface p-4">
+        <li key={tip.title.ar} className="plate rounded-2xl p-4">
           <h3 className="font-display text-lg font-bold" dir="auto">
             {text(tip.title)}
           </h3>
@@ -264,7 +265,7 @@ function ProgramView({ program, currentWeek, activeDayId }: { program: Program; 
           </p>
         </li>
       ))}
-    </ul>
+    </Stagger>
   );
 
   const notes = program.interpretations ?? [];
@@ -273,7 +274,7 @@ function ProgramView({ program, currentWeek, activeDayId }: { program: Program; 
       <p className="text-muted">{t("program.interp.body")}</p>
       <ul className="mt-3 flex flex-col gap-3">
         {notes.map((n) => (
-          <li key={n.id} className="rounded-2xl border border-border bg-surface p-4">
+          <li key={n.id} className="plate rounded-2xl p-4">
             <p className="flex gap-2" dir="auto">
               <CircleHelp className="mt-1 size-5 shrink-0 text-muted" aria-hidden="true" />
               <span>{text(n.text)}</span>

@@ -10,7 +10,7 @@ export function NotConfigured() {
   const { t } = useT();
   return (
     <AuthShell title={t("auth.notConfigured.title")} testId="accounts-not-configured">
-      <div className="flex gap-3 rounded-lg border border-border bg-surface p-4">
+      <div className="flex gap-3 plate rounded-lg p-4">
         <HardDrive className="mt-0.5 size-6 shrink-0 text-muted" aria-hidden="true" />
         <p className="text-muted">{t("auth.notConfigured.body")}</p>
       </div>

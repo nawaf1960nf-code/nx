@@ -201,7 +201,7 @@ export function CoachScreen() {
 
       <nav aria-label={t("coach.links.title")} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {COACH_LINKS.map(({ href, label, Icon }) => (
-          <Link key={href} href={href} className="flex min-h-touch items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium leading-snug transition-ui hover:border-border-strong active:scale-[0.98]">
+          <Link key={href} href={href} className="flex min-h-touch items-center gap-2 plate rounded-xl px-3 py-2 text-sm font-medium leading-snug transition-ui hover:border-border-strong active:scale-[0.98]">
             <Icon className="size-5 shrink-0 text-muted" aria-hidden="true" />
             <span className="min-w-0 [overflow-wrap:anywhere]">{t(label)}</span>
           </Link>

@@ -13,6 +13,7 @@ import type { MessageKey } from "@/lib/i18n";
 import { Num, useT } from "@/lib/i18n/react";
 import { useUserId } from "@/lib/session/user";
 import { useUserLevel } from "@/components/coach/hooks";
+import { Stagger } from "@/components/ui/motion";
 
 /** المدى من مستوى المستخدم (اختبار المستوى ثم جواب الإعداد الأولي). «متوسط» فقط إذا لم نعرف المستوى بعد. */
 export const WEEK_LEVEL = "intermediate" as const;
@@ -75,7 +76,7 @@ function MuscleRow({ volume, range: RANGE }: { volume: MuscleVolume; range: Volu
       </div>
       <div className="relative mt-1.5 h-2.5 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
         <span className="absolute inset-y-0 bg-border" style={{ insetInlineStart: pct(RANGE.min), width: pct(RANGE.max - RANGE.min) }} />
-        <span className="absolute inset-y-0 start-0 rounded-full bg-accent-graphic" style={{ width: pct(volume.sets) }} />
+        <span className="bar-grow absolute inset-y-0 start-0 rounded-full bg-accent-graphic" style={{ width: pct(volume.sets) }} />
       </div>
     </li>
   );
@@ -124,11 +125,11 @@ export function WeekMapPanel({ data, onPick }: { data: WeekData | undefined; onP
             <span className="text-muted">{t("week.total")}</span>
           </p>
           <h3 className="mt-5 text-sm font-bold text-muted">{t("week.list.title")}</h3>
-          <ul className="divide-y divide-border">
+          <Stagger as="ul" className="divide-y divide-border">
             {worked.map((volume) => (
               <MuscleRow key={volume.muscle} volume={volume} range={data.range} />
             ))}
-          </ul>
+          </Stagger>
         </>
       )}
 

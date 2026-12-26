@@ -5,6 +5,7 @@ import { CalendarCheck, ChevronLeft, ChevronRight, Dumbbell, Flame, History, Tro
 import { useMemo } from "react";
 import { PageHeader } from "@/components/shell/page-header";
 import { ButtonLink, Card, EmptyState, ProgressRing, Tag, cn } from "@/components/ui";
+import { Stagger } from "@/components/ui/motion";
 import { useText } from "@/components/workout/shared";
 import type { MuscleVolume } from "@/lib/engine";
 import { Num, useT } from "@/lib/i18n/react";
@@ -21,7 +22,7 @@ export function VolumeBars({ volume, fmt, testId }: { volume: VolumeView; fmt: F
   const top = Math.max(volume.range.max * 1.15, ...volume.rows.map((r) => r.sets));
   const pct = (v: number) => `${Math.min(100, (v / top) * 100)}%`;
   return (
-    <ul className="flex flex-col gap-3" data-testid={testId}>
+    <Stagger as="ul" className="flex flex-col gap-3" data-testid={testId}>
       {volume.rows.map((row: MuscleVolume) => (
         <li key={row.muscle} data-testid={`volume-${row.muscle}`} data-sets={row.sets} data-status={row.status}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -33,11 +34,11 @@ export function VolumeBars({ volume, fmt, testId }: { volume: VolumeView; fmt: F
           </div>
           <div className="relative mt-1 h-3 rounded-full bg-sunken" aria-hidden="true">
             <span className="absolute inset-y-0 rounded-full border border-border-strong" style={{ insetInlineStart: pct(row.range.min), width: `calc(${pct(row.range.max)} - ${pct(row.range.min)})` }} />
-            <span className="absolute inset-y-0 start-0 rounded-full bg-accent-graphic" style={{ width: pct(row.sets) }} />
+            <span className="bar-grow absolute inset-y-0 start-0 rounded-full bg-accent-graphic" style={{ width: pct(row.sets) }} />
           </div>
         </li>
       ))}
-    </ul>
+    </Stagger>
   );
 }
 

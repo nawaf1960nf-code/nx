@@ -258,7 +258,7 @@ function WarmupSetsBody({ w, item, workWeightG, onClose, onLog }: WarmupSetsProp
             {sets.map((set, i) => {
               const done = logged.includes(i);
               return (
-                <li key={`${set.weightG}-${set.reps}`} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
+                <li key={`${set.weightG}-${set.reps}`} className="flex items-center gap-3 plate rounded-xl p-3">
                   <Flame className="size-5 shrink-0 text-accent-graphic" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <bdi dir="ltr" data-num="" className="font-display text-xl font-bold">

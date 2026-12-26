@@ -134,7 +134,7 @@ function ReportBody({ data }: { data: ProgressData }) {
       </div>
 
       {!report.hasData ? (
-        <p className="rounded-xl border border-border bg-surface p-5 text-muted" data-testid="report-week-empty">
+        <p className="plate rounded-xl p-5 text-muted" data-testid="report-week-empty">
           {t("progress.report.weekEmpty")}
         </p>
       ) : (

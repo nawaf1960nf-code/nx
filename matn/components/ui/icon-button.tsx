@@ -6,8 +6,8 @@ export type IconButtonSize = "md" | "lg" | "xl";
 
 const VARIANT: Record<IconButtonVariant, string> = {
   ghost: "text-fg hover:bg-sunken active:bg-border",
-  secondary: "border border-border-strong bg-surface text-fg hover:bg-sunken active:bg-border",
-  primary: "bg-accent text-on-accent shadow-e1 hover:bg-accent-hover active:bg-accent-press",
+  secondary: "bg-raised text-fg shadow-plate hover:bg-sunken active:bg-border",
+  primary: "bg-accent text-on-accent shadow-cta hover:bg-accent-hover active:bg-accent-press",
 };
 
 const SIZE: Record<IconButtonSize, string> = {
@@ -40,7 +40,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex shrink-0 select-none items-center justify-center transition-ui active:scale-95",
+        "inline-flex shrink-0 select-none items-center justify-center press",
         "disabled:pointer-events-none disabled:border-transparent disabled:bg-sunken disabled:text-subtle disabled:shadow-none",
         VARIANT[variant],
         SIZE[size],

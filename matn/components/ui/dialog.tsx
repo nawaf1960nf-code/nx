@@ -29,7 +29,7 @@ export function Dialog({ open, onClose, title, description, children, actions, a
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={cn(
-        "fixed inset-0 m-auto h-fit max-h-[88dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain p-0",
+        "ui-dialog fixed inset-0 m-auto h-fit max-h-[88dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain p-0",
         "rounded-2xl bg-raised text-fg shadow-e3 backdrop:bg-scrim open:animate-pop-in backdrop:open:animate-fade-in",
       )}
     >

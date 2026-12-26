@@ -107,7 +107,7 @@ function OverviewTab() {
   if (!data) return <Loading />;
   return (
     <div className="flex flex-col gap-6">
-      <div className="divide-y divide-border rounded-lg border border-border bg-surface px-4">
+      <div className="divide-y divide-border plate rounded-lg px-4">
         <Toggle label={t("admin.settings.signup")} hint={t("admin.settings.signup.hint")} checked={data.settings.signupOpen} disabled={saving} onChange={(v) => void change({ signupOpen: v })} />
         <Toggle label={t("admin.settings.indexing")} hint={t("admin.settings.indexing.hint")} checked={data.settings.indexingAllowed} disabled={saving} onChange={(v) => void change({ indexingAllowed: v })} />
       </div>
@@ -117,7 +117,7 @@ function OverviewTab() {
         </h2>
         <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {STAT_KEYS.map((key) => (
-            <div key={key} className="rounded-lg border border-border bg-surface p-3">
+            <div key={key} className="plate rounded-lg p-3">
               <dt className="text-sm text-muted">{t(`admin.stats.${key}` as MessageKey)}</dt>
               <dd className="font-display text-2xl font-extrabold">
                 <bdi>{num(Number(data.stats[key] ?? 0))}</bdi>
@@ -200,7 +200,7 @@ function AccountsTab() {
       ) : (
         <ul className="flex flex-col gap-3" data-testid="admin-accounts">
           {shown.map((a) => (
-            <li key={a.id} className="rounded-lg border border-border bg-surface p-4">
+            <li key={a.id} className="plate rounded-lg p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-display font-bold">{a.fullName ?? t("admin.accounts.noName")}</p>
                 {a.role === "owner" && <Tag tone="accent">{t("admin.accounts.ownerTag")}</Tag>}
@@ -362,7 +362,7 @@ function ExercisesTab() {
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {data.overrides.map((o) => (
-              <li key={o.exerciseId} className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface p-3">
+              <li key={o.exerciseId} className="flex flex-wrap items-center gap-2 plate rounded-lg p-3">
                 <bdi dir="ltr" className="min-w-0 flex-1 break-all font-medium">
                   {o.exerciseId}
                 </bdi>
@@ -419,7 +419,7 @@ function SharesTab() {
       ) : (
         <ul className="flex flex-col gap-3">
           {data.shares.map((s) => (
-            <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4">
+            <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 plate rounded-lg p-4">
               <div>
                 <p className="font-display font-bold">{s.fullName ?? t("admin.accounts.noName")}</p>
                 <p className="text-sm text-muted">{t("admin.shares.until", { time: date(new Date(s.expiresAt), { dateStyle: "medium", timeStyle: "short" }) })}</p>

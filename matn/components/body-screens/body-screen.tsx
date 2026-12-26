@@ -209,9 +209,9 @@ export function BodyScreen() {
             />
           </div>
           {mode === "pick" && !preview && (
-            <div className="mt-2 flex items-center justify-between gap-2">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-muted">{t("pick.hint")}</p>
-              <Button variant="ghost" className="shrink-0 px-3" onClick={() => setListSheet(true)} data-testid="open-muscle-list">
+              <Button variant="ghost" className="max-w-full px-3" onClick={() => setListSheet(true)} data-testid="open-muscle-list">
                 {t("pick.list.show")}
               </Button>
             </div>

@@ -23,7 +23,7 @@ export function ModesCard({ notes }: { notes: readonly ModeNote[] }) {
   const text = useText();
   if (notes.length === 0) return null;
   return (
-    <section aria-labelledby="modes-card" className="rounded-xl border border-border bg-surface p-4" data-testid="modes-card">
+    <section aria-labelledby="modes-card" className="plate rounded-xl p-4" data-testid="modes-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="modes-card" className="font-sans text-base font-bold">
           {t("modes.today.title")}

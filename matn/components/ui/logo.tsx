@@ -36,16 +36,18 @@ export function LogoMark({ size = 2.5, className, title }: LogoMarkProps) {
 
 export interface LogoProps {
   size?: "md" | "lg";
+  /** في حاوية ضيقة (ترويسة الجوال) يبقى الاسم لقارئ الشاشة فقط حتى تسع الترويسة سطرًا واحدًا. */
+  compactBelow?: boolean;
   className?: string;
 }
 
 /** العلامة + الاسم. الاسم نص حي بخط العرض حتى يتبع اللغة والمظهر. */
-export function Logo({ size = "md", className }: LogoProps) {
+export function Logo({ size = "md", compactBelow = false, className }: LogoProps) {
   const { t } = useT();
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)} translate="no">
       <LogoMark size={size === "lg" ? 3.25 : 2.5} />
-      <span className={cn("font-display font-extrabold leading-none text-fg", size === "lg" ? "text-3xl" : "text-2xl")}>
+      <span className={cn("font-display font-extrabold leading-none text-fg", size === "lg" ? "text-3xl" : "text-2xl", compactBelow && "@max-[25rem]:sr-only")}>
         {t("app.name")}
       </span>
     </span>

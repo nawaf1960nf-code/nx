@@ -232,7 +232,7 @@ export function NutritionScreen() {
           const ratio = goal ? Math.min(1, value / goal) : 0;
           const unitLabel = t(UNIT_LABEL[k]);
           return (
-            <section key={k} className="rounded-xl border border-border bg-surface p-4" data-testid={`nutrient-${k}`} data-total={value} data-target={goal ?? ""}>
+            <section key={k} className="plate rounded-xl p-4" data-testid={`nutrient-${k}`} data-total={value} data-target={goal ?? ""}>
               <div className="flex items-center gap-2">
                 <span className="size-5 shrink-0 text-muted [&>svg]:size-full" aria-hidden="true">
                   {KIND_ICON[k]}
@@ -317,7 +317,7 @@ export function NutritionScreen() {
             {t("nutrition.entries.empty")}
           </p>
         ) : (
-          <ul className="mt-2 flex flex-col divide-y divide-border rounded-xl border border-border bg-surface" data-testid="entries">
+          <ul className="mt-2 flex flex-col divide-y divide-border plate rounded-xl" data-testid="entries">
             {entries.map((log) => {
               const k = log.kind as NutrientKind;
               const vars = { kind: t(KIND_LABEL[k]), amount: log.amount, unit: t(UNIT_LABEL[k]) };
@@ -356,7 +356,7 @@ export function NutritionScreen() {
         {prefs.favourites.length > 0 && (
           <ul className="mt-2 flex flex-col gap-2" data-testid="favourites">
             {prefs.favourites.map((f) => (
-              <li key={f.id} className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1 ps-4 pe-1">
+              <li key={f.id} className="flex items-center gap-2 plate rounded-xl py-1 ps-4 pe-1">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{f.label}</p>
                   <p className="text-sm text-muted">{t("nutrition.fav.meta", { protein: f.proteinG, kcal: f.kcal })}</p>
@@ -378,7 +378,7 @@ export function NutritionScreen() {
             const a = averages[k];
             const max = Math.max(target[k] ?? 0, ...week.map((d) => d.totals[k]));
             return (
-              <li key={k} className="rounded-xl border border-border bg-surface p-4" data-testid={`avg-${k}`} data-avg={a.avg ?? ""} data-days={a.daysLogged}>
+              <li key={k} className="plate rounded-xl p-4" data-testid={`avg-${k}`} data-avg={a.avg ?? ""} data-days={a.daysLogged}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <h3 className="font-sans text-sm font-medium text-muted">{t(KIND_LABEL[k])}</h3>
                   <p className="text-sm text-muted">{a.avg === null ? t("nutrition.week.none") : tn("nutrition.week.days", a.daysLogged)}</p>

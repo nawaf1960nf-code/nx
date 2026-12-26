@@ -5,9 +5,14 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent
 import { formatNumber } from "@/lib/i18n";
 import { useT } from "@/lib/i18n/react";
 import { cn } from "./cn";
+import { haptic } from "./motion/haptic";
+import { RollingDigits } from "./motion/rolling-digits";
 
 const HOLD_DELAY_MS = 420;
+/** الضغط المطوّل يتسارع: يبدأ كل 90ms وينزل تدريجيًا إلى 36ms. */
 const HOLD_INTERVAL_MS = 90;
+const HOLD_MIN_INTERVAL_MS = 36;
+const HOLD_ACCELERATION = 0.9;
 
 /** يقبل الأرقام الهندية والفاصلة العربية من لوحات المفاتيح العربية. */
 export function parseNumericInput(text: string): number | null {
@@ -81,6 +86,7 @@ export function NumberStepper({
   const { t } = useT();
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
+  const [focused, setFocused] = useState(false);
   const decimals = decimalsOf(step);
 
   // أحدث قيمة للضغط المطوّل (المؤقت يعيش أطول من الرسم).
@@ -96,13 +102,13 @@ export function NumberStepper({
     if (next !== current) {
       latest.current.value = next;
       latest.current.onChange(next);
+      haptic("tick");
     }
   };
 
-  const timers = useRef<{ delay?: number; interval?: number }>({});
+  const timers = useRef<{ delay?: number }>({});
   const stopHold = () => {
     window.clearTimeout(timers.current.delay);
-    window.clearInterval(timers.current.interval);
     timers.current = {};
   };
   useEffect(() => stopHold, []);
@@ -121,9 +127,13 @@ export function NumberStepper({
     }
     nudge(direction);
     stopHold();
-    timers.current.delay = window.setTimeout(() => {
-      timers.current.interval = window.setInterval(() => nudge(direction), HOLD_INTERVAL_MS);
-    }, HOLD_DELAY_MS);
+    let interval = HOLD_INTERVAL_MS;
+    const repeat = () => {
+      nudge(direction);
+      interval = Math.max(HOLD_MIN_INTERVAL_MS, interval * HOLD_ACCELERATION);
+      timers.current.delay = window.setTimeout(repeat, interval);
+    };
+    timers.current.delay = window.setTimeout(repeat, HOLD_DELAY_MS);
   };
   // detail=0 يعني تفعيل من لوحة المفاتيح؛ ضغط المؤشر عولج في onPointerDown.
   const keyboardNudge = (event: MouseEvent<HTMLButtonElement>, direction: 1 | -1) => {
@@ -149,9 +159,10 @@ export function NumberStepper({
 
   const xl = size === "xl";
   const stepButton = cn(
-    "inline-flex shrink-0 select-none items-center justify-center border border-border-strong bg-surface text-fg transition-ui",
-    "hover:bg-sunken active:scale-95 active:bg-border disabled:pointer-events-none disabled:border-transparent disabled:bg-sunken disabled:text-subtle",
-    xl ? "size-touch-xl rounded-xl [&>svg]:size-8" : "size-touch-lg rounded-lg [&>svg]:size-6",
+    // دائرة كاملة: من عائلة القرص. الحد القوي يبقى لأنه عنصر تحكم بلا نص.
+    "inline-flex shrink-0 select-none items-center justify-center rounded-full border border-border-strong bg-raised text-fg shadow-plate press",
+    "hover:bg-sunken active:scale-90 active:bg-border disabled:pointer-events-none disabled:border-transparent disabled:bg-sunken disabled:text-subtle disabled:shadow-none",
+    xl ? "size-[min(var(--spacing-touch-xl),24vw)] [&>svg]:size-8" : "size-[min(var(--spacing-touch-lg),22vw)] [&>svg]:size-6",
   );
 
   return (
@@ -159,7 +170,7 @@ export function NumberStepper({
       <label htmlFor={id} className={cn("text-sm font-medium text-muted", hideLabel && "sr-only")}>
         {label}
       </label>
-      <div dir="ltr" className="flex items-center gap-2">
+      <div dir="ltr" className="flex items-center gap-1.5">
         <button
           type="button"
           className={stepButton}
@@ -176,11 +187,12 @@ export function NumberStepper({
         </button>
         <div
           className={cn(
-            "flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg bg-sunken transition-ui",
+            "knurl relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg bg-sunken transition-ui",
             "has-[input:focus-visible]:outline-[0.1875rem] has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid",
             xl ? "min-h-touch-xl rounded-xl py-1" : "min-h-touch-lg",
           )}
         >
+          <span className="relative block w-full">
           <input
             id={id}
             role="spinbutton"
@@ -193,14 +205,28 @@ export function NumberStepper({
             aria-valuemax={max}
             value={draft ?? formatNumber(value, { maxFraction: Math.max(decimals, 2) })}
             onChange={(event) => setDraft(sanitizeDraft(event.target.value))}
-            onFocus={(event) => event.target.select()}
-            onBlur={commitDraft}
+            onFocus={(event) => {
+              setFocused(true);
+              event.target.select();
+            }}
+            onBlur={() => {
+              setFocused(false);
+              commitDraft();
+            }}
             onKeyDown={onKeyDown}
             className={cn(
-              "w-full bg-transparent text-center font-display font-extrabold tabular-nums text-fg outline-none disabled:text-subtle",
-              xl ? "text-4xl" : "text-2xl",
+              "block w-full bg-transparent text-center font-display font-black tabular-nums outline-none disabled:text-subtle",
+              // خارج الكتابة يظهر الرقم من طبقة الخانات المتدحرجة فوق الحقل؛ عند التركيز يرجع نص الحقل نفسه.
+              focused || draft !== null ? "text-fg" : "text-transparent caret-transparent",
+              xl ? "text-numeral" : "text-2xl",
             )}
           />
+          {!focused && draft === null && (
+            <span className={cn("pointer-events-none absolute inset-0 flex items-center justify-center font-display font-black", disabled ? "text-subtle" : "text-fg", xl ? "text-numeral" : "text-2xl")}>
+              <RollingDigits text={formatNumber(value, { maxFraction: Math.max(decimals, 2) })} />
+            </span>
+          )}
+          </span>
           {unit && (
             <span dir="auto" className={cn("pointer-events-none text-muted", xl ? "-mt-1 text-sm" : "-mt-1 text-xs")}>
               {unit}

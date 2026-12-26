@@ -18,6 +18,8 @@ export interface ToastOptions {
 
 interface ToastItem extends Required<Pick<ToastOptions, "message" | "tone">> {
   id: number;
+  /** يخرج بحركة قصيرة ثم يُزال. */
+  leaving?: boolean;
   action?: ToastOptions["action"];
 }
 
@@ -27,6 +29,7 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 const MAX_VISIBLE = 3;
+const EXIT_MS = 140;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const { t } = useT();
@@ -36,8 +39,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const dismiss = useCallback((id: number) => {
     window.clearTimeout(timers.current.get(id));
-    timers.current.delete(id);
-    setItems((current) => current.filter((item) => item.id !== id));
+    // خروج أسرع من الدخول ثم إزالة؛ المؤقت نفسه يُلغى عند إزالة المزوّد.
+    setItems((current) => current.map((item) => (item.id === id ? { ...item, leaving: true } : item)));
+    timers.current.set(
+      id,
+      window.setTimeout(() => {
+        timers.current.delete(id);
+        setItems((current) => current.filter((item) => item.id !== id));
+      }, EXIT_MS),
+    );
   }, []);
 
   const show = useCallback(
@@ -74,11 +84,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={item.id}
             role={item.tone === "danger" ? "alert" : "status"}
             className={cn(
-              "pointer-events-auto flex w-full max-w-md animate-pop-in items-center gap-3 rounded-lg border bg-raised py-1.5 ps-4 pe-1.5 text-fg shadow-e3",
-              item.tone === "danger" ? "border-danger" : "border-border",
+              "pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border bg-raised py-1.5 ps-4 pe-1.5 text-fg shadow-e3",
+              "transition-[opacity,transform] duration-(--dur-exit-base) ease-exit",
+              item.leaving ? "translate-y-2 scale-[0.97] opacity-0" : "animate-toast-in",
+              item.tone === "danger" ? "border-danger" : "border-hairline",
             )}
           >
-            {item.tone === "success" && <CircleCheck className="size-6 shrink-0 text-success" aria-hidden="true" />}
+            {item.tone === "success" && <CircleCheck className="size-6 shrink-0 animate-stamp text-success" aria-hidden="true" />}
             {item.tone === "danger" && <CircleAlert className="size-6 shrink-0 text-danger" aria-hidden="true" />}
             <p className="min-w-0 flex-1 py-2 text-sm font-medium">{item.message}</p>
             {item.action && (

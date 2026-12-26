@@ -3,6 +3,7 @@
 import { Calculator, Check, Mic, Pause, Play, Timer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Dialog, NumberStepper, cn } from "@/components/ui";
+import { haptic } from "@/components/ui/motion";
 import type { LoadType, Unit } from "@/lib/domain/types";
 import { Num, useT } from "@/lib/i18n/react";
 import { checkReps, checkWeight, formatWeight } from "@/lib/units";
@@ -52,6 +53,8 @@ export interface SetEntryProps {
   /** زر ثانوي (في السوبر ست: لا شيء). */
   compact?: boolean;
   doneLabel?: string;
+  /** اهتزاز التأكيد (من إعداد الاهتزاز في التمرين). */
+  haptics?: boolean;
 }
 
 const RIR_CHOICES = [0, 1, 2, 3, 4] as const;
@@ -132,6 +135,8 @@ export function SetEntry(props: SetEntryProps) {
       }
     }
     busyRef.current = true;
+    // ردّ لمسي فوري مع الضغطة؛ الحفظ يبدأ في نفس اللحظة ولا ينتظر أي حركة.
+    haptic("success", props.haptics ?? true);
     setBusy(true);
     setConfirm(null);
     try {
@@ -156,9 +161,25 @@ export function SetEntry(props: SetEntryProps) {
   return (
     <div className="flex flex-col gap-2.5" data-testid={`entry-${item.id}`}>
       <div className="flex flex-wrap items-center justify-between gap-x-2">
-        <p className="font-display text-lg font-bold" data-testid="set-label">
-          {setLabel}
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="font-display text-lg font-bold" data-testid="set-label">
+            {setLabel}
+          </p>
+          {/* أقراص المجموعات: المنجز ممتلئ، الحالية زعفرانية، الباقي فارغ. المعنى نفسه في النص المجاور. */}
+          {props.totalSets <= 8 && (
+            <span className="flex items-center gap-1" aria-hidden="true" data-testid="set-dots">
+              {Array.from({ length: props.totalSets }, (_, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "rounded-full transition-[transform,background-color] duration-(--dur-base) ease-spring",
+                    i < props.setNumber - 1 ? "size-2.5 bg-success" : i === props.setNumber - 1 ? "size-3.5 bg-accent-graphic shadow-glow" : "size-2.5 border border-border-strong",
+                  )}
+                />
+              ))}
+            </span>
+          )}
+        </div>
         <div className="flex flex-wrap items-center justify-end gap-1">
           {fields.usesBar && props.onPlates && (
             <Button variant="ghost" size="md" iconStart={<Calculator />} onClick={() => props.onPlates?.(weightG)} data-testid="plates-open">
@@ -245,8 +266,8 @@ export function SetEntry(props: SetEntryProps) {
                   data-testid={`rir-${n}`}
                   onClick={() => change({ rir: selected ? null : n })}
                   className={cn(
-                    "flex min-h-touch items-center justify-center rounded-lg border font-display text-lg font-bold tabular-nums transition-ui active:scale-95",
-                    selected ? "border-fg bg-fg text-bg" : "border-border-strong bg-surface text-fg hover:bg-sunken",
+                    "flex min-h-touch items-center justify-center rounded-full border font-display text-lg font-bold tabular-nums press",
+                    selected ? "border-fg bg-fg text-bg shadow-e1" : "border-transparent bg-raised text-fg shadow-plate hover:bg-sunken",
                   )}
                 >
                   <Num value={n} />
@@ -259,10 +280,34 @@ export function SetEntry(props: SetEntryProps) {
       )}
 
       {/* الزر يبقى عند الإبهام حتى لو الخانات تحت حد الشاشة. */}
-      <div className="sticky bottom-0 z-10 -mx-4 bg-bg/95 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-        <Button size="xl" fullWidth loading={busy} disabled={!valid || locked} iconStart={running ? <Play fill="currentColor" /> : <Check strokeWidth={3} />} onClick={() => void save(false)} data-testid="log-set">
-          {props.doneLabel ?? t("workout.done")}
-        </Button>
+      <div className="sticky bottom-0 z-10 -mx-4 bg-bg/90 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+        <div className="relative" data-fly-origin="">
+          {/* بعد التسجيل (مدة القفل): الزر يتحول لعلامة صح تُرسم، وحلقة تتسع منه. ردّ فعل بعد الحفظ لا قبله. */}
+          {locked && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl border-4 border-success opacity-0" style={{ animation: "press-pulse 520ms var(--ease-exit)" }} data-testid="log-pulse" />}
+          <Button
+            size="xl"
+            fullWidth
+            loading={busy}
+            disabled={!valid || locked}
+            data-locked={locked || undefined}
+            iconStart={
+              running ? (
+                <Play fill="currentColor" />
+              ) : locked ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 12.5l5 5L20 6.5" pathLength={1} strokeDasharray={1} style={{ animation: "draw var(--dur-slow) var(--ease-standard) 60ms backwards" }} />
+                </svg>
+              ) : (
+                <Check strokeWidth={3} />
+              )
+            }
+            className="data-locked:disabled:bg-success-soft data-locked:disabled:text-success"
+            onClick={() => void save(false)}
+            data-testid="log-set"
+          >
+            {props.doneLabel ?? t("workout.done")}
+          </Button>
+        </div>
       </div>
 
       <Dialog
