@@ -1,0 +1,658 @@
+# barbell-squat | t1 | سكوات بالبار | سكوات;سكوات خلفي;قرفصاء;باك سكوات;squat;back squat;barbell back squat
+p: quads, glutes > adductors, hamstrings, lower_back, abs
+v: intermediate
+j: knee, hip, ankle, lower_back
+s: وضع البار على أعلى الظهر (الترابيس) داخل القفص، ثم الرجوع خطوة والقدمان بعرض الكتفين والأصابع للخارج قليلًا. // Set the bar on your upper back inside the rack, step back with feet shoulder-width and toes slightly out.
+s: أخذ نفس عميق وشد البطن، ثم النزول بثني الركبتين والحوض معًا والصدر مرفوع. // Take a deep breath and brace, then descend by bending knees and hips together with your chest up.
+s: النزول حتى يوازي الفخذان الأرض أو أعمق، والركبتان باتجاه أصابع القدمين. // Go down until your thighs are parallel to the floor or deeper, knees tracking over the toes.
+s: دفع الأرض بكامل القدم للوقوف. // Drive through the whole foot to stand up.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+x: رفع الكعبين عن الأرض. // Heels lifting off the floor.
+x: تدوير أسفل الظهر في أعمق نقطة. // Rounding the lower back at the bottom.
+b: brace
+e: goblet-squat
+a: hack-squat, leg-press, smith-machine-squat, goblet-squat
+
+# front-barbell-squat | t2 | سكوات أمامي بالبار | فرونت سكوات;سكوات أمامي;front squat
+p: quads > glutes, abs, upper_back, adductors
+v: intermediate
+j: knee, hip, ankle, wrist, lower_back
+i: barbell-squat
+s1: وضع البار على مقدمة الكتفين والكوعان مرفوعان للأمام، ثم الرجوع خطوة والقدمان بعرض الكتفين. // Rest the bar on the front of your shoulders with elbows high, step back with feet shoulder-width.
+x: هبوط الكوعين وسقوط الصدر للأمام. // Elbows dropping and the chest falling forward.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+e: goblet-squat
+a: hack-squat, goblet-squat, leg-press
+
+# smith-machine-squat | t1 | سكوات على سميث | سكوات بالسميث;سكوات سميث;smith squat
+p: quads, glutes > adductors, hamstrings
+q: smith
+l: barbell_total
+j: knee, hip, ankle, lower_back
+s: الوقوف تحت بار سميث والبار على أعلى الظهر، والقدمان بعرض الكتفين ومتقدمتان قليلًا عن البار. // Stand under the Smith bar with it on your upper back, feet shoulder-width and slightly in front of the bar.
+s: لف البار لتحريره، ثم النزول ببطء حتى يوازي الفخذان الأرض والركبتان باتجاه الأصابع. // Rotate the bar to unhook it, then descend slowly until your thighs are parallel, knees tracking over toes.
+s: دفع الأرض للوقوف دون قفل عنيف للركبتين، وتثبيت البار بعد آخر تكرار. // Push the floor to stand without snapping the knees, and re-hook the bar after the last rep.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+x: عدم ضبط مصدات الأمان. // Not setting the safety stops.
+b: brace
+a: hack-squat, leg-press, barbell-squat
+
+# hack-squat | t1 | هاك سكوات على الجهاز | هاك سكوات;هاك;hack squat;hack squat machine
+p: quads, glutes > adductors
+j: knee, hip
+s: إسناد الظهر والكتفين على وسادتي الجهاز، والقدمان بعرض الكتفين في منتصف المنصة. // Set your back and shoulders against the pads, feet shoulder-width in the middle of the platform.
+s: تحرير الأمان ثم النزول ببطء حتى يوازي الفخذان المنصة أو أعمق. // Release the safeties and lower slowly until your thighs are parallel to the platform or deeper.
+s: دفع المنصة للصعود دون قفل عنيف للركبتين. // Push through the platform to rise without snapping the knees.
+x: رفع الكعبين. // Lifting the heels.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+b: brace
+a: leg-press, smith-machine-squat, barbell-squat
+
+# leg-press | t1 | دفع الأرجل (ليق برس) | جهاز دفع الأرجل;ليق برس;دفع رجل;مكبس الأرجل;leg press
+p: quads, glutes > adductors, hamstrings
+j: knee, hip
+s: الجلوس والظهر والحوض ملتصقان بالمقعد، والقدمان بعرض الكتفين في منتصف المنصة. // Sit with your back and hips flat on the seat, feet shoulder-width in the middle of the platform.
+s: تحرير الأمان وإنزال المنصة ببطء حتى أعمق نقطة قبل أن يرتفع الحوض عن المقعد. // Release the safeties and lower the platform slowly to the deepest point before your hips lift off the seat.
+s: دفع المنصة حتى قرب استقامة الرجلين دون قفل الركبتين. // Push the platform until your legs are nearly straight without locking the knees.
+x: ارتفاع الحوض وتدوير أسفل الظهر في النزول. // Hips lifting and the lower back rounding at the bottom.
+x: قفل الركبتين في الأعلى. // Locking out the knees at the top.
+x: دفع الركبتين باليدين. // Pushing on the knees with your hands.
+b: brace
+a: hack-squat, smith-machine-squat, goblet-squat
+
++ leg-press-low-foot-placement | t3 | دفع أرجل والقدم منخفضة | Leg Press (Low Foot Placement) | ليق برس قدم تحت;دفع أرجل أمامية;low foot leg press;quad leg press
+c: strength
+k: compound
+v: beginner
+p: quads > glutes, adductors
+q: machine
+l: machine
+j: knee, hip
+i: leg-press
+s1: الجلوس والظهر والحوض ملتصقان بالمقعد، والقدمان بعرض الحوض في الجزء السفلي من المنصة. // Sit with your back and hips flat on the seat, feet hip-width on the lower part of the platform.
+x: رفع الكعبين عن المنصة. // Heels lifting off the platform.
+x: قفل الركبتين في الأعلى. // Locking out the knees at the top.
+a: leg-extensions, hack-squat, leg-press
+
++ single-leg-leg-press | t2 | دفع أرجل برجل وحدة | Single-Leg Leg Press | ليق برس رجل واحدة;دفع رجل واحدة;one leg press;unilateral leg press
+c: strength
+k: compound
+v: beginner
+p: quads, glutes > adductors
+q: machine
+l: machine
+j: knee, hip
+u: 1
+s: الجلوس والظهر والحوض ملتصقان بالمقعد، ووضع قدم واحدة في منتصف المنصة والأخرى على الأرض. // Sit with your back and hips flat on the seat, one foot in the middle of the platform and the other on the floor.
+s: إنزال المنصة ببطء حتى أعمق نقطة قبل أن يرتفع الحوض أو يلتف. // Lower the platform slowly to the deepest point before your hips lift or twist.
+s: دفع المنصة دون قفل الركبة، ثم تبديل الرجل بعد إكمال التكرارات. // Push without locking the knee, then switch legs after the reps.
+x: التفاف الحوض نحو جهة الرجل العاملة. // Hips twisting toward the working leg.
+x: انهيار الركبة للداخل. // The knee caving inward.
+b: brace
+a: smith-single-leg-split-squat, split-squat-with-dumbbells, leg-press
+
+# leg-extensions | t1 | رفرفة أرجل أمامي (تمديد الرجلين) | جهاز الرجل الأمامية;ليق اكستنشن;أمامي جهاز;رفرفة أمامي;leg extension
+p: quads
+j: knee
+s: ضبط الجهاز بحيث يكون محوره بمحاذاة الركبة والوسادة فوق الكاحل، والظهر على المسند. // Adjust the machine so its pivot lines up with your knee and the pad sits above the ankle, back against the pad.
+s: فرد الركبتين حتى تستقيم الرجلان مع وقفة ثانية في الأعلى. // Extend your knees until the legs are straight, pausing a second at the top.
+s: الإنزال ببطء دون ترك الوزن يرتطم. // Lower slowly without letting the stack slam.
+x: نتر الوزن بسرعة ورفع المقعدة عن الكرسي. // Kicking the weight up and lifting off the seat.
+x: إسقاط الوزن في النزول. // Dropping the weight on the way down.
+b: lift
+a: leg-press-low-foot-placement, hack-squat, goblet-squat
+
+# goblet-squat | t1 | سكوات الكأس بالكيتل بل (قوبلت) | قوبلت سكوات;سكوات كأس;goblet squat
+p: quads, glutes > adductors, abs
+j: knee, hip, ankle
+s: مسك الكيتل بل أو الدمبل بكلتا اليدين ملاصقًا للصدر، والقدمان بعرض الكتفين. // Hold the kettlebell or dumbbell with both hands against your chest, feet shoulder-width.
+s: النزول بين الرجلين والصدر مرفوع حتى يوازي الفخذان الأرض أو أعمق. // Squat down between your legs with chest up until thighs are parallel or deeper.
+s: دفع الأرض للوقوف. // Push the floor to stand.
+x: ميل الصدر للأمام وابتعاد الوزن عن الجسم. // Chest falling forward and the weight drifting away.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+b: brace
+e: bodyweight-squat
+h: barbell-squat
+a: dumbbell-goblet-squat, bodyweight-squat, leg-press
+
++ dumbbell-goblet-squat | t1 | سكوات الكأس بالدمبل (قوبلت) | Dumbbell Goblet Squat | قوبلت دمبل;سكوات دمبل عند الصدر;goblet squat dumbbell
+c: strength
+k: compound
+v: beginner
+p: quads, glutes > adductors, abs
+q: dumbbell
+l: dumbbell_each
+j: knee, hip, ankle
+i: goblet-squat
+s1: مسك دمبل واحد عموديًا بكلتا اليدين ملاصقًا للصدر، والقدمان بعرض الكتفين. // Hold one dumbbell vertically with both hands against your chest, feet shoulder-width.
+e: bodyweight-squat
+h: barbell-squat
+a: goblet-squat, bodyweight-squat, leg-press
+
+# bodyweight-squat | t1 | سكوات بوزن الجسم | سكوات حر;سكوات بدون وزن;air squat;bodyweight squat
+p: quads, glutes > adductors, hamstrings
+j: knee, hip, ankle
+s: الوقوف والقدمان بعرض الكتفين والأصابع للخارج قليلًا، والذراعان أمام الجسم للتوازن. // Stand with feet shoulder-width, toes slightly out, arms in front for balance.
+s: النزول بإرجاع الحوض وثني الركبتين حتى يوازي الفخذان الأرض والصدر مرفوع. // Sit the hips back and bend the knees until thighs are parallel, chest up.
+s: دفع الأرض للوقوف الكامل. // Push the floor to stand fully.
+x: رفع الكعبين. // Lifting the heels.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+b: lift
+h: goblet-squat
+a: goblet-squat, leg-press, wall-sit
+
++ wall-sit | t3 | الجلوس على الحائط | Wall Sit | كرسي الحائط;وول سِت;wall squat hold
+c: strength
+k: isolation
+v: beginner
+p: quads > glutes
+q: bodyweight
+l: time
+w: gym, home
+j: knee
+s: إسناد الظهر على الحائط والنزول حتى تصير الركبتان بزاوية 90 درجة والقدمان تحت الركبتين. // Lean your back on a wall and slide down until your knees are at 90 degrees, feet under the knees.
+s: الثبات والظهر ملتصق بالحائط واليدان بعيدتان عن الفخذين. // Hold with your back flat on the wall and hands off your thighs.
+s: الصعود ببطء عند انتهاء المدة. // Slide up slowly when the time is done.
+x: وضع اليدين على الفخذين للمساعدة. // Resting the hands on the thighs for help.
+x: نزول أعلى من 90 درجة لتسهيل التمرين. // Staying above 90 degrees to make it easier.
+b: hold
+a: bodyweight-squat, leg-extensions
+
+# dumbbell-lunges | t1 | طعن بالدمبل | طعنات بالدمبل;لانجز;طعن أمامي;lunges;dumbbell lunge
+p: quads, glutes > hamstrings, adductors
+j: knee, hip, ankle
+u: 1
+s: الوقوف ودمبل في كل يد بجانب الجسم والجذع مستقيم. // Stand with a dumbbell in each hand at your sides, torso upright.
+s: خطوة واسعة للأمام ثم النزول حتى تقترب الركبة الخلفية من الأرض والركبة الأمامية فوق القدم. // Take a long step forward and lower until the back knee nears the floor, front knee over the foot.
+s: دفع الأرض بالقدم الأمامية للرجوع، ثم التبديل. // Push off the front foot to return, then switch.
+x: خطوة قصيرة تدفع الركبة بعيدًا أمام الأصابع مع رفع الكعب. // A short step that pushes the knee far past the toes with the heel lifting.
+x: ميل الجذع للأمام. // Leaning the torso forward.
+b: lift
+e: bodyweight-walking-lunge
+a: split-squat-with-dumbbells, dumbbell-rear-lunge, leg-press
+
++ dumbbell-walking-lunge | t2 | طعنات مشي بالدمبل | Dumbbell Walking Lunge | لانجز مشي;طعن مشي دمبل;walking lunges
+c: strength
+k: compound
+v: beginner
+p: quads, glutes > hamstrings, adductors, forearms
+q: dumbbell
+l: dumbbell_each
+j: knee, hip, ankle
+u: 1
+s: الوقوف ودمبل في كل يد بجانب الجسم والجذع مستقيم. // Stand with a dumbbell in each hand at your sides, torso upright.
+s: خطوة واسعة للأمام والنزول حتى تقترب الركبة الخلفية من الأرض. // Step forward and lower until the back knee nears the floor.
+s: دفع الأرض بالقدم الأمامية ونقل الرجل الخلفية مباشرة إلى الخطوة التالية. // Push through the front foot and bring the back leg straight into the next step.
+x: ميل الجذع للأمام. // Leaning the torso forward.
+x: انهيار الركبة الأمامية للداخل. // The front knee caving inward.
+b: lift
+e: bodyweight-walking-lunge
+a: bodyweight-walking-lunge, dumbbell-lunges, split-squat-with-dumbbells
+
+# bodyweight-walking-lunge | t2 | طعن مشي بوزن الجسم | طعنات بوزن الجسم;لانجز بدون وزن;bodyweight lunges;walking lunge
+p: quads, glutes > hamstrings, adductors
+j: knee, hip, ankle
+u: 1
+i: dumbbell-walking-lunge
+s1: الوقوف والجذع مستقيم واليدان على الخصر أو بجانب الجسم. // Stand tall with hands on your hips or at your sides.
+h: dumbbell-walking-lunge
+a: bodyweight-squat, dumbbell-lunges
+
+# dumbbell-rear-lunge | t2 | طعن خلفي بالدمبل | طعنات خلفية;ريفيرس لانج;reverse lunge
+p: quads, glutes > hamstrings, adductors
+j: knee, hip, ankle
+u: 1
+s: الوقوف ودمبل في كل يد بجانب الجسم. // Stand with a dumbbell in each hand at your sides.
+s: خطوة واسعة للخلف والنزول حتى تقترب الركبة الخلفية من الأرض والجذع مستقيم. // Step back and lower until the back knee nears the floor, torso upright.
+s: دفع الأرض بالقدم الأمامية للرجوع إلى الوقوف، ثم التبديل. // Push through the front foot to return to standing, then switch.
+x: نقل الوزن على الرجل الخلفية. // Shifting the weight onto the back leg.
+x: انهيار الركبة الأمامية للداخل. // The front knee caving inward.
+b: lift
+a: dumbbell-lunges, split-squat-with-dumbbells, leg-press
+
+# split-squat-with-dumbbells | t1 | سكوات بلغاري بالدمبل | بلغاري;سبليت سكوات;سكوات بلغاري;bulgarian split squat;rear foot elevated split squat
+p: quads, glutes > hamstrings, adductors
+v: intermediate
+j: knee, hip, ankle
+u: 1
+s: الوقوف أمام البنش بخطوة واسعة ووضع مشط القدم الخلفية عليه، ودمبل في كل يد. // Stand a long step in front of a bench with the top of your back foot on it, a dumbbell in each hand.
+s: النزول عموديًا حتى يوازي الفخذ الأمامي الأرض والركبة فوق القدم. // Lower straight down until the front thigh is parallel to the floor, knee over the foot.
+s: دفع الأرض بالقدم الأمامية للصعود، ثم تبديل الرجل بعد إكمال التكرارات. // Push through the front foot to rise, then switch legs after the reps.
+x: الوقوف قريبًا جدًا من البنش. // Standing too close to the bench.
+x: الدفع بالرجل الخلفية. // Pushing with the back leg.
+b: lift
+e: dumbbell-rear-lunge
+a: smith-single-leg-split-squat, dumbbell-lunges, single-leg-leg-press
+
+# smith-single-leg-split-squat | t2 | سكوات منفصل برجل واحدة على سميث | طعنات بالسميث;سبليت سكوات سميث;smith split squat;smith lunge
+p: quads, glutes > hamstrings, adductors
+q: smith
+l: barbell_total
+j: knee, hip, ankle
+u: 1
+s: الوقوف تحت بار سميث والبار على أعلى الظهر، قدم للأمام وقدم للخلف بخطوة واسعة. // Stand under the Smith bar with it on your upper back, one foot forward and one back in a long stance.
+s: لف البار لتحريره، ثم النزول عموديًا حتى تقترب الركبة الخلفية من الأرض. // Rotate to unhook the bar, then lower straight down until the back knee nears the floor.
+s: دفع الأرض بالقدم الأمامية للصعود، ثم تبديل الرجل بعد إكمال التكرارات. // Push through the front foot to rise, then switch legs after the reps.
+x: خطوة قصيرة ترفع الكعب الأمامي. // A short stance that lifts the front heel.
+x: انهيار الركبة الأمامية للداخل. // The front knee caving inward.
+b: lift
+a: split-squat-with-dumbbells, single-leg-leg-press, dumbbell-lunges
+
+# dumbbell-step-ups | t2 | صعود الدرجة بالدمبل | ستيب اب;صعود صندوق;step up;dumbbell step up
+p: quads, glutes > hamstrings, calves
+j: knee, hip
+u: 1
+s: الوقوف أمام صندوق أو بنش ثابت ودمبل في كل يد، ووضع قدم كاملة عليه. // Stand facing a stable box or bench with a dumbbell in each hand and place one whole foot on it.
+s: دفع الكعب للصعود حتى تستقيم الرجل دون الدفع بالقدم السفلية. // Drive through the heel to stand up on the box without pushing off the lower foot.
+s: النزول ببطء بنفس الرجل، ثم التبديل بعد إكمال التكرارات. // Step down slowly with control, then switch after the reps.
+x: الدفع بالرجل السفلية. // Pushing off with the lower leg.
+x: السقوط السريع في النزول. // Dropping down fast.
+b: lift
+a: dumbbell-lunges, split-squat-with-dumbbells
+
+# plie-dumbbell-squat | t2 | سكوات بلييه بالدمبل (سومو) | سكوات سومو;سومو سكوات دمبل;سكوات واسع;sumo squat;plie squat
+p: quads, glutes, adductors > hamstrings
+j: knee, hip
+s: الوقوف بقدمين أوسع من الكتفين والأصابع للخارج، ومسك دمبل واحد بكلتا اليدين بين الرجلين. // Stand wider than shoulder-width with toes out, holding one dumbbell with both hands between your legs.
+s: النزول عموديًا والركبتان للخارج باتجاه الأصابع والصدر مرفوع. // Lower straight down with knees pushed out over the toes and chest up.
+s: دفع الأرض للوقوف مع عصر الأرداف. // Push the floor to stand, squeezing the glutes.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+x: ميل الجذع للأمام. // Leaning the torso forward.
+b: lift
+a: goblet-squat, leg-press, thigh-adductor
+
+# romanian-deadlift | t1 | ديدلفت روماني | ديدلفت روماني بالبار;روماني;RDL;ار دي ال;romanian deadlift;barbell rdl
+p: hamstrings, glutes > lower_back, forearms
+j: lower_back, hip
+s: الوقوف ومسك البار أمام الفخذين بقبضة علوية، والقدمان بعرض الحوض والركبتان مثنيتان قليلًا. // Stand holding the bar in front of your thighs overhand, feet hip-width and knees slightly bent.
+s: دفع الحوض للخلف وإنزال البار ملاصقًا للفخذين والساقين والظهر مستقيم حتى تمدد الخلفية. // Push your hips back and slide the bar down your thighs and shins with a flat back until the hamstrings stretch.
+s: دفع الحوض للأمام للوقوف مع عصر الأرداف. // Drive the hips forward to stand, squeezing the glutes.
+x: تدوير الظهر. // Rounding the back.
+x: ثني الركبتين كثيرًا وتحويلها إلى سكوات. // Bending the knees so much it becomes a squat.
+x: ابتعاد البار عن الجسم. // Letting the bar drift away from the body.
+b: brace
+e: stiff-legged-dumbbell-deadlift
+a: stiff-legged-dumbbell-deadlift, smith-machine-stiff-legged-deadlift, hyperextensions-back-extensions, lying-leg-curls
+
+# stiff-legged-dumbbell-deadlift | t1 | ديدلفت روماني بالدمبل | روماني دمبل;ديدلفت دمبل;dumbbell rdl;dumbbell romanian deadlift;stiff leg dumbbell deadlift
+x: تدوير الظهر. // Rounding the back.
+x: ثني الركبتين كثيرًا وتحويلها إلى سكوات. // Bending the knees so much it becomes a squat.
+x: ابتعاد الدمبلين عن الجسم. // Letting the dumbbells drift away from the body.
+p: hamstrings, glutes > lower_back, forearms
+j: lower_back, hip
+i: romanian-deadlift
+s1: الوقوف ودمبل في كل يد أمام الفخذين، والقدمان بعرض الحوض والركبتان مثنيتان قليلًا. // Stand with a dumbbell in each hand in front of your thighs, feet hip-width and knees slightly bent.
+s2: دفع الحوض للخلف وإنزال الدمبلين قريبين من الرجلين والظهر مستقيم حتى تمدد الخلفية. // Push your hips back and lower the dumbbells close to your legs with a flat back until the hamstrings stretch.
+h: romanian-deadlift
+a: romanian-deadlift, smith-machine-stiff-legged-deadlift, lying-leg-curls
+
+# smith-machine-stiff-legged-deadlift | t2 | ديدلفت روماني بالسميث | روماني سميث;ديدلفت سميث;smith rdl;smith romanian deadlift
+p: hamstrings, glutes > lower_back
+q: smith
+l: barbell_total
+j: lower_back, hip
+i: romanian-deadlift
+s1: الوقوف أمام بار سميث ومسكه بقبضة علوية بعرض الكتفين، ثم لفّه لتحريره والوقوف به. // Stand at the Smith bar, grip it overhand at shoulder width, rotate to unhook and stand up with it.
+a: romanian-deadlift, stiff-legged-dumbbell-deadlift, hyperextensions-back-extensions
+
++ single-leg-dumbbell-romanian-deadlift | t2 | ديدلفت روماني برجل واحدة بالدمبل | Single-Leg Dumbbell Romanian Deadlift | روماني رجل واحدة;سنقل لِق ديدلفت;single leg rdl;one leg deadlift
+c: strength
+k: compound
+v: intermediate
+p: hamstrings, glutes > lower_back, abs
+q: dumbbell
+l: dumbbell_each
+j: lower_back, hip, ankle
+u: 1
+s: الوقوف على رجل واحدة وركبتها مثنية قليلًا، والدمبل في اليد المعاكسة. // Stand on one leg with its knee slightly bent, dumbbell in the opposite hand.
+s: الميل من الحوض للأمام مع مد الرجل الحرة للخلف والظهر مستقيم حتى تمدد الخلفية. // Hinge forward at the hip while the free leg extends behind you, back flat, until the hamstring stretches.
+s: الرجوع للوقوف بدفع الحوض للأمام، ثم تبديل الرجل بعد إكمال التكرارات. // Return to standing by driving the hip forward, then switch legs after the reps.
+x: فتح الحوض ولفّه للجانب. // Opening and rotating the hips to the side.
+x: تدوير الظهر. // Rounding the back.
+b: lift
+e: stiff-legged-dumbbell-deadlift
+a: stiff-legged-dumbbell-deadlift, kettlebell-one-legged-deadlift
+
+# sumo-deadlift | t2 | ديدلفت سومو | سومو;sumo deadlift
+p: glutes, quads, hamstrings > adductors, lower_back, traps, forearms
+v: intermediate
+j: lower_back, hip, knee
+i: barbell-deadlift
+s1: الوقوف بقدمين واسعتين والأصابع للخارج والبار فوق منتصف القدم، ثم مسك البار بين الركبتين. // Stand with a wide stance, toes out and the bar over mid-foot, then grip the bar between your knees.
+a: barbell-deadlift, trap-bar-deadlift
+
+# good-morning | t2 | قود مورننق بالبار | صباح الخير;قود مورننق;good morning
+p: hamstrings, lower_back > glutes
+v: intermediate
+j: lower_back, hip
+s: وضع البار على أعلى الظهر كما في السكوات، والقدمان بعرض الحوض والركبتان مثنيتان قليلًا. // Set the bar on your upper back as for a squat, feet hip-width and knees slightly bent.
+s: دفع الحوض للخلف والميل بالجذع للأمام والظهر مستقيم حتى يقترب من مستوى الأفقي. // Push the hips back and hinge the torso forward with a flat back until it nears parallel.
+s: دفع الحوض للأمام للرجوع إلى الوقوف. // Drive the hips forward to return to standing.
+x: تدوير الظهر. // Rounding the back.
+x: وزن ثقيل قبل إتقان الحركة. // Going heavy before mastering the movement.
+b: brace
+e: hyperextensions-back-extensions
+a: romanian-deadlift, hyperextensions-back-extensions
+
+# lying-leg-curls | t1 | رفرفة خلفي منبطح (ثني الرجلين) | جهاز الخلفية منبطح;ليق كيرل;خلفي جهاز;lying leg curl;hamstring curl
+p: hamstrings > calves
+j: knee
+s: الانبطاح على الجهاز والركبتان خارج حافة الوسادة والوسادة السفلية فوق الكعبين. // Lie face down with your knees just off the pad edge and the roller above your heels.
+s: ثني الركبتين لسحب الوسادة نحو المقعدة دون رفع الحوض. // Curl the roller toward your glutes without lifting your hips.
+s: الإنزال ببطء حتى قرب استقامة الرجلين. // Lower slowly until the legs are nearly straight.
+x: رفع الحوض عن الجهاز. // Hips lifting off the pad.
+x: إسقاط الوزن في النزول. // Dropping the weight on the way down.
+b: lift
+a: seated-leg-curl, romanian-deadlift, ball-leg-curl
+
+# seated-leg-curl | t1 | رفرفة خلفي جلوس (ثني الرجلين) | جهاز الخلفية جالس;ليق كيرل جالس;seated leg curl;seated hamstring curl
+p: hamstrings > calves
+j: knee
+s: الجلوس والظهر على المسند ومحور الجهاز بمحاذاة الركبة، وتثبيت وسادة الفخذ. // Sit with your back against the pad, machine pivot in line with the knee, and lock the thigh pad down.
+s: ثني الركبتين لسحب الوسادة للأسفل والخلف لأقصى مدى. // Curl the roller down and back as far as it goes.
+s: الرجوع ببطء خلال ثانيتين إلى ثلاث. // Return slowly over two to three seconds.
+x: رفع المقعدة عن الكرسي. // Lifting off the seat.
+x: ترك الوزن يرتد بسرعة. // Letting the weight snap back.
+b: lift
+a: lying-leg-curls, romanian-deadlift
+
+# barbell-hip-thrust | t1 | هيب ثرست بالبار | هيب ثرست;دفع الورك;رفع الحوض بالبار;hip thrust;barbell hip thrust
+p: glutes > hamstrings, quads
+j: hip, lower_back
+s: إسناد أعلى الظهر على حافة البنش والبار على ثنية الحوض (مع وسادة)، والقدمان بعرض الحوض والركبتان مثنيتان. // Rest your upper back on the bench edge with the bar in your hip crease (use a pad), feet hip-width and knees bent.
+s: دفع الكعبين لرفع الحوض حتى يصير الجسم خطًا مستقيمًا من الكتفين للركبتين والذقن نحو الصدر. // Drive through your heels to lift the hips until shoulders-to-knees form a straight line, chin tucked.
+s: عصر الأرداف ثانية في الأعلى ثم النزول ببطء. // Squeeze the glutes for a second at the top, then lower slowly.
+x: تقويس أسفل الظهر في الأعلى بدل عصر الأرداف. // Arching the lower back at the top instead of squeezing the glutes.
+x: وضع القدمين بعيدًا أو قريبًا جدًا فيتحول الشد للخلفية أو الأمامية. // Feet too far or too close so the hamstrings or quads take over.
+b: lift
+e: butt-lift-bridge
+a: hip-thrust-machine-or-smith, dumbbell-hip-thrust, barbell-glute-bridge, pull-through
+
++ hip-thrust-machine-or-smith | t1 | هيب ثرست بالجهاز أو السميث | Hip Thrust (Machine or Smith) | هيب ثرست جهاز;هيب ثرست سميث;جهاز دفع الورك;hip thrust machine;smith hip thrust
+c: strength
+k: compound
+v: beginner
+p: glutes > hamstrings, quads
+q: machine
+l: machine
+j: hip, lower_back
+s: على الجهاز: تثبيت الحزام على ثنية الحوض. على السميث: إسناد أعلى الظهر على بنش والبار بوسادة على ثنية الحوض. // On the machine: fasten the belt across your hip crease. On the Smith: upper back on a bench with the padded bar in your hip crease.
+s: دفع الكعبين لرفع الحوض حتى يصير الجسم خطًا مستقيمًا من الكتفين للركبتين. // Drive through your heels to lift the hips until shoulders-to-knees form a straight line.
+s: عصر الأرداف ثانية في الأعلى ثم النزول ببطء. // Squeeze the glutes for a second at the top, then lower slowly.
+x: تقويس أسفل الظهر في الأعلى. // Arching the lower back at the top.
+x: الدفع بمشط القدم بدل الكعب. // Pushing through the toes instead of the heels.
+b: lift
+e: butt-lift-bridge
+a: barbell-hip-thrust, glute-kickback-machine, dumbbell-hip-thrust
+
++ dumbbell-hip-thrust | t2 | هيب ثرست بالدمبل | Dumbbell Hip Thrust | هيب ثرست دمبل;دفع الورك بالدمبل
+c: strength
+k: compound
+v: beginner
+p: glutes > hamstrings, quads
+q: dumbbell, bench
+l: dumbbell_each
+j: hip, lower_back
+i: barbell-hip-thrust
+s1: إسناد أعلى الظهر على حافة البنش ووضع دمبل واحد على ثنية الحوض ومسكه باليدين، والقدمان بعرض الحوض. // Rest your upper back on the bench edge, place one dumbbell in your hip crease and hold it with both hands, feet hip-width.
+e: butt-lift-bridge
+h: barbell-hip-thrust
+a: barbell-hip-thrust, hip-thrust-machine-or-smith, butt-lift-bridge
+
++ single-leg-hip-thrust | t3 | هيب ثرست برجل واحدة | Single-Leg Hip Thrust | هيب ثرست رجل واحدة;one leg hip thrust
+s2: دفع كعب القدم الثابتة لرفع الحوض حتى يصير الجسم خطًا مستقيمًا من الكتفين للركبة والذقن نحو الصدر. // Drive through the planted heel to lift your hips until the body is straight from shoulders to knee, chin tucked.
+c: strength
+k: compound
+v: intermediate
+p: glutes > hamstrings, abs
+q: bench
+l: bodyweight
+j: hip, lower_back
+u: 1
+i: barbell-hip-thrust
+s1: إسناد أعلى الظهر على حافة البنش، قدم واحدة على الأرض والرجل الأخرى مرفوعة والركبة مثنية. // Rest your upper back on the bench edge, one foot on the floor and the other leg lifted with the knee bent.
+x: ميل الحوض لجهة الرجل المرفوعة. // The hips tilting toward the lifted leg.
+x: تقويس أسفل الظهر في الأعلى. // Arching the lower back at the top.
+e: single-leg-glute-bridge
+a: barbell-hip-thrust, single-leg-glute-bridge
+
+# butt-lift-bridge | t1 | جسر الأرداف | قلوت بريدج;رفع الحوض;جسر;glute bridge;hip bridge
+p: glutes > hamstrings
+j: hip, lower_back
+s: الاستلقاء على الظهر والركبتان مثنيتان والقدمان على الأرض بعرض الحوض. // Lie on your back with knees bent and feet on the floor hip-width apart.
+s: دفع الكعبين لرفع الحوض حتى يصير الجسم خطًا مستقيمًا من الكتفين للركبتين. // Drive through your heels to lift the hips until shoulders-to-knees form a straight line.
+s: عصر الأرداف ثانية ثم النزول ببطء. // Squeeze the glutes for a second, then lower slowly.
+x: تقويس أسفل الظهر بدل عصر الأرداف. // Arching the lower back instead of squeezing the glutes.
+x: الدفع بمشط القدم. // Pushing through the toes.
+b: lift
+h: barbell-hip-thrust
+a: single-leg-glute-bridge, barbell-glute-bridge, dumbbell-hip-thrust
+
+# single-leg-glute-bridge | t2 | جسر الأرداف برجل واحدة | جسر رجل واحدة;single leg glute bridge
+s2: دفع كعب القدم الثابتة لرفع الحوض حتى يصير الجسم خطًا مستقيمًا من الكتفين للركبة. // Drive through the planted heel to lift your hips until the body is straight from shoulders to knee.
+p: glutes > hamstrings, abs
+j: hip, lower_back
+u: 1
+i: butt-lift-bridge
+s1: الاستلقاء على الظهر، قدم واحدة على الأرض والركبة مثنية، والرجل الأخرى مرفوعة. // Lie on your back with one foot on the floor, knee bent, and the other leg lifted.
+e: butt-lift-bridge
+h: single-leg-hip-thrust
+a: butt-lift-bridge, single-leg-hip-thrust
+
+# barbell-glute-bridge | t2 | جسر الأرداف بالبار | قلوت بريدج بالبار;barbell glute bridge
+p: glutes > hamstrings
+j: hip, lower_back
+i: butt-lift-bridge
+s1: الجلوس على الأرض والبار (مع وسادة) على ثنية الحوض، ثم الاستلقاء والركبتان مثنيتان والقدمان بعرض الحوض. // Sit on the floor with the padded bar in your hip crease, then lie back with knees bent and feet hip-width.
+e: butt-lift-bridge
+h: barbell-hip-thrust
+a: barbell-hip-thrust, hip-thrust-machine-or-smith
+
+# pull-through | t2 | سحب الكيبل بين الرجلين (بول ثرو) | بول ثرو;كيبل أرداف;cable pull through
+p: glutes, hamstrings > lower_back
+j: lower_back, hip
+s: الوقوف وظهرك للكيبل السفلي ومسك الحبل بين الرجلين، ثم التقدم خطوتين والقدمان أوسع من الحوض. // Stand facing away from a low pulley holding the rope between your legs, step forward two paces, feet wider than hips.
+s: دفع الحوض للخلف والميل بالجذع والظهر مستقيم حتى تمدد الخلفية. // Push the hips back and hinge with a flat back until the hamstrings stretch.
+s: دفع الحوض للأمام للوقوف مع عصر الأرداف والذراعان مستقيمتان. // Drive the hips forward to stand, squeezing the glutes, arms straight.
+x: سحب الحبل بالذراعين. // Pulling the rope with the arms.
+x: تدوير الظهر. // Rounding the back.
+b: lift
+a: romanian-deadlift, barbell-hip-thrust, hyperextensions-back-extensions
+
+# one-legged-cable-kickback | t1 | رفس خلفي بالكيبل | كيك باك كيبل;كيبل مقعدة;رفس كيبل;cable kickback;glute kickback cable
+p: glutes > hamstrings
+j: hip, lower_back
+u: 1
+s: ربط حزام الكاحل بالكيبل السفلي، والوقوف مواجهًا للجهاز مع مسكه والميل قليلًا للأمام. // Attach the ankle strap to a low pulley, face the machine holding it and lean slightly forward.
+s: دفع الرجل للخلف والركبة شبه مستقيمة حتى انقباض المقعدة دون تقويس الظهر. // Kick the leg back with a nearly straight knee until the glute contracts, without arching your back.
+s: الرجوع ببطء، ثم تبديل الرجل بعد إكمال التكرارات. // Return slowly, then switch legs after the reps.
+x: تقويس أسفل الظهر لزيادة المدى. // Arching the lower back to get more range.
+x: مرجحة الرجل بسرعة. // Swinging the leg fast.
+b: lift
+a: glute-kickback-machine, glute-kickback, barbell-hip-thrust
+
++ glute-kickback-machine | t2 | جهاز المقعدة | Glute Kickback Machine | جهاز الرفس الخلفي;كيك باك جهاز;glute machine;rear kick machine
+c: strength
+k: isolation
+v: beginner
+p: glutes > hamstrings
+q: machine
+l: machine
+j: hip, lower_back
+u: 1
+s: إسناد الصدر أو الساعدين على وسادة الجهاز ووضع باطن قدم واحدة على منصة الدفع. // Rest your chest or forearms on the pad and place the sole of one foot on the push plate.
+s: دفع المنصة للخلف حتى تمتد الرجل مع عصر المقعدة. // Push the plate back until the leg extends, squeezing the glute.
+s: الرجوع ببطء دون ترك الوزن يرتطم، ثم تبديل الرجل. // Return slowly without letting the stack slam, then switch legs.
+x: تقويس أسفل الظهر في آخر الدفع. // Arching the lower back at the end of the push.
+x: لف الحوض للجانب. // Rotating the hips to the side.
+b: lift
+a: one-legged-cable-kickback, hip-thrust-machine-or-smith, glute-kickback
+
+# glute-kickback | t2 | رفس خلفي للأرداف | دونكي كيك;رفس خلفي أرضي;donkey kick;glute kickback
+k: isolation
+p: glutes > hamstrings
+j: hip, lower_back
+u: 1
+s: الارتكاز على اليدين والركبتين والظهر مستقيم. // Get on your hands and knees with a flat back.
+s: رفع رجل واحدة للخلف والأعلى والركبة مثنية 90 درجة حتى يوازي الفخذ الأرض. // Lift one leg back and up with the knee bent 90 degrees until the thigh is parallel to the floor.
+s: الإنزال ببطء دون لمس الأرض، ثم تبديل الرجل بعد إكمال التكرارات. // Lower slowly without touching the floor, then switch legs after the reps.
+x: تقويس أسفل الظهر. // Arching the lower back.
+x: لف الحوض للجانب. // Rotating the hips to the side.
+b: lift
+h: one-legged-cable-kickback
+a: one-legged-cable-kickback, butt-lift-bridge
+
+# thigh-abductor | t1 | جهاز فتح الفخذين (أبدكتر) | تفتيح فخذ خارجي;ابدكتر;جهاز الفتح;hip abduction machine;abductor machine
+p: abductors > glutes
+j: hip
+s: الجلوس والظهر على المسند والوسادتان على خارج الركبتين. // Sit with your back against the pad and the pads on the outside of your knees.
+s: فتح الرجلين للخارج لأقصى مدى مريح مع وقفة قصيرة. // Push your legs apart as far as comfortable and pause briefly.
+s: الرجوع ببطء دون ترك الوزن يرتطم. // Return slowly without letting the stack slam.
+x: هز الجذع للأمام والخلف. // Rocking the torso back and forth.
+x: حركة سريعة قصيرة المدى. // Fast, short-range reps.
+b: lift
+a: monster-walk, cable-hip-abduction, clamshell
+
+# thigh-adductor | t1 | جهاز ضم الفخذين (أدكتر) | ضم فخذ داخلي;ادكتر;جهاز الضم;hip adduction machine;adductor machine
+p: adductors
+j: hip
+s: الجلوس والظهر على المسند والوسادتان على داخل الركبتين، وضبط الفتحة على تمدد مريح. // Sit with your back against the pad, pads on the inside of your knees, start width set to a comfortable stretch.
+s: ضم الرجلين حتى تتلاقى الوسادتان مع وقفة قصيرة. // Squeeze your legs together until the pads meet and pause briefly.
+s: الرجوع ببطء إلى وضع التمدد. // Return slowly to the stretched position.
+x: ضبط فتحة واسعة جدًا تؤلم باطن الفخذ. // Setting the start so wide it strains the inner thigh.
+x: ترك الوزن يرتد بسرعة. // Letting the weight snap back.
+b: lift
+a: plie-dumbbell-squat, cable-hip-adduction
+
+# monster-walk | t2 | مشية الوحش بالمطاط | مونستر ووك;مشي جانبي بالمطاط;banded walk;lateral band walk
+p: abductors, glutes
+j: hip, knee
+s: وضع المطاط حول الركبتين أو الكاحلين والنزول في نصف سكوات والقدمان بعرض الحوض. // Place the band around your knees or ankles and drop into a half squat, feet hip-width.
+s: خطوات جانبية أو قطرية قصيرة مع بقاء المطاط مشدودًا والركبتين للخارج. // Take short sideways or diagonal steps, keeping the band tight and knees pushed out.
+s: إكمال المسافة ثم الرجوع بالاتجاه المعاكس. // Cover the distance, then come back the other way.
+x: ضم القدمين تمامًا فيرتخي المطاط. // Bringing the feet fully together so the band goes slack.
+x: انهيار الركبتين للداخل. // Knees caving inward.
+b: hold
+a: thigh-abductor, clamshell, cable-hip-abduction
+
++ clamshell | t3 | المحارة بالمطاط | Banded Clamshell | كلام شل;فتح الركبة مستلقي;clam shell
+c: strength
+k: isolation
+v: beginner
+p: abductors, glutes
+q: band
+l: band
+j: hip
+u: 1
+s: الاستلقاء على الجنب والركبتان مثنيتان والقدمان متلاصقتان، والمطاط فوق الركبتين. // Lie on your side with knees bent and feet together, band just above the knees.
+s: رفع الركبة العليا للأعلى دون فصل القدمين ودون رجوع الحوض للخلف. // Lift the top knee without separating your feet or rolling the hips back.
+s: الإنزال ببطء، ثم تبديل الجهة بعد إكمال التكرارات. // Lower slowly, then switch sides after the reps.
+x: رجوع الحوض للخلف مع رفع الركبة. // Rolling the hips back as the knee lifts.
+x: حركة سريعة. // Rushing the reps.
+b: lift
+a: monster-walk, thigh-abductor, fire-hydrant
+
++ fire-hydrant | t3 | رفع الركبة جانبًا على أربع | Fire Hydrant | فاير هايدرنت;فتح جانبي على أربع
+c: strength
+k: isolation
+v: beginner
+p: abductors, glutes
+q: bodyweight
+l: bodyweight
+j: hip
+u: 1
+s: الارتكاز على اليدين والركبتين والظهر مستقيم. // Get on your hands and knees with a flat back.
+s: رفع ركبة واحدة للجانب وهي مثنية 90 درجة حتى مستوى الحوض دون ميل الجذع. // Lift one knee out to the side, bent 90 degrees, up to hip height without tilting the torso.
+s: الإنزال ببطء، ثم تبديل الرجل بعد إكمال التكرارات. // Lower slowly, then switch legs after the reps.
+x: ميل الجسم للجهة المعاكسة. // Leaning the body to the opposite side.
+x: ثني الكوعين وهبوط الكتفين. // Bending the elbows and letting the shoulders sink.
+b: lift
+a: clamshell, thigh-abductor, glute-kickback
+
++ cable-hip-abduction | t3 | فتح الفخذ جانبًا بالكيبل | Cable Hip Abduction | كيبل فتح جانبي;ابدكشن كيبل;standing cable abduction
+c: strength
+k: isolation
+v: beginner
+p: abductors, glutes
+q: cable
+l: cable
+j: hip
+u: 1
+s: ربط حزام الكاحل بالكيبل السفلي والوقوف بجانب الجهاز والرجل البعيدة هي المربوطة، مع مسك الجهاز للتوازن. // Attach the ankle strap to a low pulley and stand side-on with the far leg strapped, holding the machine for balance.
+s: رفع الرجل للجانب بعيدًا عن الجهاز والركبة مستقيمة دون ميل الجذع. // Lift the leg out to the side away from the machine, knee straight, without leaning the torso.
+s: الرجوع ببطء، ثم تبديل الرجل بعد إكمال التكرارات. // Return slowly, then switch legs after the reps.
+x: ميل الجذع للجهة المعاكسة. // Leaning the torso the other way.
+x: مرجحة الرجل. // Swinging the leg.
+b: lift
+a: thigh-abductor, monster-walk
+
++ kettlebell-swing | t2 | مرجحة الكيتل بل | Kettlebell Swing | سوينق;كيتل بل سوينق;russian swing;kb swing
+c: strength
+k: compound
+v: intermediate
+p: glutes, hamstrings > lower_back, abs, forearms, front_delts
+q: kettlebell
+l: dumbbell_each
+j: lower_back, hip
+s: الوقوف بقدمين أوسع من الحوض والكيتل بل على الأرض أمامك، ثم الميل من الحوض ومسكه باليدين والظهر مستقيم. // Stand wider than hip-width with the kettlebell on the floor in front, hinge at the hips and grip it with both hands, back flat.
+s: سحب الكيتل بل للخلف بين الرجلين، ثم دفع الحوض للأمام بقوة ليرتفع إلى مستوى الصدر بذراعين مرتخيتين. // Hike the bell back between your legs, then snap the hips forward so it floats to chest height with relaxed arms.
+s: ترك الكيتل بل ينزل والميل من الحوض لاستقباله بين الرجلين، وتكرار الحركة. // Let the bell fall and hinge at the hips to receive it between your legs, then repeat.
+x: تحويل الحركة إلى سكوات ورفع بالذراعين. // Squatting and lifting with the arms.
+x: تدوير الظهر في الأسفل. // Rounding the back at the bottom.
+b: explosive
+e: pull-through
+a: pull-through, romanian-deadlift, one-arm-kettlebell-swings
+
+# standing-calf-raises | t1 | رفع السمانة وقوف على الجهاز | جهاز السمانة واقف;سمانة واقف;بطة;standing calf raise;calf machine
+p: calves
+j: ankle
+s: وضع الكتفين تحت وسادتي الجهاز ومشطي القدمين على حافة المنصة والكعبان في الهواء. // Set your shoulders under the pads with the balls of your feet on the platform edge, heels hanging.
+s: إنزال الكعبين لتمدد كامل مع وقفة ثانية، ثم الرفع على الأمشاط لأعلى نقطة. // Lower the heels to a full stretch, pause a second, then rise onto your toes as high as possible.
+s: وقفة ثانية في الأعلى ثم النزول ببطء. // Pause a second at the top, then lower slowly.
+x: ارتداد سريع في الأسفل. // Bouncing at the bottom.
+x: ثني الركبتين لرفع الوزن. // Bending the knees to move the weight.
+b: lift
+a: calf-press-on-the-leg-press-machine, seated-calf-raise, standing-dumbbell-calf-raise
+
+# seated-calf-raise | t1 | رفع السمانة جلوس على الجهاز | جهاز السمانة جالس;سمانة جالس;seated calf raise
+p: calves
+j: ankle
+s: الجلوس ووضع الوسادة على أسفل الفخذين قرب الركبتين ومشطي القدمين على حافة المنصة. // Sit with the pad on your lower thighs near the knees and the balls of your feet on the platform edge.
+s: تحرير الأمان وإنزال الكعبين لتمدد كامل مع وقفة ثانية. // Release the safety and lower the heels to a full stretch, pausing a second.
+s: الرفع على الأمشاط لأعلى نقطة ثم النزول ببطء. // Rise onto your toes as high as possible, then lower slowly.
+x: ارتداد سريع في الأسفل. // Bouncing at the bottom.
+x: مدى قصير بوزن ثقيل. // Short range with heavy weight.
+b: lift
+a: standing-calf-raises, calf-press-on-the-leg-press-machine
+
+# calf-press-on-the-leg-press-machine | t2 | سمانة على جهاز دفع الأرجل | سمانة ليق برس;بطة على الدفع;leg press calf raise;calf press
+p: calves
+j: ankle
+s: الجلوس على جهاز دفع الأرجل ووضع مشطي القدمين على الحافة السفلية للمنصة والرجلان شبه مستقيمتين. // Sit in the leg press with the balls of your feet on the lower edge of the platform, legs nearly straight.
+s: دفع المنصة بالأمشاط لأقصى مدى دون تحرير أقفال الأمان. // Push the platform with your toes as far as possible, leaving the safeties engaged.
+s: الرجوع ببطء لتمدد كامل في السمانة. // Return slowly to a full calf stretch.
+x: قفل الركبتين تمامًا. // Locking the knees completely.
+x: انزلاق القدمين عن المنصة. // Feet slipping off the platform.
+b: lift
+a: standing-calf-raises, seated-calf-raise
+
+# standing-dumbbell-calf-raise | t2 | رفع السمانة وقوف بالدمبل | سمانة دمبل;dumbbell calf raise
+p: calves
+j: ankle
+i: standing-calf-raises
+s1: الوقوف بمشطي القدمين على حافة درجة أو قرص، ودمبل في يد واليد الأخرى تمسك دعامة للتوازن. // Stand with the balls of your feet on a step or plate edge, a dumbbell in one hand and the other hand on a support.
+e: bodyweight-calf-raise
+a: standing-calf-raises, bodyweight-calf-raise
+
++ bodyweight-calf-raise | t2 | رفع السمانة بوزن الجسم | Bodyweight Calf Raise | سمانة بدون وزن;رفع الكعبين;calf raise
+c: strength
+k: isolation
+v: beginner
+p: calves
+q: bodyweight
+l: bodyweight
+j: ankle
+i: standing-calf-raises
+s1: الوقوف بمشطي القدمين على حافة درجة والكعبان في الهواء، مع مسك دعامة للتوازن. // Stand with the balls of your feet on a step edge, heels hanging, holding a support for balance.
+h: standing-dumbbell-calf-raise
+a: standing-dumbbell-calf-raise, standing-calf-raises

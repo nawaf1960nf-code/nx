@@ -1,0 +1,1904 @@
+{
+  "schemaVersion": 1,
+  "language": "ar",
+  "muscles": [
+    {
+      "id": "chest",
+      "nameAr": "الصدر"
+    },
+    {
+      "id": "fdelt",
+      "nameAr": "الكتف الأمامي"
+    },
+    {
+      "id": "sdelt",
+      "nameAr": "الكتف الجانبي"
+    },
+    {
+      "id": "rdelt",
+      "nameAr": "الكتف الخلفي"
+    },
+    {
+      "id": "traps",
+      "nameAr": "الترابيس"
+    },
+    {
+      "id": "biceps",
+      "nameAr": "البايسبس"
+    },
+    {
+      "id": "triceps",
+      "nameAr": "الترايسبس"
+    },
+    {
+      "id": "forearms",
+      "nameAr": "الساعد والقبضة"
+    },
+    {
+      "id": "abs",
+      "nameAr": "البطن"
+    },
+    {
+      "id": "obliques",
+      "nameAr": "الجوانب"
+    },
+    {
+      "id": "lats",
+      "nameAr": "العضلة العريضة (المجنص)"
+    },
+    {
+      "id": "midback",
+      "nameAr": "منتصف الظهر"
+    },
+    {
+      "id": "lowback",
+      "nameAr": "أسفل الظهر"
+    },
+    {
+      "id": "glutes",
+      "nameAr": "عضلات المقعدة"
+    },
+    {
+      "id": "quads",
+      "nameAr": "الفخذ الأمامي"
+    },
+    {
+      "id": "hams",
+      "nameAr": "الخلفية"
+    },
+    {
+      "id": "adductors",
+      "nameAr": "الفخذ الداخلي"
+    },
+    {
+      "id": "calves",
+      "nameAr": "السمانة"
+    }
+  ],
+  "days": [
+    {
+      "order": 1,
+      "key": "u1",
+      "titleAr": "علوي (أ): قوة الصدر والظهر + حمل",
+      "shortAr": "علوي (أ)",
+      "durationAr": "65 إلى 75 دقيقة",
+      "introAr": "أثقل يوم للجزء العلوي، وتختم بحمل الأوزان والمشي فيها.",
+      "coachNoteAr": "حمل الأوزان والمشي يبني القبضة والترابيس والجذع، ويرفع اللياقة بنفس الوقت. ظهرك مستقيم وخطواتك قصيرة وثابتة.",
+      "mobility": [
+        {
+          "nameAr": "تمدد الصدر على إطار الباب أو الجهاز",
+          "doseAr": "30 ثانية مرتين لكل جهة"
+        },
+        {
+          "nameAr": "تمدد العضلة العريضة (امسك الجهاز وارجع بالورك للخلف)",
+          "doseAr": "30 ثانية مرتين"
+        },
+        {
+          "nameAr": "دوران الصدر وأنت على جنبك",
+          "doseAr": "8 لكل جهة"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الصدر والظهر",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "chest-press-machine",
+              "nameAr": "جهاز ضغط الصدر",
+              "nameEn": "Chest Press Machine",
+              "typeAr": "قوة",
+              "sets": 4,
+              "setLabelAr": "مجموعات",
+              "target": "6-8",
+              "targetUnitAr": "تكرار",
+              "restAr": "2-3 د",
+              "warmupSets": true,
+              "primaryMuscles": [
+                "chest"
+              ],
+              "secondaryMuscles": [
+                "fdelt",
+                "triceps"
+              ],
+              "cueAr": "المقابض على مستوى منتصف الصدر، ظهرك ملاصق للمسند، ولوحي الكتف للخلف.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بنش برس بالسميث",
+                "nameEn": "Smith Machine Bench Press"
+              },
+              "barbellOptionFromWeek5": {
+                "nameAr": "بنش برس بالبار",
+                "nameEn": "Barbell Bench Press",
+                "cueAr": "لوحي الكتف للخلف وللأسفل، البار يلمس أسفل الصدر، والكوع تقريبًا 45 درجة عن الجسم. استخدم مساند الأمان أو أحد يسندك."
+              }
+            },
+            {
+              "id": "lat-pulldown",
+              "nameAr": "سحب أمامي",
+              "nameEn": "Lat Pulldown",
+              "typeAr": "قوة",
+              "sets": 4,
+              "setLabelAr": "مجموعات",
+              "target": "6-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats"
+              ],
+              "secondaryMuscles": [
+                "biceps",
+                "midback"
+              ],
+              "cueAr": "قبضة أعرض من الكتف بشوي. اسحب بالكوع لأعلى الصدر مع ميلان بسيط للخلف.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز العقلة المساعد",
+                "nameEn": "Assisted Pull-up Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "incline-smith-press",
+              "nameAr": "ضغط مائل بالسميث",
+              "nameEn": "Incline Smith Press",
+              "typeAr": "تضخيم",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "chest"
+              ],
+              "secondaryMuscles": [
+                "fdelt",
+                "triceps"
+              ],
+              "cueAr": "ميل 30 درجة. الصدر العلوي هو اللي يعطي الشكل الرياضي من الأمام.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الضغط المائل",
+                "nameEn": "Incline Chest Press Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "chest-supported-row-machine",
+              "nameAr": "جهاز التجديف بسند للصدر",
+              "nameEn": "Chest-Supported Row Machine",
+              "typeAr": "تضخيم",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "midback",
+                "lats"
+              ],
+              "secondaryMuscles": [
+                "rdelt",
+                "biceps"
+              ],
+              "cueAr": "صدرك ملاصق للمسند، اسحب واعصر لوحي الكتف ثانية.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "تجديف تي بار",
+                "nameEn": "T-Bar Row"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الأكتاف والذراع",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "lateral-raise-machine",
+              "nameAr": "جهاز الرفرفة الجانبية",
+              "nameEn": "Lateral Raise Machine",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "sdelt"
+              ],
+              "secondaryMuscles": [
+                "traps"
+              ],
+              "cueAr": "مفصل الجهاز على مستوى كتفك. ارفع بالكوع لمستوى الكتف فقط.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "رفرفة جانبية بالدمبل",
+                "nameEn": "Dumbbell Lateral Raise"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "cable-triceps-pushdown-rope",
+              "nameAr": "سحب كيبل بالحبل",
+              "nameEn": "Cable Triceps Pushdown (Rope)",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "triceps"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "الكوع ثابت جنبك، افتح الحبل تحت واعصر.",
+              "supersetNoteAr": "سوبر ست مع التمرين اللي بعده",
+              "alternative": {
+                "nameAr": "سحب كيبل بالبار",
+                "nameEn": "Straight Bar Pushdown"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "cable-curl",
+              "nameAr": "بايسبس بالكيبل",
+              "nameEn": "Cable Curl",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "biceps"
+              ],
+              "secondaryMuscles": [
+                "forearms"
+              ],
+              "cueAr": "الكوع ثابت، شد مستمر طول الحركة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بايسبس بالبار زد",
+                "nameEn": "EZ Bar Curl"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "reverse-pec-deck",
+              "nameAr": "جهاز الفراشة العكسي",
+              "nameEn": "Reverse Pec Deck",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "rdelt"
+              ],
+              "secondaryMuscles": [
+                "midback",
+                "traps"
+              ],
+              "cueAr": "الكتف الخلفي يكمّل شكل الكتف من الجنب ويحمي المفصل. الذراع شبه مستقيمة، افتح للخلف بدون ما تهز الجسم.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سحب للوجه بالكيبل",
+                "nameEn": "Cable Face Pull"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "اللياقة: حمل ومشي",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "farmer-s-carry",
+              "nameAr": "حمل المزارع",
+              "nameEn": "Farmer's Carry",
+              "typeAr": "لياقة",
+              "sets": 4,
+              "setLabelAr": "جولات",
+              "target": "40",
+              "targetUnitAr": "متر",
+              "restAr": "90 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "forearms",
+                "traps"
+              ],
+              "secondaryMuscles": [
+                "abs",
+                "obliques",
+                "glutes",
+                "calves"
+              ],
+              "cueAr": "دمبل بكل يد، صدرك مرفوع وكتفك للخلف، امشِ بخطوات ثابتة. ابدأ بدمبل 20 إلى 24 كجم بكل يد، وزِد 2 كجم لما تكمل كل الجولات بدون ما تنزل الوزن.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "حمل بمقابض الحمل (تراب بار)",
+                "nameEn": "Trap Bar Carry"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "row-intervals",
+              "nameAr": "فترات تجديف",
+              "nameEn": "Row Intervals",
+              "typeAr": "لياقة",
+              "sets": 4,
+              "setLabelAr": "جولات",
+              "target": "250",
+              "targetUnitAr": "متر قوي",
+              "restAr": "90 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "quads"
+              ],
+              "secondaryMuscles": [
+                "glutes",
+                "hams",
+                "biceps"
+              ],
+              "cueAr": "جهد 8 من 10. سجّل وقت كل جولة في الملاحظات وحاول تنزّله أسبوع بأسبوع.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "فترات جهاز التزلج 40 ثانية",
+                "nameEn": "SkiErg Intervals"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "البطن",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "cable-crunch",
+              "nameAr": "كرنش بالكيبل",
+              "nameEn": "Cable Crunch",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "اركع قدام الكيبل والحبل عند رأسك. انزل بالكوع لركبتك بتدوير الظهر، والحوض ثابت. زِد الوزن مثل أي تمرين.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز البطن",
+                "nameEn": "Ab Crunch Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "ab-wheel-rollout",
+              "nameAr": "عجلة البطن",
+              "nameEn": "Ab Wheel Rollout",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "6-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "lats",
+                "obliques"
+              ],
+              "cueAr": "من الركب، وامتد لأبعد نقطة تقدر تحافظ فيها على ظهر مستقيم. لا تخلي أسفل الظهر يتقوّس.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بلانك بمد الذراع",
+                "nameEn": "Plank Reach"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "key": "l1",
+      "titleAr": "سفلي (أ): الفخذ الأمامي + تزلج",
+      "shortAr": "سفلي (أ)",
+      "durationAr": "65 إلى 75 دقيقة",
+      "introAr": "أرجل متناسقة، كتف جانبي إضافي، وختام لياقة يشغّل الجزء العلوي بعد ما تعبت الأرجل.",
+      "coachNoteAr": "الجسم الرياضي ما يكتمل بدون أرجل. لا تتخطى هذا اليوم.",
+      "mobility": [
+        {
+          "nameAr": "تمدد مثني الورك (ركبة على الأرض)",
+          "doseAr": "30 ثانية مرتين لكل جهة"
+        },
+        {
+          "nameAr": "تمدد الفخذ الأمامي واقف",
+          "doseAr": "30 ثانية لكل رجل"
+        },
+        {
+          "nameAr": "تمدد السمانة على الجدار",
+          "doseAr": "30 ثانية لكل رجل"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الأرجل",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "hack-squat-machine",
+              "nameAr": "هاك سكوات",
+              "nameEn": "Hack Squat Machine",
+              "typeAr": "قوة",
+              "sets": 4,
+              "setLabelAr": "مجموعات",
+              "target": "6-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "3 د",
+              "warmupSets": true,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "adductors"
+              ],
+              "cueAr": "القدمين بعرض الكتف في منتصف المنصة. انزل لين الفخذ يوازي المنصة أو أعمق إذا ظهرك ثابت.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سكوات بالسميث",
+                "nameEn": "Smith Machine Squat"
+              },
+              "barbellOptionFromWeek5": {
+                "nameAr": "سكوات بالبار",
+                "nameEn": "Barbell Back Squat",
+                "cueAr": "شد البطن قبل النزول، الصدر مرفوع والركب باتجاه أصابع القدم. اضبط مساند الأمان في القفص تحت أعمق نقطة بشوي."
+              }
+            },
+            {
+              "id": "seated-leg-curl",
+              "nameAr": "جهاز الخلفية جالس",
+              "nameEn": "Seated Leg Curl",
+              "typeAr": "تضخيم",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "90 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "hams"
+              ],
+              "secondaryMuscles": [
+                "calves"
+              ],
+              "cueAr": "ثبّت الفخذ بالمسند، ونزول بطيء من ثانيتين إلى 3.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الخلفية منبطح",
+                "nameEn": "Lying Leg Curl"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "leg-press",
+              "nameAr": "جهاز دفع الأرجل",
+              "nameEn": "Leg Press",
+              "typeAr": "تضخيم",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "adductors",
+                "hams"
+              ],
+              "cueAr": "انزل لأعمق نقطة قبل ما يرتفع حوضك عن المقعد، ولا تقفل الركبة فوق.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سكوات بالسميث بوزن أخف",
+                "nameEn": "Smith Machine Squat"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "leg-extension",
+              "nameAr": "جهاز الرجل الأمامية",
+              "nameEn": "Leg Extension",
+              "typeAr": "عزل",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "75 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "مفصل الجهاز على مستوى الركبة. وقفة ثانية فوق.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "دفع أرجل والقدم منخفضة",
+                "nameEn": "Leg Press (Low Foot Placement)"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "standing-calf-raise-machine",
+              "nameAr": "جهاز السمانة واقف",
+              "nameEn": "Standing Calf Raise Machine",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "calves"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "وقفة ثانية تحت بتمدد كامل، وثانية فوق.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سمانة على جهاز دفع الأرجل",
+                "nameEn": "Leg Press Calf Raise"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الكتف والبطن",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "cable-lateral-raise",
+              "nameAr": "رفرفة جانبية بالكيبل",
+              "nameEn": "Cable Lateral Raise",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "sdelt"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "الكتف الجانبي يتعافى بسرعة ويستفيد من التكرار، عشان كذا موجود هنا. ذراع وحدة كل مرة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الرفرفة الجانبية",
+                "nameEn": "Lateral Raise Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "captain-s-chair-leg-raise",
+              "nameAr": "رفع الرجلين على كرسي الكابتن",
+              "nameEn": "Captain's Chair Leg Raise",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "obliques"
+              ],
+              "cueAr": "ظهرك ملاصق للمسند، ارفع الركب لصدرك بدون مرجحة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "رفع الرجلين معلّق",
+                "nameEn": "Hanging Leg Raise"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "side-plank",
+              "nameAr": "بلانك جانبي",
+              "nameEn": "Side Plank",
+              "typeAr": "ثبات",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "30-45",
+              "targetUnitAr": "ثانية لكل جهة",
+              "restAr": "30 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "obliques"
+              ],
+              "secondaryMuscles": [
+                "abs",
+                "glutes"
+              ],
+              "cueAr": "جسمك خط مستقيم من الرأس للقدم. يشد الجوانب ويثبّت الخصر بدون ما يكبّره.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "حمل بيد وحدة",
+                "nameEn": "Suitcase Carry"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "اللياقة: تزلج",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "skierg-intervals",
+              "nameAr": "فترات على جهاز التزلج",
+              "nameEn": "SkiErg Intervals",
+              "typeAr": "لياقة",
+              "sets": 6,
+              "setLabelAr": "جولات",
+              "target": "40",
+              "targetUnitAr": "ثانية قوية",
+              "restAr": "80 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "triceps",
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "glutes",
+                "hams"
+              ],
+              "cueAr": "40 ثانية بجهد قوي تقدر تكمله، ثم 80 ثانية سحب خفيف أو وقوف. اسحب بالجسم كامل: ورك وبطن وذراع.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "فترات على جهاز التجديف",
+                "nameEn": "Rower Intervals"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "key": "aero",
+      "titleAr": "هوائي: جري وتحمّل + بطن",
+      "shortAr": "هوائي",
+      "durationAr": "40 إلى 50 دقيقة",
+      "introAr": "اليوم اللي يرجّع نَفَسك أقوى من قبل. خفيف ومريح، والتقدّم يجي من الاستمرار مو من الشدة.",
+      "coachNoteAr": "لازم تقدر تتكلم بجمل كاملة طول الجري. إذا ما قدرت، بطّئ. هذا اللي يبني قلب ورئة قوية بدون ما يأثر على تمارين الأوزان.",
+      "mobility": [
+        {
+          "nameAr": "تمدد السمانة على الجدار",
+          "doseAr": "30 ثانية لكل رجل"
+        },
+        {
+          "nameAr": "تمدد مثني الورك (ركبة على الأرض)",
+          "doseAr": "30 ثانية لكل جهة"
+        },
+        {
+          "nameAr": "تمدد الفخذ الأمامي واقف",
+          "doseAr": "30 ثانية لكل رجل"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الإحماء",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "brisk-walk",
+              "nameAr": "مشي سريع",
+              "nameEn": "Brisk Walk",
+              "typeAr": "إحماء",
+              "sets": 1,
+              "setLabelAr": "مرة",
+              "target": "5",
+              "targetUnitAr": "دقائق",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "calves"
+              ],
+              "secondaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "cueAr": "مشي سريع، ثم دقيقة حركات للورك والكاحل.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "دراجة خفيفة",
+                "nameEn": "Easy Bike"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الهوائي (حسب أسبوعك)",
+          "noteAr": "الأسابيع 1 إلى 4: مشي بميلان 30 دقيقة. الأسابيع 5 إلى 8: جري دقيقتين ومشي دقيقة، 8 إلى 10 مرات. الأسابيع 9 إلى 12: جري متواصل 20 إلى 25 دقيقة. الأسابيع 13 إلى 16: جري 30 دقيقة.",
+          "exercises": [
+            {
+              "id": "run-walk-progression",
+              "nameAr": "جري متدرج",
+              "nameEn": "Run-Walk Progression",
+              "typeAr": "لياقة",
+              "sets": 1,
+              "setLabelAr": "مرة",
+              "target": "30",
+              "targetUnitAr": "دقيقة تقريبًا",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "calves",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "hams",
+                "abs"
+              ],
+              "cueAr": "جهد 5 من 10. على السير أو برا. ميلان 1% على السير. سجّل المسافة في الملاحظات وراقبها تزيد بنفس الوقت.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الإليبتكال أو الدراجة 35 دقيقة",
+                "nameEn": "Elliptical or Bike"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "strides",
+              "nameAr": "انطلاقات قصيرة",
+              "nameEn": "Strides",
+              "typeAr": "لياقة",
+              "sets": 6,
+              "setLabelAr": "مرات",
+              "target": "20",
+              "targetUnitAr": "ثانية",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "hams",
+                "calves"
+              ],
+              "secondaryMuscles": [
+                "glutes"
+              ],
+              "cueAr": "من الأسبوع 9 فقط: بعد الجري، 20 ثانية بسرعة قوية مريحة (مو أقصى سرعة)، ثم مشي دقيقة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "فترات دراجة 20 ثانية",
+                "nameEn": "Bike Sprints"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "البطن",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "dead-bug",
+              "nameAr": "الحشرة الميتة",
+              "nameEn": "Dead Bug",
+              "typeAr": "ثبات",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8",
+              "targetUnitAr": "لكل جهة",
+              "restAr": "45 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "obliques"
+              ],
+              "cueAr": "أسفل ظهرك ملاصق للأرض طول الوقت. مد يد ورجل عكسية ببطء.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بلانك",
+                "nameEn": "Plank"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "reverse-crunch",
+              "nameAr": "كرنش عكسي",
+              "nameEn": "Reverse Crunch",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "45 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "على ظهرك، ارفع الحوض عن الأرض بالبطن، ونزول بطيء.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "رفع الرجلين على كرسي الكابتن",
+                "nameEn": "Captain's Chair Leg Raise"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "key": "fn",
+      "titleAr": "لياقة وظيفية (يوم الهجين)",
+      "shortAr": "لياقة وظيفية",
+      "durationAr": "55 إلى 65 دقيقة",
+      "introAr": "يوم يرجّع لياقتك: دفع وسحب وحمل وتجديف. بأسلوب سباقات الهايروكس لكن بمستوى يناسبك.",
+      "coachNoteAr": "هذا اليوم يقيس لياقتك. سجّل وقت الدائرة كاملة، وحاول تنزّله كل أسبوع أو أسبوعين.",
+      "mobility": [
+        {
+          "nameAr": "تمدد مثني الورك (ركبة على الأرض)",
+          "doseAr": "30 ثانية لكل جهة"
+        },
+        {
+          "nameAr": "وضعية الطفل مع مد الذراعين قدام",
+          "doseAr": "45 ثانية"
+        },
+        {
+          "nameAr": "تمدد الصدر على إطار الباب",
+          "doseAr": "30 ثانية لكل جهة"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الإحماء",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "easy-row",
+              "nameAr": "تجديف خفيف",
+              "nameEn": "Easy Row",
+              "typeAr": "إحماء",
+              "sets": 1,
+              "setLabelAr": "مرة",
+              "target": "5",
+              "targetUnitAr": "دقائق",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "quads"
+              ],
+              "secondaryMuscles": [
+                "glutes",
+                "hams",
+                "biceps"
+              ],
+              "cueAr": "تجديف بجهد خفيف، ثم دقيقتين حركات دائرية للورك والكتف.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "دراجة خفيفة",
+                "nameEn": "Easy Bike"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الدائرة",
+          "noteAr": "سوّ المحطات السبع ورا بعض بأقل راحة ممكنة، ثم ارتاح 2 إلى 3 دقائق وكرر. عدد الجولات حسب المرحلة (2 إلى 4). سجّل وقت الدائرة كاملة في ملاحظات الحفظ. اضغط رقم الجولة لما تخلص المحطة فيها.",
+          "exercises": [
+            {
+              "id": "sled-push",
+              "nameAr": "دفع الزلاجة",
+              "nameEn": "Sled Push",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "20",
+              "targetUnitAr": "متر",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "calves",
+                "triceps",
+                "fdelt"
+              ],
+              "cueAr": "ذراعك ممدودة، جسمك مايل للأمام، وخطوات قصيرة وسريعة. ابدأ بحمل خفيف تقدر تدفعه بدون وقوف.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "مشي سريع على السير بميلان 12 إلى 15%، 45 ثانية",
+                "nameEn": "Incline Treadmill Power Walk"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "sled-pull-rope",
+              "nameAr": "سحب الزلاجة بالحبل",
+              "nameEn": "Sled Pull (Rope)",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "20",
+              "targetUnitAr": "متر",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "biceps",
+                "midback"
+              ],
+              "secondaryMuscles": [
+                "forearms",
+                "hams",
+                "glutes"
+              ],
+              "cueAr": "انزل بالورك واسحب يد ورا يد. الظهر مستقيم.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "حبال القتال 30 ثانية",
+                "nameEn": "Battle Ropes"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "farmer-s-carry",
+              "nameAr": "حمل المزارع",
+              "nameEn": "Farmer's Carry",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "40",
+              "targetUnitAr": "متر",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "forearms",
+                "traps"
+              ],
+              "secondaryMuscles": [
+                "abs",
+                "obliques",
+                "glutes"
+              ],
+              "cueAr": "وزن أخف من اليوم الأول بشوي، لأنك تعبان من المحطات اللي قبل.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "حمل بمقابض الحمل",
+                "nameEn": "Trap Bar Carry"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "rower",
+              "nameAr": "تجديف",
+              "nameEn": "Rower",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "250",
+              "targetUnitAr": "متر",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "quads"
+              ],
+              "secondaryMuscles": [
+                "glutes",
+                "hams",
+                "midback",
+                "biceps"
+              ],
+              "cueAr": "الترتيب: رجل، ثم ظهر، ثم ذراع. مو سحب بالذراع بس.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز التزلج 250 متر",
+                "nameEn": "SkiErg"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "wall-balls",
+              "nameAr": "رمي الكرة على الحائط",
+              "nameEn": "Wall Balls",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "15",
+              "targetUnitAr": "تكرار",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes",
+                "fdelt"
+              ],
+              "secondaryMuscles": [
+                "triceps",
+                "sdelt",
+                "abs"
+              ],
+              "cueAr": "سكوات كامل، وقم بقوة وارمِ الكرة للهدف بحركة وحدة. ابدأ بكرة 6 كجم.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سكوات بدمبل عند الصدر ثم ضغط لفوق",
+                "nameEn": "Dumbbell Thruster"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "walking-lunges",
+              "nameAr": "طعنات مشي بالدمبل",
+              "nameEn": "Walking Lunges",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "20",
+              "targetUnitAr": "متر",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "hams",
+                "adductors",
+                "forearms"
+              ],
+              "cueAr": "دمبل خفيف بكل يد (8 إلى 12 كجم). الركبة الخلفية تقرب من الأرض، والجذع مستقيم.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "طعنات بوزن الجسم",
+                "nameEn": "Bodyweight Lunges"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "burpees",
+              "nameAr": "بيربي",
+              "nameEn": "Burpees",
+              "typeAr": "لياقة",
+              "sets": 5,
+              "setLabelAr": "جولات",
+              "target": "8-10",
+              "targetUnitAr": "تكرار",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "chest",
+                "quads"
+              ],
+              "secondaryMuscles": [
+                "triceps",
+                "fdelt",
+                "abs",
+                "glutes"
+              ],
+              "cueAr": "نزول للأرض وقيام بقفزة. حافظ على إيقاع ثابت بدل ما تسرع وتوقف.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بيربي بدون قفزة",
+                "nameEn": "Step-back Burpees"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الجذع",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "suitcase-carry",
+              "nameAr": "حمل بيد وحدة",
+              "nameEn": "Suitcase Carry",
+              "typeAr": "ثبات",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "30",
+              "targetUnitAr": "متر لكل يد",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "obliques",
+                "forearms"
+              ],
+              "secondaryMuscles": [
+                "abs",
+                "glutes"
+              ],
+              "cueAr": "دمبل بيد وحدة، ولا تخلي جسمك يميل. يقوّي الجوانب بدون ما يعرّض الخصر.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بلانك جانبي",
+                "nameEn": "Side Plank"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "dead-bug",
+              "nameAr": "الحشرة الميتة",
+              "nameEn": "Dead Bug",
+              "typeAr": "ثبات",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8",
+              "targetUnitAr": "لكل جهة",
+              "restAr": "45 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "obliques"
+              ],
+              "cueAr": "أسفل ظهرك ملاصق للأرض طول الوقت. مد يد ورجل عكسية ببطء.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بلانك",
+                "nameEn": "Plank"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "التهدئة",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "cool-down-walk",
+              "nameAr": "مشي خفيف",
+              "nameEn": "Cool-down Walk",
+              "typeAr": "تهدئة",
+              "sets": 1,
+              "setLabelAr": "مرة",
+              "target": "8-10",
+              "targetUnitAr": "دقائق",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "calves"
+              ],
+              "secondaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "cueAr": "مشي هادي لين يرجع نفسك طبيعي.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "دراجة خفيفة",
+                "nameEn": "Easy Bike"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "key": "u2",
+      "titleAr": "علوي (ب): عرض الظهر والأكتاف + دراجة",
+      "shortAr": "علوي (ب)",
+      "durationAr": "60 إلى 70 دقيقة",
+      "introAr": "يوم العرض: ظهر عريض، أكتاف، صدر علوي، وتختم بفترات دراجة سريعة.",
+      "coachNoteAr": "اختصرت هذا اليوم عشان يبقى في حدود الساعة. الذراع سوبر ست، والدراجة آخر شي.",
+      "mobility": [
+        {
+          "nameAr": "تعلّق من بار العقلة بدون سحب",
+          "doseAr": "30 ثانية مرتين"
+        },
+        {
+          "nameAr": "تمدد الصدر على إطار الباب",
+          "doseAr": "30 ثانية لكل جهة"
+        },
+        {
+          "nameAr": "تمدد الترايسبس فوق الرأس",
+          "doseAr": "30 ثانية لكل ذراع"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الصدر والظهر",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "incline-chest-press-machine",
+              "nameAr": "جهاز الضغط المائل",
+              "nameEn": "Incline Chest Press Machine",
+              "typeAr": "قوة",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "6-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "2-3 د",
+              "warmupSets": true,
+              "primaryMuscles": [
+                "chest"
+              ],
+              "secondaryMuscles": [
+                "fdelt",
+                "triceps"
+              ],
+              "cueAr": "المقابض على مستوى أعلى الصدر. ادفع للأعلى وللأمام.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "ضغط مائل بالسميث",
+                "nameEn": "Incline Smith Press"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "seated-cable-row",
+              "nameAr": "تجديف كيبل جالس",
+              "nameEn": "Seated Cable Row",
+              "typeAr": "قوة",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats",
+                "midback"
+              ],
+              "secondaryMuscles": [
+                "biceps",
+                "rdelt"
+              ],
+              "cueAr": "تمدد كامل للأمام بدون ما تقوّس الظهر، واسحب للبطن.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز التجديف الجالس",
+                "nameEn": "Seated Row Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "straight-arm-pulldown",
+              "nameAr": "سحب بذراع مستقيمة بالكيبل",
+              "nameEn": "Straight-Arm Pulldown",
+              "typeAr": "عزل",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "lats"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "الذراع شبه مستقيمة، اسحب الحبل أو البار لفخذك. أفضل تمرين لعرض الظهر.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سحب أمامي بقبضة ضيقة",
+                "nameEn": "Close Grip Lat Pulldown"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الأكتاف",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "shoulder-press-machine",
+              "nameAr": "جهاز ضغط الأكتاف",
+              "nameEn": "Shoulder Press Machine",
+              "typeAr": "قوة",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "fdelt",
+                "sdelt"
+              ],
+              "secondaryMuscles": [
+                "triceps",
+                "traps"
+              ],
+              "cueAr": "المقابض تبدأ على مستوى الأذن أو تحت شوي. ظهرك ملاصق للمسند.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "ضغط أكتاف بالسميث",
+                "nameEn": "Smith Machine Shoulder Press"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "dumbbell-lateral-raise",
+              "nameAr": "رفرفة جانبية بالدمبل",
+              "nameEn": "Dumbbell Lateral Raise",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "sdelt"
+              ],
+              "secondaryMuscles": [
+                "traps"
+              ],
+              "cueAr": "ميلان بسيط للأمام، ارفع لمستوى الكتف فقط، بدون مرجحة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الرفرفة الجانبية",
+                "nameEn": "Lateral Raise Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "reverse-pec-deck",
+              "nameAr": "جهاز الفراشة العكسي",
+              "nameEn": "Reverse Pec Deck",
+              "typeAr": "صحة الكتف",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "rdelt"
+              ],
+              "secondaryMuscles": [
+                "midback",
+                "traps"
+              ],
+              "cueAr": "الذراع شبه مستقيمة، افتح للخلف بدون ما تهز الجسم.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "سحب للوجه بالكيبل",
+                "nameEn": "Cable Face Pull"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "الذراع",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "overhead-cable-extension",
+              "nameAr": "تمديد فوق الرأس بالكيبل",
+              "nameEn": "Overhead Cable Extension",
+              "typeAr": "تضخيم",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "10-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "triceps"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "ظهرك للكيبل، تمدد كامل خلف الرأس. أفضل تمرين للرأس الطويل.",
+              "supersetNoteAr": "سوبر ست مع التمرين اللي بعده",
+              "alternative": {
+                "nameAr": "تمديد فوق الرأس بالدمبل",
+                "nameEn": "Overhead Dumbbell Extension"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "preacher-curl-machine",
+              "nameAr": "جهاز البايسبس (بريتشر)",
+              "nameEn": "Preacher Curl Machine",
+              "typeAr": "تضخيم",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "biceps"
+              ],
+              "secondaryMuscles": [
+                "forearms"
+              ],
+              "cueAr": "الإبط ملاصق لأعلى المسند. انزل لآخر المدى ببطء.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "هامر بالدمبل",
+                "nameEn": "Dumbbell Hammer Curl"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "البطن",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "hanging-leg-raise",
+              "nameAr": "رفع الرجلين معلّق",
+              "nameEn": "Hanging Leg Raise",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [
+                "obliques",
+                "forearms"
+              ],
+              "cueAr": "ارفع الحوض لفوق مو الرجلين بس. إذا صعب، ابدأ برفع الركب لين توصل 12 نظيفة.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "رفع الرجلين على كرسي الكابتن",
+                "nameEn": "Captain's Chair Leg Raise"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "اللياقة: دراجة",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "air-bike-intervals",
+              "nameAr": "فترات على الدراجة الهوائية",
+              "nameEn": "Air Bike Intervals",
+              "typeAr": "لياقة",
+              "sets": 6,
+              "setLabelAr": "جولات",
+              "target": "20",
+              "targetUnitAr": "ثانية سريع",
+              "restAr": "100 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "calves",
+                "hams",
+                "fdelt"
+              ],
+              "cueAr": "20 ثانية سريعة بقوة، ثم 100 ثانية تبديل خفيف. عدد الجولات حسب المرحلة (4 إلى 6).",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "دراجة عادية بمقاومة عالية",
+                "nameEn": "Upright Bike"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "key": "l2",
+      "titleAr": "سفلي (ب): الخلفية والمقعدة + مشي بميلان",
+      "shortAr": "سفلي (ب)",
+      "durationAr": "65 إلى 75 دقيقة",
+      "introAr": "توازن الرجل من الخلف، ويحمي الركبة وأسفل الظهر. تختم بمشي هادي يبني قاعدة اللياقة.",
+      "coachNoteAr": "في الديدلفت الروماني، الحركة من الورك مو من الظهر. خفف الوزن لين تحس بالخلفية.",
+      "mobility": [
+        {
+          "nameAr": "وضعية الحمامة (لعضلات المقعدة)",
+          "doseAr": "45 ثانية لكل جهة"
+        },
+        {
+          "nameAr": "تمدد الخلفية وأنت جالس",
+          "doseAr": "30 ثانية مرتين"
+        },
+        {
+          "nameAr": "قرفصاء عميقة ثابتة (امسك شي قدامك)",
+          "doseAr": "60 ثانية"
+        }
+      ],
+      "groups": [
+        {
+          "nameAr": "الأرجل",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "smith-machine-romanian-deadlift",
+              "nameAr": "ديدلفت روماني بالسميث",
+              "nameEn": "Smith Machine Romanian Deadlift",
+              "typeAr": "قوة",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-10",
+              "targetUnitAr": "تكرار",
+              "restAr": "2-3 د",
+              "warmupSets": true,
+              "primaryMuscles": [
+                "hams",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "lowback"
+              ],
+              "cueAr": "الركبة مثنية قليلًا وثابتة، ادفع الورك للخلف والبار قريب من الساق، لين تحس بتمدد الخلفية.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز أسفل الظهر",
+                "nameEn": "Back Extension (45°)"
+              },
+              "barbellOptionFromWeek5": {
+                "nameAr": "ديدلفت روماني بالبار",
+                "nameEn": "Barbell Romanian Deadlift",
+                "cueAr": "نفس الحركة، والبار يمشي ملاصق للفخذ والساق. الظهر محايد طول الوقت."
+              }
+            },
+            {
+              "id": "hip-thrust-machine-or-smith",
+              "nameAr": "هيب ثرست بالجهاز أو السميث",
+              "nameEn": "Hip Thrust (Machine or Smith)",
+              "typeAr": "تضخيم",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "8-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "2 د",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "hams",
+                "quads"
+              ],
+              "cueAr": "الذقن للصدر، ادفع بالكعب واعصر المقعدة ثانية فوق بدون تقوّس الظهر.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز المقعدة",
+                "nameEn": "Glute Kickback Machine"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "single-leg-leg-press",
+              "nameAr": "دفع أرجل برجل وحدة",
+              "nameEn": "Single-Leg Leg Press",
+              "typeAr": "تضخيم",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "10-12",
+              "targetUnitAr": "لكل رجل",
+              "restAr": "90 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "quads",
+                "glutes"
+              ],
+              "secondaryMuscles": [
+                "adductors"
+              ],
+              "cueAr": "يصلّح الفرق بين الرجلين ويعطي ثبات رياضي. وزن أقل من نص وزن الرجلين.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "طعنات بالسميث",
+                "nameEn": "Smith Machine Split Squat"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "lying-leg-curl",
+              "nameAr": "جهاز الخلفية منبطح",
+              "nameEn": "Lying Leg Curl",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-12",
+              "targetUnitAr": "تكرار",
+              "restAr": "75 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "hams"
+              ],
+              "secondaryMuscles": [
+                "calves"
+              ],
+              "cueAr": "الحوض ملاصق للجهاز، ونزول بطيء.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الخلفية جالس",
+                "nameEn": "Seated Leg Curl"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "seated-calf-raise",
+              "nameAr": "جهاز السمانة جالس",
+              "nameEn": "Seated Calf Raise",
+              "typeAr": "عزل",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "12-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "calves"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "تمدد كامل تحت ووقفة ثانية.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز السمانة واقف",
+                "nameEn": "Standing Calf Raise Machine"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "البطن",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "ab-crunch-machine",
+              "nameAr": "جهاز البطن",
+              "nameEn": "Ab Crunch Machine",
+              "typeAr": "بطن",
+              "sets": 3,
+              "setLabelAr": "مجموعات",
+              "target": "10-15",
+              "targetUnitAr": "تكرار",
+              "restAr": "60 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "الحركة من البطن: دوّر الظهر للأمام، مو سحب بالذراعين.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "كرنش بالكيبل",
+                "nameEn": "Cable Crunch"
+              },
+              "barbellOptionFromWeek5": null
+            },
+            {
+              "id": "pallof-press",
+              "nameAr": "بالوف برس بالكيبل",
+              "nameEn": "Pallof Press",
+              "typeAr": "ثبات",
+              "sets": 2,
+              "setLabelAr": "مجموعات",
+              "target": "12",
+              "targetUnitAr": "لكل جهة",
+              "restAr": "45 ث",
+              "warmupSets": false,
+              "primaryMuscles": [
+                "abs",
+                "obliques"
+              ],
+              "secondaryMuscles": [],
+              "cueAr": "قف جنب الكيبل، ادفع المقبض قدامك وقاوم الدوران.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "بلانك جانبي",
+                "nameEn": "Side Plank"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        },
+        {
+          "nameAr": "اللياقة: قاعدة هوائية",
+          "noteAr": null,
+          "exercises": [
+            {
+              "id": "incline-treadmill-walk",
+              "nameAr": "مشي على السير بميلان",
+              "nameEn": "Incline Treadmill Walk",
+              "typeAr": "لياقة",
+              "sets": 1,
+              "setLabelAr": "مرة",
+              "target": "20-25",
+              "targetUnitAr": "دقيقة",
+              "restAr": null,
+              "warmupSets": false,
+              "primaryMuscles": [
+                "glutes",
+                "calves"
+              ],
+              "secondaryMuscles": [
+                "hams",
+                "quads"
+              ],
+              "cueAr": "ميلان 8 إلى 12% وسرعة تقدر فيها تتكلم بجمل كاملة. لا تمسك الجهاز. هذا اللي يبني تحمّلك على المدى الطويل.",
+              "supersetNoteAr": null,
+              "alternative": {
+                "nameAr": "جهاز الدرج",
+                "nameEn": "Stair Climber"
+              },
+              "barbellOptionFromWeek5": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "weeksAr": "الأسابيع 1 إلى 4",
+      "nameAr": "التأسيس",
+      "itemsAr": [
+        "الأوزان: 3 تكرارات احتياطية أول أسبوعين، ثم 2.",
+        "اللياقة: الدائرة 3 جولات بجهد 7 من 10. الحمل 3 جولات، التزلج 4، الدراجة 4.",
+        "الأكل: حسب قياس خصرك (تبويب التغذية).",
+        "الحركة: 7 إلى 8 آلاف خطوة يوميًا.",
+        "اليوم الهوائي: مشي بميلان 30 دقيقة.",
+        "الأسبوع الأول: سوّ اختبار اللياقة وسجّله."
+      ]
+    },
+    {
+      "weeksAr": "الأسابيع 5 إلى 7",
+      "nameAr": "التصعيد",
+      "itemsAr": [
+        "الأوزان: 1 إلى 2 تكرار احتياطي، وآخر مجموعة عزل قريبة من الفشل.",
+        "اللياقة: الدائرة 4 جولات. الحمل 4، التزلج 6، الدراجة 5. زِد وزن الحمل والزلاجة تدريجيًا.",
+        "الأكل: نفس سعراتك. إذا خصرك ما نزل خلال 3 أسابيع، نقّص 150 سعرة.",
+        "الأوزان الحرة: إذا أداؤك نظيف، بدّل التمارين المعلّمة بالبار.",
+        "اليوم الهوائي: جري دقيقتين ومشي دقيقة، 8 إلى 10 مرات.",
+        "الحركة: 8 إلى 10 آلاف خطوة."
+      ]
+    },
+    {
+      "weeksAr": "الأسبوع 8",
+      "nameAr": "تخفيف",
+      "itemsAr": [
+        "نص عدد المجموعات، نفس الأوزان تقريبًا، بدون فشل.",
+        "اللياقة: الدائرة جولتين بجهد خفيف، والباقي نص.",
+        "الأكل على مستوى احتياجك لمدة أسبوع.",
+        "آخر الأسبوع: أعد اختبار اللياقة."
+      ]
+    },
+    {
+      "weeksAr": "الأسابيع 9 إلى 12",
+      "nameAr": "التنشيف",
+      "itemsAr": [
+        "الأوزان: حافظ على الثقيل. هو اللي يحمي عضلك.",
+        "اللياقة: الدائرة 5 جولات أو نفس العدد بوزن أثقل. التزلج 8، الدراجة 6.",
+        "الأكل: إذا خصرك وصل 82 سم أو أقل، ارفع أكلك لمستوى الاحتياج (حوالي 2300) وركّز على بناء العضل.",
+        "الحركة: 10 آلاف خطوة.",
+        "اليوم الهوائي: جري متواصل 20 إلى 25 دقيقة + انطلاقات قصيرة."
+      ]
+    },
+    {
+      "weeksAr": "الأسابيع 13 إلى 15",
+      "nameAr": "التحديد",
+      "itemsAr": [
+        "لا تتحول لأوزان خفيفة وتكرارات كثيرة.",
+        "اللياقة: حاول تنزّل وقت الدائرة، مو تزيد عدد الجولات.",
+        "إذا الوزن وقف أسبوعين: نقّص 100 إلى 150 سعرة أو زِد ألفين خطوة، مو الاثنين.",
+        "الحركة: 10 إلى 12 ألف خطوة.",
+        "اليوم الهوائي: جري 30 دقيقة متواصل."
+      ]
+    },
+    {
+      "weeksAr": "الأسبوع 16",
+      "nameAr": "تقييم",
+      "itemsAr": [
+        "أسبوع تخفيف، وآخره اختبار اللياقة النهائي.",
+        "اختبار إضافي: اجرِ 3 كم وسجّل وقتك. هذا مقياس إنك صرت أقوى من قبل.",
+        "قارن الصور والقياسات والاختبار بالأسبوع الأول.",
+        "إذا وصلت الشكل اللي تبيه: ارفع الأكل تدريجيًا لمستوى الاحتياج وكمّل نفس التمرين.",
+        "إذا باقي عليك دهون: ارجع للتنشيف 4 إلى 8 أسابيع إضافية."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "titleAr": "المراية تكذب أول 4 إلى 6 أسابيع",
+      "bodyAr": "التغيير يصير قبل ما تشوفه. اعتمد على متوسط الوزن ومحيط الخصر والصور."
+    },
+    {
+      "titleAr": "البطن ينصنع في المطبخ",
+      "bodyAr": "التمارين تقوّي البطن، لكن اللي يظهره هو نزول الدهون."
+    },
+    {
+      "titleAr": "اللياقة ترجع بسرعة",
+      "bodyAr": "أول 3 إلى 4 أسابيع تحس بفرق واضح في النفس. التزم بالجهد المكتوب وخل الزيادة تدريجية."
+    },
+    {
+      "titleAr": "الإحساس بالعضلة",
+      "bodyAr": "استخدمه في تمارين العزل، وفي الأجهزة الثقيلة ركّز على الأداء والثبات."
+    },
+    {
+      "titleAr": "تحكّم في النزول",
+      "bodyAr": "ثانيتين إلى 3 ثواني نزول، وطلوع قوي. لا تخلي البلاطات تخبط."
+    },
+    {
+      "titleAr": "الأسبوع السيئ عادي",
+      "bodyAr": "الوزن يتذبذب بسبب الملح والماء والنوم. احكم على متوسط أسبوعين، مو يوم واحد."
+    },
+    {
+      "titleAr": "أسبوع تخفيف",
+      "bodyAr": "كل 6 إلى 8 أسابيع: نص المجموعات بأوزان أخف شوي، وترجع أقوى."
+    },
+    {
+      "titleAr": "الاستمرارية تغلب الشدة",
+      "bodyAr": "70% جهد لمدة سنة أفضل من 100% لمدة 3 شهور ثم انقطاع. التزم بأيام التمرين، وأيام الراحة جزء من البرنامج."
+    }
+  ]
+}

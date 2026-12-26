@@ -1,0 +1,77 @@
+{
+ "errMm": {
+  "muscle": 0.45,
+  "base_muscle": 0.9,
+  "base_bone": 0.9,
+  "base_soft": 0.8,
+  "base_skin": 0.7
+ },
+ "models": [
+  {
+   "file": "body-male.glb",
+   "bytes": 1531224,
+   "triangles": 279417,
+   "meshes": 25,
+   "perLayer": {
+    "base_bone": 28129,
+    "forearms": 28997,
+    "base_muscle": 32200,
+    "base_soft": 684,
+    "obliques": 14922,
+    "lats": 12718,
+    "abs": 5214,
+    "upper_back": 12723,
+    "neck": 10773,
+    "hip_flexors": 6896,
+    "glutes": 5981,
+    "abductors": 4309,
+    "lower_back": 16116,
+    "hamstrings": 13546,
+    "adductors": 10225,
+    "calves": 10441,
+    "traps": 3995,
+    "front_delts": 2192,
+    "side_delts": 2407,
+    "rear_delts": 2861,
+    "chest": 8478,
+    "biceps": 6525,
+    "triceps": 8433,
+    "quads": 16871,
+    "base_skin": 13781
+   }
+  },
+  {
+   "file": "body-female.glb",
+   "bytes": 1529116,
+   "triangles": 279417,
+   "meshes": 25,
+   "perLayer": {
+    "base_bone": 28129,
+    "forearms": 28997,
+    "base_muscle": 32200,
+    "base_soft": 684,
+    "obliques": 14922,
+    "lats": 12718,
+    "abs": 5214,
+    "upper_back": 12723,
+    "neck": 10773,
+    "hip_flexors": 6896,
+    "glutes": 5981,
+    "abductors": 4309,
+    "lower_back": 16116,
+    "hamstrings": 13546,
+    "adductors": 10225,
+    "calves": 10441,
+    "traps": 3995,
+    "front_delts": 2192,
+    "side_delts": 2407,
+    "rear_delts": 2861,
+    "chest": 8478,
+    "biceps": 6525,
+    "triceps": 8433,
+    "quads": 16871,
+    "base_skin": 13781
+   }
+  }
+ ]
+}

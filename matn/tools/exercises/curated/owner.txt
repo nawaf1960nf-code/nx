@@ -1,0 +1,119 @@
+# تمارين برنامج المالك (data/programs/program.json): المعرف والاسم والعضلات من ملفه، وجملته (cueAr) أول خطوة حرفيًا.
+# الصيغة: @ معرف المالك | المدخل الأساسي في top-*.txt | ترجمة إنجليزية لجملته
+# ds: أرقام خطوات المدخل الأساسي التي تُحذف لأن جملة المالك تغطيها.
+@ chest-press-machine | machine-bench-press | Handles level with mid-chest, back against the pad, shoulder blades pulled back.
+ds: 1
+@ lat-pulldown | wide-grip-lat-pulldown | Grip a little wider than your shoulders. Pull with your elbows to the upper chest with a slight lean back.
+@ incline-smith-press | smith-machine-incline-bench-press | 30-degree incline. The upper chest is what gives the athletic look from the front.
+@ chest-supported-row-machine | leverage-iso-row | Chest against the pad; pull and squeeze your shoulder blades for a second.
+@ lateral-raise-machine | lateral-raise-machine | Machine pivot level with your shoulder. Raise with the elbows to shoulder height only.
+@ cable-triceps-pushdown-rope | triceps-pushdown-rope-attachment | Elbows fixed at your sides; spread the rope at the bottom and squeeze.
+@ cable-curl | standing-biceps-cable-curl | Elbows fixed, constant tension through the whole movement.
+@ reverse-pec-deck | reverse-machine-flyes | The rear delt completes the shoulder's shape from the side and protects the joint. Arms nearly straight; open back without rocking your body.
+@ farmer-s-carry | farmers-walk | A dumbbell in each hand, chest up and shoulders back, walk with steady steps. Start with 20-24 kg per hand and add 2 kg once you finish every round without putting the weight down.
+l: distance
+@ row-intervals | row-intervals | Effort 8 out of 10. Log each round's time in the notes and try to bring it down week by week.
+@ cable-crunch | cable-crunch | Kneel in front of the cable with the rope at your head. Bring your elbows down to your knees by rounding your back, hips fixed. Add weight as with any other exercise.
+ds: 1
+@ ab-wheel-rollout | ab-roller | From your knees, reach to the farthest point where you can keep a flat back. Do not let your lower back arch.
+@ hack-squat-machine | hack-squat | Feet shoulder-width in the middle of the platform. Go down until your thighs are parallel to the platform, or deeper if your back stays stable.
+@ seated-leg-curl | seated-leg-curl | Lock your thighs with the pad, and lower slowly over two to three seconds.
+@ leg-press | leg-press | Go to the deepest point before your hips lift off the seat, and do not lock your knees at the top.
+@ leg-extension | leg-extensions | Machine pivot level with your knee. Pause for a second at the top.
+@ standing-calf-raise-machine | standing-calf-raises | Pause a second at the bottom in a full stretch, and a second at the top.
+@ cable-lateral-raise | standing-low-pulley-deltoid-raise | The side delt recovers quickly and benefits from frequency, which is why it is here. One arm at a time.
+@ captain-s-chair-leg-raise | knee-hip-raise-on-parallel-bars | Back against the pad; raise your knees to your chest without swinging.
+ds: 1
+@ side-plank | side-bridge | Your body is a straight line from head to feet. It tightens the obliques and stabilises the waist without making it bigger.
+l: time
+@ skierg-intervals | skierg-intervals | 40 seconds at a hard effort you can finish, then 80 seconds of easy pulling or standing. Pull with the whole body: hips, abs and arms.
+@ brisk-walk | brisk-walk | A brisk walk, then a minute of hip and ankle mobility.
+@ run-walk-progression | run-walk-progression | Effort 5 out of 10. On the treadmill or outside; 1% incline on the treadmill. Log the distance in the notes and watch it grow for the same time.
+@ strides | strides | From week 9 only: after the run, 20 seconds at a fast but comfortable speed (not a full sprint), then walk for a minute.
+@ dead-bug | dead-bug | Lower back pressed to the floor the whole time. Extend the opposite arm and leg slowly.
+@ reverse-crunch | reverse-crunch | On your back, lift your hips off the floor with your abs, and lower slowly.
+@ easy-row | easy-row | Row at an easy effort, then two minutes of hip and shoulder circles.
+@ sled-push | sled-push | Arms extended, body leaning forward, short quick steps. Start with a light load you can push without stopping.
+ds: 1
+@ sled-pull-rope | sled-pull-rope | Sit your hips down and pull hand over hand. Back straight.
+@ rower | rowing-stationary | The order is legs, then back, then arms. Not just an arm pull.
+l: distance
+@ wall-balls | wall-balls | Full squat, then stand up hard and throw the ball to the target in one motion. Start with a 6 kg ball.
+@ walking-lunges | dumbbell-walking-lunge | A light dumbbell in each hand (8-12 kg). The back knee comes close to the floor and the torso stays upright.
+l: distance
+c: conditioning
+@ burpees | burpees | Down to the floor and up with a jump. Keep a steady rhythm instead of rushing and stopping.
+@ suitcase-carry | suitcase-carry | A dumbbell in one hand, and do not let your body lean. It strengthens the obliques without widening the waist.
+@ cool-down-walk | cool-down-walk | An easy walk until your breathing is back to normal.
+@ incline-chest-press-machine | leverage-incline-chest-press | Handles level with the upper chest. Push up and forward.
+ds: 1
+@ seated-cable-row | seated-cable-rows | Full stretch forward without rounding your back, and pull to your stomach.
+@ straight-arm-pulldown | straight-arm-pulldown | Arms nearly straight; pull the rope or bar to your thighs. The best exercise for back width.
+@ shoulder-press-machine | machine-shoulder-military-press | Handles start at ear level or slightly below. Back against the pad.
+ds: 1
+@ dumbbell-lateral-raise | side-lateral-raise | Slight forward lean, raise to shoulder height only, no swinging.
+@ overhead-cable-extension | cable-rope-overhead-triceps-extension | Back to the cable, full stretch behind the head. The best exercise for the long head.
+@ preacher-curl-machine | machine-preacher-curls | Armpits against the top of the pad. Lower slowly to the end of the range.
+ds: 1
+@ hanging-leg-raise | hanging-leg-raise | Lift your pelvis up, not just your legs. If it is hard, start with knee raises until you reach 12 clean reps.
+@ air-bike-intervals | air-bike-intervals | 20 seconds fast and hard, then 100 seconds of easy pedalling. Rounds depend on the phase (4 to 6).
+@ smith-machine-romanian-deadlift | smith-machine-stiff-legged-deadlift | Knees slightly bent and fixed; push your hips back with the bar close to your legs until you feel the hamstrings stretch.
+@ hip-thrust-machine-or-smith | hip-thrust-machine-or-smith | Chin to chest, push through your heels and squeeze the glutes for a second at the top without arching your back.
+@ single-leg-leg-press | single-leg-leg-press | Fixes the difference between your legs and builds athletic stability. Use less than half your two-leg weight.
+@ lying-leg-curl | lying-leg-curls | Hips pressed against the machine, and lower slowly.
+@ seated-calf-raise | seated-calf-raise | Full stretch at the bottom and a one-second pause.
+@ ab-crunch-machine | ab-crunch-machine | The movement comes from the abs: round your back forward, do not pull with your arms.
+@ pallof-press | pallof-press | Stand beside the cable, press the handle out in front of you and resist the rotation.
+@ incline-treadmill-walk | incline-treadmill-walk | 8-12% incline at a speed where you can talk in full sentences. Do not hold the machine. This is what builds your long-term endurance.
+
+# بدائل المالك وخيارات البار: = الاسم الإنجليزي في ملفه | معرف المكتبة | الاسم العربي الأساسي (أو - لإبقاء الاسم الحالي)
+= Smith Machine Bench Press | smith-machine-bench-press | بنش برس بالسميث
+= Assisted Pull-up Machine | assisted-pull-up-machine | جهاز العقلة المساعد
+= Incline Chest Press Machine | incline-chest-press-machine | -
+= T-Bar Row | t-bar-row-with-handle | تجديف تي بار
+= Dumbbell Lateral Raise | dumbbell-lateral-raise | -
+= Straight Bar Pushdown | triceps-pushdown | سحب كيبل بالبار
+= EZ Bar Curl | ez-bar-curl | بايسبس بالبار زد
+= Cable Face Pull | face-pull | سحب للوجه بالكيبل
+= Trap Bar Carry | trap-bar-carry | حمل بمقابض الحمل (تراب بار)
+= SkiErg Intervals | skierg-intervals | -
+= Ab Crunch Machine | ab-crunch-machine | -
+= Plank Reach | plank-reach | بلانك بمد الذراع
+= Smith Machine Squat | smith-machine-squat | سكوات بالسميث
+= Lying Leg Curl | lying-leg-curl | -
+= Leg Press (Low Foot Placement) | leg-press-low-foot-placement | دفع أرجل والقدم منخفضة
+= Leg Press Calf Raise | calf-press-on-the-leg-press-machine | سمانة على جهاز دفع الأرجل
+= Lateral Raise Machine | lateral-raise-machine | -
+= Hanging Leg Raise | hanging-leg-raise | -
+= Suitcase Carry | suitcase-carry | -
+= Rower Intervals | row-intervals | -
+= Easy Bike | easy-bike | دراجة خفيفة
+= Elliptical or Bike | elliptical-trainer | جهاز الإليبتكال
+= Bike Sprints | bike-sprints | فترات دراجة
+= Plank | plank | بلانك
+= Captain's Chair Leg Raise | captain-s-chair-leg-raise | -
+= Incline Treadmill Power Walk | incline-treadmill-walk | -
+= Battle Ropes | battling-ropes | حبال القتال
+= SkiErg | skierg | جهاز التزلج
+= Dumbbell Thruster | dumbbell-thruster | سكوات بدمبل عند الصدر ثم ضغط لفوق
+= Bodyweight Lunges | bodyweight-walking-lunge | طعنات بوزن الجسم
+= Step-back Burpees | step-back-burpees | بيربي بدون قفزة
+= Side Plank | side-plank | -
+= Incline Smith Press | incline-smith-press | -
+= Seated Row Machine | machine-seated-row | جهاز التجديف الجالس
+= Close Grip Lat Pulldown | close-grip-front-lat-pulldown | سحب أمامي بقبضة ضيقة
+= Smith Machine Shoulder Press | smith-machine-overhead-shoulder-press | ضغط أكتاف بالسميث
+= Overhead Dumbbell Extension | standing-dumbbell-triceps-extension | تمديد فوق الرأس بالدمبل
+= Dumbbell Hammer Curl | hammer-curls | هامر بالدمبل
+= Upright Bike | upright-bike-high-resistance | دراجة عادية بمقاومة عالية
+= Back Extension (45°) | hyperextensions-back-extensions | جهاز أسفل الظهر
+= Glute Kickback Machine | glute-kickback-machine | جهاز المقعدة
+= Smith Machine Split Squat | smith-single-leg-split-squat | طعنات بالسميث
+= Seated Leg Curl | seated-leg-curl | -
+= Standing Calf Raise Machine | standing-calf-raise-machine | -
+= Cable Crunch | cable-crunch | -
+= Stair Climber | stairmaster | جهاز الدرج
+# خيارات البار من الأسبوع الخامس: B= الاسم الإنجليزي | معرف المكتبة | الاسم العربي | ترجمة جملته
+B= Barbell Bench Press | barbell-bench-press-medium-grip | بنش برس بالبار | Shoulder blades back and down, the bar touches the lower chest, elbows about 45 degrees from the body. Use the safety arms or a spotter.
+B= Barbell Back Squat | barbell-squat | سكوات بالبار | Brace your abs before descending, chest up and knees tracking toward your toes. Set the rack safeties slightly below your deepest point.
+B= Barbell Romanian Deadlift | romanian-deadlift | ديدلفت روماني بالبار | Same movement, with the bar travelling against your thighs and shins. Back neutral the whole time.

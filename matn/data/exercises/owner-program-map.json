@@ -1,0 +1,314 @@
+{
+ "chest-press-machine": {
+  "alternativeId": "smith-machine-bench-press",
+  "barbellOptionId": "barbell-bench-press-medium-grip",
+  "alternativeLabelAr": "بنش برس بالسميث",
+  "barbellOptionLabelAr": "بنش برس بالبار"
+ },
+ "lat-pulldown": {
+  "alternativeId": "assisted-pull-up-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز العقلة المساعد",
+  "barbellOptionLabelAr": null
+ },
+ "incline-smith-press": {
+  "alternativeId": "incline-chest-press-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الضغط المائل",
+  "barbellOptionLabelAr": null
+ },
+ "chest-supported-row-machine": {
+  "alternativeId": "t-bar-row-with-handle",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "تجديف تي بار",
+  "barbellOptionLabelAr": null
+ },
+ "lateral-raise-machine": {
+  "alternativeId": "dumbbell-lateral-raise",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "رفرفة جانبية بالدمبل",
+  "barbellOptionLabelAr": null
+ },
+ "cable-triceps-pushdown-rope": {
+  "alternativeId": "triceps-pushdown",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سحب كيبل بالبار",
+  "barbellOptionLabelAr": null
+ },
+ "cable-curl": {
+  "alternativeId": "ez-bar-curl",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بايسبس بالبار زد",
+  "barbellOptionLabelAr": null
+ },
+ "reverse-pec-deck": {
+  "alternativeId": "face-pull",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سحب للوجه بالكيبل",
+  "barbellOptionLabelAr": null
+ },
+ "farmer-s-carry": {
+  "alternativeId": "trap-bar-carry",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "حمل بمقابض الحمل (تراب بار)",
+  "barbellOptionLabelAr": null
+ },
+ "row-intervals": {
+  "alternativeId": "skierg-intervals",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "فترات جهاز التزلج 40 ثانية",
+  "barbellOptionLabelAr": null
+ },
+ "cable-crunch": {
+  "alternativeId": "ab-crunch-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز البطن",
+  "barbellOptionLabelAr": null
+ },
+ "ab-wheel-rollout": {
+  "alternativeId": "plank-reach",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بلانك بمد الذراع",
+  "barbellOptionLabelAr": null
+ },
+ "hack-squat-machine": {
+  "alternativeId": "smith-machine-squat",
+  "barbellOptionId": "barbell-squat",
+  "alternativeLabelAr": "سكوات بالسميث",
+  "barbellOptionLabelAr": "سكوات بالبار"
+ },
+ "seated-leg-curl": {
+  "alternativeId": "lying-leg-curl",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الخلفية منبطح",
+  "barbellOptionLabelAr": null
+ },
+ "leg-press": {
+  "alternativeId": "smith-machine-squat",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سكوات بالسميث بوزن أخف",
+  "barbellOptionLabelAr": null
+ },
+ "leg-extension": {
+  "alternativeId": "leg-press-low-foot-placement",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "دفع أرجل والقدم منخفضة",
+  "barbellOptionLabelAr": null
+ },
+ "standing-calf-raise-machine": {
+  "alternativeId": "calf-press-on-the-leg-press-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سمانة على جهاز دفع الأرجل",
+  "barbellOptionLabelAr": null
+ },
+ "cable-lateral-raise": {
+  "alternativeId": "lateral-raise-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الرفرفة الجانبية",
+  "barbellOptionLabelAr": null
+ },
+ "captain-s-chair-leg-raise": {
+  "alternativeId": "hanging-leg-raise",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "رفع الرجلين معلّق",
+  "barbellOptionLabelAr": null
+ },
+ "side-plank": {
+  "alternativeId": "suitcase-carry",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "حمل بيد وحدة",
+  "barbellOptionLabelAr": null
+ },
+ "skierg-intervals": {
+  "alternativeId": "row-intervals",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "فترات على جهاز التجديف",
+  "barbellOptionLabelAr": null
+ },
+ "brisk-walk": {
+  "alternativeId": "easy-bike",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "دراجة خفيفة",
+  "barbellOptionLabelAr": null
+ },
+ "run-walk-progression": {
+  "alternativeId": "elliptical-trainer",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الإليبتكال أو الدراجة 35 دقيقة",
+  "barbellOptionLabelAr": null
+ },
+ "strides": {
+  "alternativeId": "bike-sprints",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "فترات دراجة 20 ثانية",
+  "barbellOptionLabelAr": null
+ },
+ "dead-bug": {
+  "alternativeId": "plank",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بلانك",
+  "barbellOptionLabelAr": null
+ },
+ "reverse-crunch": {
+  "alternativeId": "captain-s-chair-leg-raise",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "رفع الرجلين على كرسي الكابتن",
+  "barbellOptionLabelAr": null
+ },
+ "easy-row": {
+  "alternativeId": "easy-bike",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "دراجة خفيفة",
+  "barbellOptionLabelAr": null
+ },
+ "sled-push": {
+  "alternativeId": "incline-treadmill-walk",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "مشي سريع على السير بميلان 12 إلى 15%، 45 ثانية",
+  "barbellOptionLabelAr": null
+ },
+ "sled-pull-rope": {
+  "alternativeId": "battling-ropes",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "حبال القتال 30 ثانية",
+  "barbellOptionLabelAr": null
+ },
+ "rower": {
+  "alternativeId": "skierg",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز التزلج 250 متر",
+  "barbellOptionLabelAr": null
+ },
+ "wall-balls": {
+  "alternativeId": "dumbbell-thruster",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سكوات بدمبل عند الصدر ثم ضغط لفوق",
+  "barbellOptionLabelAr": null
+ },
+ "walking-lunges": {
+  "alternativeId": "bodyweight-walking-lunge",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "طعنات بوزن الجسم",
+  "barbellOptionLabelAr": null
+ },
+ "burpees": {
+  "alternativeId": "step-back-burpees",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بيربي بدون قفزة",
+  "barbellOptionLabelAr": null
+ },
+ "suitcase-carry": {
+  "alternativeId": "side-plank",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بلانك جانبي",
+  "barbellOptionLabelAr": null
+ },
+ "cool-down-walk": {
+  "alternativeId": "easy-bike",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "دراجة خفيفة",
+  "barbellOptionLabelAr": null
+ },
+ "incline-chest-press-machine": {
+  "alternativeId": "incline-smith-press",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "ضغط مائل بالسميث",
+  "barbellOptionLabelAr": null
+ },
+ "seated-cable-row": {
+  "alternativeId": "machine-seated-row",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز التجديف الجالس",
+  "barbellOptionLabelAr": null
+ },
+ "straight-arm-pulldown": {
+  "alternativeId": "close-grip-front-lat-pulldown",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "سحب أمامي بقبضة ضيقة",
+  "barbellOptionLabelAr": null
+ },
+ "shoulder-press-machine": {
+  "alternativeId": "smith-machine-overhead-shoulder-press",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "ضغط أكتاف بالسميث",
+  "barbellOptionLabelAr": null
+ },
+ "dumbbell-lateral-raise": {
+  "alternativeId": "lateral-raise-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الرفرفة الجانبية",
+  "barbellOptionLabelAr": null
+ },
+ "overhead-cable-extension": {
+  "alternativeId": "standing-dumbbell-triceps-extension",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "تمديد فوق الرأس بالدمبل",
+  "barbellOptionLabelAr": null
+ },
+ "preacher-curl-machine": {
+  "alternativeId": "hammer-curls",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "هامر بالدمبل",
+  "barbellOptionLabelAr": null
+ },
+ "hanging-leg-raise": {
+  "alternativeId": "captain-s-chair-leg-raise",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "رفع الرجلين على كرسي الكابتن",
+  "barbellOptionLabelAr": null
+ },
+ "air-bike-intervals": {
+  "alternativeId": "upright-bike-high-resistance",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "دراجة عادية بمقاومة عالية",
+  "barbellOptionLabelAr": null
+ },
+ "smith-machine-romanian-deadlift": {
+  "alternativeId": "hyperextensions-back-extensions",
+  "barbellOptionId": "romanian-deadlift",
+  "alternativeLabelAr": "جهاز أسفل الظهر",
+  "barbellOptionLabelAr": "ديدلفت روماني بالبار"
+ },
+ "hip-thrust-machine-or-smith": {
+  "alternativeId": "glute-kickback-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز المقعدة",
+  "barbellOptionLabelAr": null
+ },
+ "single-leg-leg-press": {
+  "alternativeId": "smith-single-leg-split-squat",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "طعنات بالسميث",
+  "barbellOptionLabelAr": null
+ },
+ "lying-leg-curl": {
+  "alternativeId": "seated-leg-curl",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الخلفية جالس",
+  "barbellOptionLabelAr": null
+ },
+ "seated-calf-raise": {
+  "alternativeId": "standing-calf-raise-machine",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز السمانة واقف",
+  "barbellOptionLabelAr": null
+ },
+ "ab-crunch-machine": {
+  "alternativeId": "cable-crunch",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "كرنش بالكيبل",
+  "barbellOptionLabelAr": null
+ },
+ "pallof-press": {
+  "alternativeId": "side-plank",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "بلانك جانبي",
+  "barbellOptionLabelAr": null
+ },
+ "incline-treadmill-walk": {
+  "alternativeId": "stairmaster",
+  "barbellOptionId": null,
+  "alternativeLabelAr": "جهاز الدرج",
+  "barbellOptionLabelAr": null
+ }
+}

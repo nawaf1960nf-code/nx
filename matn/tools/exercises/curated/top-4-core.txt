@@ -1,0 +1,425 @@
+# plank | t1 | بلانك | بلانك;تمرين الثبات;لوح;plank;forearm plank;front plank
+p: abs > obliques, front_delts, glutes
+l: time
+j: lower_back, shoulder
+s: الارتكاز على الساعدين ومشطي القدمين والكوعان تحت الكتفين. // Support yourself on forearms and toes with elbows under your shoulders.
+s: شد البطن والأرداف ليصير الجسم خطًا مستقيمًا من الرأس إلى الكعبين. // Tighten your abs and glutes so the body forms a straight line from head to heels.
+s: الثبات للمدة المحددة مع تنفس منتظم. // Hold for the set time, breathing steadily.
+x: هبوط الحوض وتقويس أسفل الظهر. // Hips sagging and the lower back arching.
+x: رفع المقعدة للأعلى. // Piking the hips up.
+b: hold
+e: knee-plank
+h: plank-reach
+a: knee-plank, high-plank, dead-bug
+
++ knee-plank | t2 | بلانك على الركبتين | Knee Plank | بلانك مبتدئين;بلانك ركب;kneeling plank
+c: strength
+k: isolation
+v: beginner
+p: abs > obliques, front_delts
+q: bodyweight
+l: time
+j: lower_back, shoulder
+i: plank
+s1: الارتكاز على الساعدين والركبتين والكوعان تحت الكتفين. // Support yourself on forearms and knees with elbows under your shoulders.
+s2: شد البطن والأرداف ليصير الجسم خطًا مستقيمًا من الرأس إلى الركبتين. // Tighten your abs and glutes so the body is straight from head to knees.
+h: plank
+a: plank, dead-bug
+
++ high-plank | t2 | بلانك بذراعين مستقيمتين | High Plank | بلانك عالي;وضع الضغط;straight arm plank;push up plank
+c: strength
+k: isolation
+v: beginner
+p: abs > obliques, front_delts, triceps
+q: bodyweight
+l: time
+j: lower_back, shoulder, wrist
+i: plank
+s1: الارتكاز على اليدين ومشطي القدمين، واليدان تحت الكتفين والذراعان مستقيمتان. // Support yourself on hands and toes, hands under shoulders and arms straight.
+a: plank, knee-plank
+
++ plank-reach | t2 | بلانك بمد الذراع | Plank Reach | بلانك مد اليد;بلانك ريتش;plank arm reach
+c: strength
+k: isolation
+v: intermediate
+p: abs > obliques, front_delts, glutes
+q: bodyweight
+l: bodyweight
+j: lower_back, shoulder
+s: وضع البلانك على الساعدين والقدمان أوسع من الحوض للثبات. // Get into a forearm plank with feet wider than hips for stability.
+s: مد ذراع واحدة للأمام ببطء دون أن يلتف الحوض أو يهبط. // Reach one arm forward slowly without letting the hips rotate or sag.
+s: إرجاعها ومد الأخرى، والتكرار بالتبادل. // Bring it back and reach with the other, alternating.
+x: لف الحوض مع كل مدّة. // Rotating the hips with each reach.
+x: هبوط أسفل الظهر. // The lower back sagging.
+b: hold
+e: plank
+h: ab-roller
+a: plank, ab-roller, dead-bug
+
++ plank-shoulder-taps | t3 | بلانك مع لمس الكتف | Plank Shoulder Taps | شولدر تاب;لمس الكتفين;shoulder taps
+c: strength
+k: isolation
+v: beginner
+p: abs > obliques, front_delts
+q: bodyweight
+l: bodyweight
+j: lower_back, shoulder, wrist
+s: وضع البلانك بذراعين مستقيمتين والقدمان أوسع من الحوض. // Get into a straight-arm plank with feet wider than hips.
+s: رفع يد ولمس الكتف المعاكس دون أن يلتف الحوض. // Lift one hand and tap the opposite shoulder without the hips rotating.
+s: إنزالها والتبديل، مع بقاء الجسم ثابتًا. // Put it down and switch, keeping the body still.
+x: تأرجح الحوض يمينًا ويسارًا. // Hips rocking side to side.
+x: الاستعجال. // Rushing.
+b: hold
+e: high-plank
+a: high-plank, plank-reach
+
+# side-bridge | t1 | بلانك جانبي | سايد بلانك;بلانك جنب;side plank
+p: obliques > abs, glutes
+l: time
+j: shoulder, lower_back
+u: 1
+s: الاستلقاء على الجنب والارتكاز على الساعد والكوع تحت الكتف، والرجلان ممدودتان فوق بعض. // Lie on your side propped on your forearm with the elbow under the shoulder, legs stacked and straight.
+s: رفع الحوض حتى يصير الجسم خطًا مستقيمًا من الرأس إلى القدمين. // Lift your hips until the body forms a straight line from head to feet.
+s: الثبات للمدة المحددة ثم تبديل الجهة. // Hold for the set time, then switch sides.
+x: هبوط الحوض. // Hips sagging.
+x: ميل الجسم للأمام أو الخلف. // Rolling forward or backward.
+b: hold
+h: side-plank-hip-dips
+a: pallof-press, suitcase-carry
+
++ side-plank-hip-dips | t3 | بلانك جانبي مع نزول الحوض | Side Plank Hip Dips | سايد بلانك هيب دب;side plank dips
+c: strength
+k: isolation
+v: intermediate
+p: obliques > abs, glutes
+q: bodyweight
+l: bodyweight
+j: shoulder, lower_back
+u: 1
+s: وضع البلانك الجانبي على الساعد والجسم خط مستقيم. // Get into a forearm side plank with the body in a straight line.
+s: إنزال الحوض ببطء حتى يقترب من الأرض. // Lower your hips slowly until they almost touch the floor.
+s: رفعه إلى أعلى من الخط المستقيم بقليل، ثم تبديل الجهة بعد إكمال التكرارات. // Raise them slightly above the straight line, then switch sides after the reps.
+x: ميل الجسم للأمام. // Rolling the body forward.
+x: هبوط الكتف نحو الأذن. // The shoulder sinking toward the ear.
+b: crunch
+e: side-bridge
+a: side-bridge, dumbbell-side-bend
+
++ copenhagen-plank | t3 | بلانك كوبنهاجن | Copenhagen Plank | كوبنهاجن;بلانك الضامة;adductor side plank
+c: strength
+k: isolation
+v: advanced
+p: adductors, obliques > abs
+q: bench
+l: time
+j: hip, knee, shoulder
+u: 1
+s: الاستلقاء على الجنب بجانب بنش، ووضع الرجل العليا على البنش والساعد على الأرض تحت الكتف. // Lie on your side next to a bench, top leg on the bench and forearm on the floor under your shoulder.
+s: رفع الحوض والرجل السفلية حتى يصير الجسم خطًا مستقيمًا. // Lift your hips and bottom leg until the body is in a straight line.
+s: الثبات للمدة المحددة ثم تبديل الجهة. // Hold for the set time, then switch sides.
+x: هبوط الحوض. // Hips sagging.
+x: البدء بالكاحل على البنش قبل التعوّد (الأسهل وضع الركبة). // Starting with the ankle on the bench before you are ready (the knee is easier).
+b: hold
+e: side-bridge
+a: side-bridge, thigh-adductor
+
+# crunches | t1 | كرنش | طحن البطن;تمرين البطن;بطن علوي;crunch;ab crunch
+p: abs
+j: lower_back, neck
+s: الاستلقاء على الظهر والركبتان مثنيتان والقدمان على الأرض، واليدان بجانب الرأس دون شد الرقبة. // Lie on your back with knees bent and feet on the floor, hands beside your head without pulling the neck.
+s: رفع الكتفين عن الأرض بتدوير أعلى الظهر نحو الحوض وأسفل الظهر ملتصق بالأرض. // Lift your shoulders by curling the upper back toward the hips, lower back pressed to the floor.
+s: النزول ببطء دون إراحة الرأس تمامًا. // Lower slowly without fully resting the head.
+x: شد الرقبة باليدين. // Pulling on the neck with the hands.
+x: الصعود بالنتر بدل الانقباض. // Jerking up instead of contracting.
+b: crunch
+h: cable-crunch
+a: ab-crunch-machine, cable-crunch, dead-bug
+
+# sit-up | t2 | ست أب | تمرين المعدة;سِت اب;sit up
+p: abs > hip_flexors
+j: lower_back, neck, hip
+s: الاستلقاء على الظهر والركبتان مثنيتان والقدمان مثبتتان، واليدان على الصدر. // Lie on your back with knees bent and feet anchored, hands on your chest.
+s: رفع الجذع كاملًا نحو الفخذين بتدوير الظهر. // Curl your whole torso up toward your thighs.
+s: النزول ببطء فقرة بعد فقرة. // Lower slowly, one vertebra at a time.
+x: شد الرقبة أو النتر بالذراعين. // Pulling the neck or throwing the arms.
+x: الهبوط السريع على الأرض. // Dropping back to the floor.
+b: crunch
+e: crunches
+a: crunches, ab-crunch-machine
+
+# ab-crunch-machine | t2 | كرنش على جهاز البطن | جهاز البطن;بطن جهاز;ab machine;crunch machine
+v: beginner
+p: abs
+j: lower_back
+s: الجلوس وتثبيت القدمين تحت الوسادتين ومسك المقابض، مع ضبط وزن متوسط. // Sit, hook your feet under the pads and hold the handles, with a moderate weight set.
+s: تدوير الظهر للأمام بتقريب الصدر من الحوض بقوة البطن. // Curl forward, bringing your chest toward your hips using your abs.
+s: الرجوع ببطء دون ترك الوزن يرتطم. // Return slowly without letting the stack slam.
+x: السحب بالذراعين. // Pulling with the arms.
+x: الحركة من الحوض بظهر مستقيم. // Hinging at the hips with a flat back.
+b: crunch
+a: cable-crunch, crunches
+
+# cable-crunch | t1 | كرنش بالكيبل | بطن كيبل;كرنش حبل;cable crunch;kneeling cable crunch
+p: abs
+j: lower_back
+s: الجثو أمام الكيبل العالي ومسك الحبل بجانبي الرأس. // Kneel in front of a high pulley holding the rope beside your head.
+s: تدوير الظهر لتقريب الكوعين من الركبتين والحوض ثابت. // Curl your spine to bring your elbows toward your knees, hips fixed.
+s: الرجوع ببطء حتى تمدد البطن دون رفع الحوض. // Return slowly to a stretch in the abs without lifting the hips.
+x: الجلوس على الكعبين والنزول بالحوض. // Sitting back on the heels and moving at the hips.
+x: السحب بالذراعين. // Pulling with the arms.
+b: crunch
+e: crunches
+a: ab-crunch-machine, crunches
+
+# reverse-crunch | t2 | كرنش عكسي | بطن سفلي;ريفيرس كرنش;reverse crunch
+p: abs > hip_flexors
+j: lower_back
+s: الاستلقاء على الظهر واليدان بجانب الجسم والركبتان مثنيتان 90 درجة فوق الحوض. // Lie on your back with hands at your sides and knees bent 90 degrees over your hips.
+s: رفع الحوض عن الأرض بتقريب الركبتين من الصدر بقوة البطن. // Lift your hips off the floor by curling your knees toward your chest with your abs.
+s: النزول ببطء دون أن تلمس القدمان الأرض. // Lower slowly without the feet touching the floor.
+x: مرجحة الرجلين بدل رفع الحوض. // Swinging the legs instead of lifting the hips.
+x: تقويس أسفل الظهر في النزول. // Arching the lower back on the way down.
+b: crunch
+h: hanging-leg-raise
+a: knee-hip-raise-on-parallel-bars, flat-bench-lying-leg-raise, dead-bug
+
+# flat-bench-lying-leg-raise | t1 | رفع الرجلين مستلقي على البنش | رفع الرجلين;بطن سفلي;ليق ريز;lying leg raise;leg raise
+p: abs > hip_flexors
+j: lower_back, hip
+s: الاستلقاء على البنش أو الأرض واليدان تمسكان البنش أو تحت المقعدة، والرجلان ممدودتان. // Lie on a bench or the floor, hands holding the bench or under your hips, legs straight.
+s: رفع الرجلين حتى تصيرا عموديتين وأسفل الظهر ملتصق. // Raise your legs until vertical, lower back pressed down.
+s: الإنزال ببطء دون لمس الأرض ودون تقويس الظهر. // Lower slowly without touching the floor or arching your back.
+x: تقويس أسفل الظهر مع نزول الرجلين. // Arching the lower back as the legs come down.
+x: إسقاط الرجلين بسرعة. // Dropping the legs fast.
+b: crunch
+e: reverse-crunch
+h: hanging-leg-raise
+a: reverse-crunch, knee-hip-raise-on-parallel-bars
+
+# hanging-leg-raise | t1 | رفع الرجلين من التعلق | رفع الرجلين معلّق;بطن عقلة;hanging leg raise
+p: abs > obliques, hip_flexors, forearms
+q: pullup_bar
+l: bodyweight
+v: intermediate
+j: shoulder, lower_back, hip
+s: التعلق على البار بقبضة علوية وذراعين مستقيمتين والجسم ثابت. // Hang from the bar with an overhand grip, arms straight and body still.
+s: رفع الرجلين للأمام مع تدوير الحوض للأعلى حتى مستوى الحوض أو أعلى. // Raise your legs forward while curling the pelvis up, to hip height or higher.
+s: الإنزال ببطء دون مرجحة. // Lower slowly without swinging.
+x: المرجحة واستخدام الزخم. // Swinging and using momentum.
+x: رفع الرجلين فقط دون تدوير الحوض. // Lifting only the legs without curling the pelvis.
+b: crunch
+e: knee-hip-raise-on-parallel-bars
+a: knee-hip-raise-on-parallel-bars, reverse-crunch, flat-bench-lying-leg-raise
+
+# knee-hip-raise-on-parallel-bars | t2 | رفع الركبتين على المتوازي | رفع الرجلين على كرسي الكابتن;كابتن تشير;كرسي البطن;captain's chair;vertical knee raise
+p: abs > obliques, hip_flexors
+q: machine
+l: bodyweight
+j: lower_back, hip
+s: إسناد الساعدين على وسادتي الجهاز والظهر ملتصق بالمسند والرجلان متدليتان. // Rest your forearms on the pads with your back against the backrest, legs hanging.
+s: رفع الركبتين نحو الصدر مع تدوير الحوض للأعلى. // Raise your knees toward your chest while curling the pelvis up.
+s: الإنزال ببطء دون مرجحة. // Lower slowly without swinging.
+x: مرجحة الرجلين. // Swinging the legs.
+x: هبوط الكتفين نحو الأذنين. // Letting the shoulders sink toward the ears.
+b: crunch
+h: hanging-leg-raise
+a: hanging-leg-raise, reverse-crunch
+
+# dead-bug | t2 | الحشرة الميتة | ديد بق;dead bug
+k: isolation
+p: abs > obliques, hip_flexors
+j: lower_back
+s: الاستلقاء على الظهر والذراعان ممدودتان نحو السقف والركبتان والحوض بزاوية 90 درجة. // Lie on your back with arms reaching to the ceiling and hips and knees at 90 degrees.
+s: مد ذراع والرجل المعاكسة ببطء نحو الأرض وأسفل الظهر ملتصق. // Slowly extend one arm and the opposite leg toward the floor, lower back pressed down.
+s: الرجوع والتبديل للجهة الأخرى. // Return and switch sides.
+x: ارتفاع أسفل الظهر عن الأرض. // The lower back lifting off the floor.
+x: الاستعجال. // Rushing.
+b: hold
+h: plank
+a: plank, bird-dog, reverse-crunch
+
++ bird-dog | t2 | الطائر والكلب | Bird Dog | بيرد دوق;مد يد ورجل على أربع;quadruped reach
+c: strength
+k: isolation
+v: beginner
+p: lower_back, abs > glutes, front_delts
+q: bodyweight
+l: bodyweight
+j: lower_back, shoulder
+s: الارتكاز على اليدين والركبتين والظهر مستقيم. // Get on your hands and knees with a flat back.
+s: مد ذراع للأمام والرجل المعاكسة للخلف حتى مستوى الجسم دون التفاف الحوض. // Reach one arm forward and the opposite leg back to body height without the hips rotating.
+s: الثبات ثانية، ثم الرجوع والتبديل. // Hold a second, then return and switch.
+x: تقويس أسفل الظهر ورفع الرجل عاليًا. // Arching the lower back and lifting the leg too high.
+x: التفاف الحوض. // Hips rotating.
+b: hold
+a: dead-bug, superman
+
++ hollow-hold | t3 | ثبات القارب (هولو) | Hollow Hold | هولو هولد;hollow body hold
+c: strength
+k: isolation
+v: intermediate
+p: abs > hip_flexors, obliques
+q: bodyweight
+l: time
+j: lower_back
+s: الاستلقاء على الظهر وضغط أسفل الظهر على الأرض. // Lie on your back and press your lower back into the floor.
+s: رفع الكتفين والرجلين قليلًا عن الأرض والذراعان ممدودتان خلف الرأس. // Lift your shoulders and legs slightly off the floor, arms extended overhead.
+s: الثبات للمدة المحددة دون ارتفاع أسفل الظهر. // Hold for the set time without the lower back lifting.
+x: ارتفاع أسفل الظهر عن الأرض. // The lower back coming off the floor.
+x: حبس النفس. // Holding your breath.
+b: hold
+e: dead-bug
+a: dead-bug, plank
+
+# russian-twist | t1 | اللف الروسي | رشن تويست;لف البطن;جوانب;russian twist
+k: isolation
+p: obliques > abs, hip_flexors
+j: lower_back
+s: الجلوس والركبتان مثنيتان والجذع مائل للخلف قليلًا بظهر مستقيم، واليدان أمام الصدر. // Sit with knees bent and torso leaning back slightly with a flat back, hands in front of your chest.
+s: لف الجذع إلى جهة حتى تقترب اليدان من الأرض بجانب الحوض. // Rotate your torso to one side until your hands near the floor beside your hip.
+s: اللف للجهة الأخرى بتحكم. // Rotate to the other side under control.
+x: تحريك الذراعين فقط دون لف الجذع. // Moving only the arms without rotating the torso.
+x: تدوير أسفل الظهر. // Rounding the lower back.
+b: hold
+a: standing-cable-wood-chop, pallof-press, air-bike
+
+# air-bike | t1 | كرنش الدراجة | بايسكل كرنش;دراجة البطن;bicycle crunch
+k: isolation
+p: abs, obliques > hip_flexors
+j: lower_back, neck
+s: الاستلقاء على الظهر واليدان بجانب الرأس والرجلان مرفوعتان والركبتان مثنيتان. // Lie on your back with hands beside your head, legs lifted and knees bent.
+s: تقريب الكوع من الركبة المعاكسة مع مد الرجل الأخرى. // Bring one elbow toward the opposite knee while extending the other leg.
+s: التبديل بحركة دراجة بطيئة ومتحكم فيها. // Switch sides in a slow, controlled pedalling motion.
+x: شد الرقبة باليدين. // Pulling the neck with the hands.
+x: السرعة الزائدة دون لف حقيقي للجذع. // Going fast without really rotating the torso.
+b: hold
+a: russian-twist, crunches
+
+# mountain-climbers | t1 | متسلق الجبال | ماونتن كلايمبر;تسلق;mountain climber
+c: conditioning
+p: abs > hip_flexors, front_delts, quads
+l: time
+j: shoulder, wrist, lower_back, hip
+s: وضع البلانك بذراعين مستقيمتين واليدان تحت الكتفين. // Get into a straight-arm plank with hands under shoulders.
+s: سحب ركبة نحو الصدر ثم تبديل الرجلين بسرعة كأنه جري في المكان. // Drive one knee toward your chest, then switch legs quickly as if running in place.
+s: الاستمرار مع بقاء الحوض بمستوى الكتفين. // Keep going with hips level with the shoulders.
+x: رفع المقعدة للأعلى. // Piking the hips up.
+x: ابتعاد اليدين أمام الكتفين. // Hands drifting in front of the shoulders.
+b: cardio
+a: high-plank, burpees
+
+# ab-roller | t2 | عجلة البطن | اب ويل;رولر البطن;عجلة;ab wheel;ab rollout
+p: abs > lats, obliques, front_delts
+q: other
+l: bodyweight
+v: intermediate
+j: lower_back, shoulder
+s: الجثو على الركبتين ومسك العجلة باليدين على الأرض تحت الكتفين. // Kneel and hold the wheel on the floor under your shoulders.
+s: دحرجة العجلة للأمام ببطء والبطن مشدودة لأبعد نقطة يبقى فيها الظهر مستقيمًا. // Roll the wheel forward slowly with abs tight, as far as you can keep your back flat.
+s: سحب العجلة للرجوع بقوة البطن. // Pull the wheel back using your abs.
+x: تقويس أسفل الظهر. // The lower back arching.
+x: الرجوع بثني الحوض أولًا. // Returning by bending the hips first.
+b: brace
+e: plank-reach
+a: plank-reach, plank
+
+# pallof-press | t2 | ضغط بالوف بالكيبل | بالوف برس;مقاومة الدوران;pallof press;anti rotation press
+p: abs, obliques
+j: lower_back, shoulder
+u: 1
+s: ضبط الكيبل بمستوى الصدر والوقوف جانبيًا له ومسك المقبض باليدين عند الصدر، والقدمان بعرض الكتفين. // Set the cable at chest height, stand side-on holding the handle with both hands at your chest, feet shoulder-width.
+s: دفع المقبض للأمام حتى تستقيم الذراعان مع مقاومة لف الجذع نحو الجهاز. // Press the handle straight out until your arms are straight, resisting rotation toward the machine.
+s: الرجوع ببطء إلى الصدر، ثم تبديل الجهة بعد إكمال التكرارات. // Return slowly to the chest, then switch sides after the reps.
+x: لف الجذع أو الحوض مع الدفع. // Letting the torso or hips rotate.
+x: الوقوف قريبًا جدًا فلا يوجد شد. // Standing so close there is no tension.
+b: hold
+a: side-bridge, suitcase-carry, russian-twist
+
+# standing-cable-wood-chop | t2 | تقطيع الحطب بالكيبل | وود تشوب;حطاب;لف كيبل;wood chop;cable woodchopper
+p: obliques > abs, front_delts
+j: lower_back, shoulder
+u: 1
+s: ضبط الكيبل في الأعلى والوقوف جانبيًا له ومسك المقبض باليدين فوق الكتف القريب. // Set the cable high, stand side-on and hold the handle with both hands above the near shoulder.
+s: سحب المقبض قطريًا للأسفل نحو الركبة البعيدة مع لف الجذع والقدم الخلفية. // Pull the handle diagonally down toward the far knee, rotating the torso and pivoting the back foot.
+s: الرجوع ببطء، ثم تبديل الجهة بعد إكمال التكرارات. // Return slowly, then switch sides after the reps.
+x: السحب بالذراعين فقط. // Pulling with the arms only.
+x: تدوير الظهر. // Rounding the back.
+b: lift
+a: russian-twist, pallof-press
+
+# dumbbell-side-bend | t3 | ميلان جانبي بالدمبل | جوانب دمبل;سايد بند;side bend
+p: obliques
+j: lower_back
+u: 1
+s: الوقوف ودمبل في يد واحدة بجانب الجسم واليد الأخرى على الخصر. // Stand with a dumbbell in one hand at your side, other hand on your hip.
+s: الميل جانبًا نحو جهة الدمبل ببطء دون ميل للأمام أو الخلف. // Bend sideways toward the dumbbell slowly without leaning forward or back.
+s: الرجوع والميل قليلًا للجهة المعاكسة، ثم تبديل اليد بعد التكرارات. // Come back up and bend slightly the other way, then switch hands after the reps.
+x: مسك دمبل في كل يد (يلغي المقاومة). // Holding a dumbbell in each hand (it cancels the resistance).
+x: الميل للأمام. // Leaning forward.
+b: lift
+a: side-bridge, suitcase-carry
+
++ suitcase-carry | t2 | حمل بيد وحدة | Suitcase Carry | حمل الشنطة;حمل جانبي;one arm carry;single arm farmer carry
+c: strength
+k: compound
+v: beginner
+p: obliques, forearms > abs, glutes, traps
+q: dumbbell
+l: distance
+w: gym, home
+j: wrist, shoulder, lower_back
+u: 1
+s: رفع دمبل أو كيتل بل بيد واحدة من الأرض بظهر مستقيم والوقوف باستقامة. // Pick up a dumbbell or kettlebell in one hand with a flat back and stand tall.
+s: المشي بخطوات ثابتة والكتفان بمستوى واحد دون ميل الجذع لأي جهة. // Walk with steady steps, shoulders level, without leaning to either side.
+s: إنزال الوزن بهدوء عند نهاية المسافة وتبديل اليد. // Set the weight down gently at the end of the distance and switch hands.
+x: الميل بعيدًا عن الوزن. // Leaning away from the weight.
+x: رفع الكتف الحامل نحو الأذن. // Shrugging the loaded shoulder toward the ear.
+b: hold
+h: farmers-walk
+a: side-bridge, farmers-walk, pallof-press
+
+# farmers-walk | t2 | مشية المزارع | حمل المزارع;فارمر ووك;حمل ومشي;farmer carry;farmers carry;farmer's walk
+p: forearms, traps > abs, obliques, glutes, calves
+q: dumbbell
+l: distance
+v: beginner
+w: gym, home
+j: wrist, shoulder, lower_back
+s: رفع دمبل ثقيل في كل يد من الأرض بظهر مستقيم والوقوف والصدر مرفوع. // Pick up a heavy dumbbell in each hand with a flat back and stand with your chest up.
+s: المشي بخطوات قصيرة وثابتة والكتفان للخلف والبطن مشدودة. // Walk with short, steady steps, shoulders back and abs tight.
+s: إنزال الوزنين بهدوء بثني الركبتين عند نهاية المسافة. // Set the weights down gently by bending the knees at the end of the distance.
+x: تدوير الظهر عند الرفع أو الإنزال. // Rounding the back when picking up or setting down.
+x: خطوات طويلة تهز الجسم. // Long strides that make the body sway.
+b: hold
+e: suitcase-carry
+a: trap-bar-carry, suitcase-carry, dead-hang
+
++ trap-bar-carry | t3 | حمل بمقابض الحمل (تراب بار) | Trap Bar Carry | حمل بالتراب بار;فارمر بالبار السداسي;hex bar carry
+c: strength
+k: compound
+v: beginner
+p: forearms, traps > abs, obliques, glutes, calves
+q: other
+l: distance
+w: gym
+j: wrist, shoulder, lower_back
+i: farmers-walk
+s1: الوقوف داخل التراب بار ورفعه من المقبضين بظهر مستقيم والوقوف والصدر مرفوع. // Stand inside the trap bar, lift it by the handles with a flat back and stand with your chest up.
+s3: إنزال البار بهدوء بثني الركبتين عند نهاية المسافة. // Set the bar down gently by bending the knees at the end of the distance.
+a: farmers-walk, suitcase-carry
+
++ bear-crawl | t3 | مشية الدب | Bear Crawl | بير كرول;زحف الدب
+c: conditioning
+k: compound
+v: beginner
+p: abs, front_delts > quads, triceps, obliques
+q: bodyweight
+l: distance
+j: shoulder, wrist, knee
+s: الارتكاز على اليدين ومشطي القدمين والركبتان مرفوعتان قليلًا عن الأرض والظهر مستقيم. // Get on hands and toes with knees hovering just off the floor, back flat.
+s: التقدم بتحريك يد مع الرجل المعاكسة بخطوات قصيرة. // Move forward with one hand and the opposite foot in short steps.
+s: إبقاء الحوض منخفضًا وثابتًا طوال المسافة. // Keep the hips low and steady for the whole distance.
+x: رفع المقعدة عاليًا. // Lifting the hips high.
+x: تأرجح الحوض يمينًا ويسارًا. // Hips swaying side to side.
+b: cardio
+a: mountain-climbers, high-plank

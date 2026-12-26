@@ -1,0 +1,22 @@
+body-male.glb, body-female.glb
+==============================
+
+These models are derived from BodyParts3D (release 3.0, 2011-09-15).
+
+  BodyParts3D, (c) The Database Center for Life Science
+  licensed under CC Attribution-Share Alike 2.1 Japan
+  https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+  Source: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+  Paper: Mitsuhashi N, et al. BodyParts3D: 3D structure database for anatomical concepts.
+         Nucleic Acids Res. 2009;37:D782-5. https://doi.org/10.1093/nar/gkn613
+
+Changes made: axes/units converted; parts merged into 21 muscle groups plus neutral base
+meshes; meshes simplified; surfaces never visible from outside removed; tendon sheets that
+hid the abdominal and lumbar muscles cut away; skin kept only for head, hands and feet;
+body-female.glb additionally reshaped (proportions only) from the same male source.
+
+The derived models in this folder, and the 2D drawing generated from them
+(components/body/body-2d-data.ts), are distributed under the same licence:
+Creative Commons Attribution-Share Alike 2.1 Japan.
+
+Build scripts: tools/body3d/ . Details (Arabic): docs/body3d.md

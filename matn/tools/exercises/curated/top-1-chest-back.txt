@@ -1,0 +1,543 @@
+# barbell-bench-press-medium-grip | t1 | ضغط بنش بالبار | بنش برس;بنش مستوي;ضغط صدر بالبار;صدر مستوي;bench press;flat bench press;barbell bench
+p: chest > front_delts, triceps
+j: shoulder, elbow, wrist
+s: الاستلقاء على البنش والعينان تحت البار، القدمان ثابتتان على الأرض، ولوحا الكتف مشدودان للخلف والأسفل. // Lie on the bench with your eyes under the bar, feet planted, shoulder blades pulled back and down.
+s: مسك البار بقبضة أوسع قليلًا من الكتفين، ثم إخراجه من الحامل فوق الصدر بذراعين مستقيمتين. // Grip the bar slightly wider than shoulder width and unrack it over your chest with straight arms.
+s: إنزال البار ببطء إلى أسفل الصدر والكوعان بزاوية 45 درجة تقريبًا عن الجسم. // Lower the bar under control to the lower chest with elbows about 45 degrees from your body.
+s: دفع البار للأعلى حتى تستقيم الذراعان دون رفع المقعدة عن البنش. // Press the bar up until your arms are straight, keeping your hips on the bench.
+x: ارتداد البار على الصدر بدل التحكم فيه. // Bouncing the bar off the chest instead of controlling it.
+x: فتح الكوعين 90 درجة عن الجسم، وهذا يضغط على الكتف. // Flaring the elbows to 90 degrees, which stresses the shoulder.
+x: رفع المقعدة أو القدمين أثناء الدفع. // Lifting the hips or feet during the press.
+b: press
+e: machine-bench-press
+h: close-grip-barbell-bench-press
+a: dumbbell-bench-press, machine-bench-press, smith-machine-bench-press, pushups
+
+# dumbbell-bench-press | t1 | ضغط بنش بالدمبل | ضغط صدر بالدمبل;بنش دمبل;صدر مستوي دمبل;dumbbell press;db bench
+p: chest > front_delts, triceps
+j: shoulder, elbow, wrist
+s: الجلوس على طرف البنش والدمبلان على الفخذين، ثم الاستلقاء ورفعهما فوق الصدر. // Sit on the end of the bench with the dumbbells on your thighs, then lie back and bring them over your chest.
+s: إنزال الدمبلين ببطء إلى جانبي الصدر والكوعان مائلان 45 درجة تقريبًا. // Lower the dumbbells slowly to the sides of your chest, elbows at roughly 45 degrees.
+s: دفع الدمبلين للأعلى وتقريبهما فوق الصدر دون اصطدامهما. // Press the dumbbells up and together over your chest without clanging them.
+x: إنزال الدمبلين بسرعة أو أعمق مما يتحمله الكتف. // Dropping the dumbbells fast or deeper than your shoulders tolerate.
+x: تقويس أسفل الظهر بشكل مبالغ ورفع المقعدة. // Over-arching the lower back and lifting the hips.
+b: press
+e: machine-bench-press
+h: barbell-bench-press-medium-grip
+a: barbell-bench-press-medium-grip, machine-bench-press, pushups, cable-crossover
+
+# barbell-incline-bench-press-medium-grip | t1 | ضغط بنش مائل بالبار | بنش عالي;صدر علوي بالبار;انكلاين بنش;incline bench press;incline barbell press
+p: chest > front_delts, triceps
+j: shoulder, elbow, wrist
+i: barbell-bench-press-medium-grip
+s1: الاستلقاء على بنش مائل بزاوية 30 إلى 45 درجة، القدمان ثابتتان ولوحا الكتف مشدودان للخلف. // Lie on a bench set to 30-45 degrees, feet planted and shoulder blades pulled back.
+s3: إنزال البار ببطء إلى أعلى الصدر تحت الترقوة بقليل. // Lower the bar under control to the upper chest, just below the collarbone.
+e: leverage-incline-chest-press
+a: incline-dumbbell-press, smith-machine-incline-bench-press, leverage-incline-chest-press
+
+# incline-dumbbell-press | t1 | ضغط بنش مائل بالدمبل | صدر علوي دمبل;بنش عالي دمبل;انكلاين دمبل;incline dumbbell press;incline db press
+p: chest > front_delts, triceps
+j: shoulder, elbow, wrist
+i: dumbbell-bench-press
+s1: ضبط البنش على زاوية 30 إلى 45 درجة، ثم الاستلقاء ورفع الدمبلين فوق أعلى الصدر. // Set the bench to 30-45 degrees, lie back and bring the dumbbells over your upper chest.
+e: leverage-incline-chest-press
+h: barbell-incline-bench-press-medium-grip
+a: barbell-incline-bench-press-medium-grip, smith-machine-incline-bench-press, leverage-incline-chest-press, low-cable-crossover
+
+# pushups | t1 | ضغط | تمرين الضغط;بوش اب;ضغط أرضي;push up;push-up;press up
+p: chest > triceps, front_delts, abs
+j: shoulder, elbow, wrist
+s: وضع اليدين على الأرض أوسع قليلًا من الكتفين، والجسم خط مستقيم من الرأس إلى الكعبين. // Place your hands slightly wider than your shoulders, body in a straight line from head to heels.
+s: النزول بثني الكوعين حتى يقترب الصدر من الأرض والكوعان مائلان 45 درجة. // Lower by bending the elbows until your chest is near the floor, elbows about 45 degrees out.
+s: دفع الأرض للرجوع إلى الأعلى مع بقاء البطن والأرداف مشدودة. // Push the floor away to return, keeping your abs and glutes tight.
+x: هبوط الحوض أو رفع المقعدة للأعلى. // Sagging hips or piking the hips up.
+x: نصف حركة دون نزول كامل. // Half reps without full depth.
+b: press
+e: knee-push-up
+h: decline-push-up
+a: dumbbell-bench-press, machine-bench-press, incline-push-up
+
++ knee-push-up | t2 | ضغط على الركبتين | Knee Push-Up | ضغط مبتدئين;kneeling push up;modified push up
+c: strength
+k: compound
+v: beginner
+p: chest > triceps, front_delts, abs
+q: bodyweight
+l: bodyweight
+j: shoulder, elbow, wrist
+i: pushups
+s1: الارتكاز على الركبتين واليدين، اليدان أوسع قليلًا من الكتفين، والجسم مستقيم من الرأس إلى الركبتين. // Support yourself on knees and hands, hands slightly wider than shoulders, body straight from head to knees.
+h: pushups
+a: incline-push-up, machine-bench-press
+
+# incline-push-up | t2 | ضغط واليدان مرفوعتان | ضغط مائل;ضغط على البنش;incline push up;elevated push up
+s2: النزول بثني الكوعين حتى يقترب الصدر من البنش والكوعان مائلان 45 درجة. // Lower by bending your elbows until your chest nears the bench, elbows at about 45 degrees.
+s3: دفع البنش للرجوع إلى الأعلى مع بقاء البطن والمقعدة مشدودة. // Push away from the bench back to the top, keeping abs and glutes tight.
+p: chest > triceps, front_delts, abs
+j: shoulder, elbow, wrist
+i: pushups
+s1: وضع اليدين على بنش أو منصة ثابتة، والجسم خط مستقيم من الرأس إلى الكعبين. // Place your hands on a bench or stable platform, body in a straight line from head to heels.
+e: knee-push-up
+h: pushups
+a: knee-push-up, machine-bench-press
+
+# decline-push-up | t3 | ضغط والقدمان مرفوعتان | ضغط منحدر;ضغط صدر علوي;decline push up;feet elevated push up
+p: chest > front_delts, triceps, abs
+j: shoulder, elbow, wrist
+i: pushups
+s1: وضع القدمين على بنش واليدين على الأرض أوسع قليلًا من الكتفين، والجسم مستقيم. // Put your feet on a bench and hands on the floor slightly wider than shoulders, body straight.
+e: pushups
+a: incline-dumbbell-press, pushups
+
+# butterfly | t1 | جهاز الفراشة (تفتيح صدر) | بيك ديك;بترفلاي;فراشة;تفتيح جهاز;pec deck;pec fly machine;machine fly;chest fly machine
+p: chest > front_delts
+j: shoulder
+s: ضبط المقعد بحيث تكون المقابض بمستوى الصدر، والظهر ملتصق بالمسند. // Adjust the seat so the handles are at chest height, back flat against the pad.
+s: ضم الذراعين للأمام بحركة قوسية حتى تتقارب اليدان مع ثني خفيف ثابت في الكوعين. // Bring your arms together in an arc until the hands nearly meet, keeping a slight fixed bend in the elbows.
+s: عصر الصدر لحظة، ثم الرجوع ببطء حتى الإحساس بتمدد مريح في الصدر. // Squeeze the chest briefly, then return slowly to a comfortable stretch.
+x: إرجاع الذراعين للخلف أكثر من اللازم بوزن ثقيل. // Letting the arms travel too far back under heavy load.
+x: تقديم الكتفين للأمام بدل إبقائهما للخلف. // Rolling the shoulders forward instead of keeping them back.
+b: press
+a: cable-crossover, dumbbell-flyes, low-cable-crossover
+
+# cable-crossover | t1 | تفتيح كيبل من الأعلى (كروس أوفر) | كروس اوفر;تفتيح كيبل;كيبل صدر;cable fly;cable crossover;high to low cable fly
+p: chest > front_delts
+j: shoulder
+s: ضبط البكرتين في الأعلى، مسك المقبضين والوقوف في المنتصف بخطوة للأمام وميل خفيف للجذع. // Set both pulleys high, hold the handles and stand centered with one foot forward and a slight lean.
+s: سحب اليدين للأسفل والأمام بحركة قوسية حتى تلتقيا أمام أسفل الصدر، والكوعان مثنيان قليلًا. // Pull your hands down and forward in an arc until they meet in front of your lower chest, elbows slightly bent.
+s: الرجوع ببطء حتى تمدد الصدر دون سحب الكتفين للخلف بعنف. // Return slowly to a chest stretch without yanking the shoulders back.
+x: تحويل الحركة إلى ضغط بثني الكوعين كثيرًا. // Turning it into a press by bending the elbows too much.
+x: استخدام وزن يسحب الجسم للخلف. // Using a weight that pulls you backwards.
+b: press
+a: butterfly, dumbbell-flyes, low-cable-crossover
+
+# low-cable-crossover | t2 | تفتيح كيبل من الأسفل | تفتيح صدر علوي كيبل;كيبل من تحت;low to high cable fly;low cable fly
+p: chest > front_delts
+j: shoulder
+i: cable-crossover
+s1: ضبط البكرتين في الأسفل، مسك المقبضين والوقوف في المنتصف بخطوة للأمام والكفان للأعلى. // Set both pulleys low, hold the handles and stand centered with one foot forward, palms up.
+s2: رفع اليدين للأعلى والأمام بحركة قوسية حتى تلتقيا أمام أعلى الصدر. // Raise your hands up and forward in an arc until they meet in front of your upper chest.
+a: incline-dumbbell-flyes, cable-crossover, butterfly
+
+# dumbbell-flyes | t2 | تفتيح بالدمبل | تفتيح صدر دمبل;فلاي دمبل;dumbbell fly;db fly;chest fly
+p: chest > front_delts
+j: shoulder, elbow
+s: الاستلقاء على بنش مستوي والدمبلان فوق الصدر والكفان متقابلان مع ثني خفيف في الكوعين. // Lie on a flat bench with the dumbbells over your chest, palms facing, elbows slightly bent.
+s: فتح الذراعين للجانبين بحركة قوسية حتى الإحساس بتمدد مريح في الصدر. // Open your arms out to the sides in an arc until you feel a comfortable chest stretch.
+s: ضم الذراعين بنفس القوس للرجوع فوق الصدر مع عصر العضلة. // Bring the arms back along the same arc over your chest, squeezing the muscle.
+x: النزول أعمق من مستوى الكتف بوزن ثقيل. // Going deeper than shoulder level with heavy weight.
+x: فرد الكوعين تمامًا، وهذا يحمّل المفصل. // Locking the elbows straight, which loads the joint.
+b: press
+e: butterfly
+a: butterfly, cable-crossover
+
+# incline-dumbbell-flyes | t2 | تفتيح بالدمبل على بنش مائل | تفتيح عالي;تفتيح صدر علوي;incline fly;incline dumbbell fly
+k: isolation
+p: chest > front_delts
+j: shoulder, elbow
+i: dumbbell-flyes
+s1: الاستلقاء على بنش مائل 30 درجة تقريبًا والدمبلان فوق أعلى الصدر والكفان متقابلان. // Lie on a bench inclined about 30 degrees, dumbbells over the upper chest, palms facing.
+a: low-cable-crossover, butterfly
+
+# machine-bench-press | t1 | ضغط صدر على الجهاز | جهاز الصدر;تشيست برس;ضغط صدر جهاز;chest press machine;machine chest press;seated chest press
+p: chest > front_delts, triceps
+j: shoulder, elbow
+s: ضبط المقعد بحيث تكون المقابض بمستوى منتصف الصدر، والظهر ملتصق بالمسند. // Adjust the seat so the handles line up with mid-chest, back flat against the pad.
+s: دفع المقابض للأمام حتى تستقيم الذراعان دون قفل عنيف للكوعين. // Push the handles forward until your arms are straight without snapping the elbows.
+s: الرجوع ببطء حتى تقترب اليدان من الصدر دون ترك الوزن يرتطم. // Return slowly until your hands are near your chest without letting the stack slam.
+x: إبعاد الكتفين عن المسند في نهاية الدفع. // Letting the shoulders come off the pad at the end of the press.
+x: مدى حركة قصير بوزن ثقيل جدًا. // Short range of motion with too much weight.
+b: press
+h: dumbbell-bench-press
+a: dumbbell-bench-press, barbell-bench-press-medium-grip, pushups
+
+# leverage-incline-chest-press | t2 | ضغط صدر مائل على الجهاز | جهاز صدر علوي;هامر صدر علوي;incline chest press machine;hammer strength incline
+p: chest > front_delts, triceps
+j: shoulder, elbow
+i: machine-bench-press
+s1: ضبط المقعد بحيث تكون المقابض بمستوى أعلى الصدر، والظهر ملتصق بالمسند المائل. // Adjust the seat so the handles line up with the upper chest, back against the inclined pad.
+s2: دفع المقابض للأعلى والأمام حتى تستقيم الذراعان دون قفل عنيف للكوعين. // Push the handles up and forward until your arms are straight without snapping the elbows.
+h: incline-dumbbell-press
+a: incline-dumbbell-press, barbell-incline-bench-press-medium-grip, smith-machine-incline-bench-press
+
+# smith-machine-bench-press | t2 | ضغط بنش على سميث | بنش سميث;صدر سميث;smith bench press
+p: chest > front_delts, triceps
+q: smith, bench
+l: barbell_total
+j: shoulder, elbow, wrist
+s: وضع البنش تحت بار سميث بحيث ينزل البار على منتصف الصدر، ثم الاستلقاء وشد لوحي الكتف. // Position the bench so the Smith bar comes down on mid-chest, lie back and set your shoulder blades.
+s: لف البار لتحريره، ثم إنزاله ببطء حتى يقترب من الصدر. // Rotate the bar to unhook it, then lower it slowly to just above the chest.
+s: دفع البار للأعلى حتى تستقيم الذراعان، ولف البار لتثبيته بعد آخر تكرار. // Press up until the arms are straight and rotate the bar to re-hook after the last rep.
+x: وضع البنش في مكان يجعل البار ينزل على الرقبة أو البطن. // Placing the bench so the bar comes down over the neck or stomach.
+x: عدم ضبط مصدات الأمان. // Not setting the safety stops.
+b: press
+a: barbell-bench-press-medium-grip, dumbbell-bench-press, machine-bench-press
+
+# smith-machine-incline-bench-press | t2 | ضغط بنش مائل على سميث | بنش عالي سميث;صدر علوي سميث;smith incline press
+p: chest > front_delts, triceps
+q: smith, bench
+l: barbell_total
+j: shoulder, elbow, wrist
+i: smith-machine-bench-press
+s1: وضع بنش مائل 30 درجة تقريبًا تحت بار سميث بحيث ينزل البار على أعلى الصدر، ثم الاستلقاء وشد لوحي الكتف. // Place a bench at about 30 degrees under the Smith bar so it comes down on the upper chest, lie back and set your shoulder blades.
+a: incline-dumbbell-press, barbell-incline-bench-press-medium-grip, leverage-incline-chest-press
+
+# decline-barbell-bench-press | t2 | ضغط بنش منحدر بالبار | ديكلاين;صدر سفلي;بنش داون;decline bench press
+p: chest > triceps, front_delts
+j: shoulder, elbow, wrist
+i: barbell-bench-press-medium-grip
+s1: تثبيت القدمين تحت مساند البنش المنحدر، ثم الاستلقاء وشد لوحي الكتف للخلف. // Hook your feet under the decline bench pads, lie back and pull the shoulder blades back.
+a: dips-chest-version, cable-crossover, decline-dumbbell-bench-press
+
+# dips-chest-version | t2 | متوازي للصدر | متوازي;ديبس صدر;chest dips;parallel bar dips
+p: chest > triceps, front_delts
+q: dip_bars
+l: bodyweight_plus
+j: shoulder, elbow, wrist
+s: مسك البارين ورفع الجسم بذراعين مستقيمتين، مع ميل الجذع للأمام وثني الركبتين. // Grip the bars and support yourself on straight arms, leaning the torso forward with knees bent.
+s: النزول ببطء بثني الكوعين حتى يصير العضد موازيًا للأرض تقريبًا. // Lower slowly by bending the elbows until your upper arms are about parallel to the floor.
+s: دفع الجسم للأعلى حتى تستقيم الذراعان مع المحافظة على الميل للأمام. // Push back up until the arms are straight, keeping the forward lean.
+x: النزول أعمق مما يتحمله الكتف. // Dropping deeper than your shoulders tolerate.
+x: رفع الكتفين نحو الأذنين. // Shrugging the shoulders toward the ears.
+b: press
+e: assisted-dip-machine
+a: decline-barbell-bench-press, cable-crossover, assisted-dip-machine
+
+# bent-arm-dumbbell-pullover | t3 | بول أوفر بالدمبل | بلوفر;بول اوفر;dumbbell pullover;pullover
+p: chest, lats > triceps
+j: shoulder, elbow
+s: الاستلقاء على البنش ومسك دمبل واحد بكلتا اليدين فوق الصدر مع ثني خفيف في الكوعين. // Lie on the bench holding one dumbbell with both hands over your chest, elbows slightly bent.
+s: إنزال الدمبل ببطء خلف الرأس بحركة قوسية حتى تمدد مريح في الصدر والمجانص. // Lower the dumbbell slowly behind your head in an arc to a comfortable stretch in the chest and lats.
+s: سحب الدمبل بنفس القوس للرجوع فوق الصدر. // Pull the dumbbell back along the same arc to above the chest.
+x: تقويس أسفل الظهر مع نزول الدمبل. // Arching the lower back as the dumbbell goes down.
+x: ثني الكوعين وفردهما كأنه تمرين ترايسبس. // Bending and extending the elbows like a triceps exercise.
+b: lift
+a: straight-arm-pulldown, cable-crossover
+
+# pullups | t1 | عقلة | عقله;بول اب;سحب عقلة;عقلة واسع;pull up;pull-up;pullup
+p: lats > biceps, upper_back, rear_delts, forearms
+q: pullup_bar
+l: bodyweight_plus
+v: intermediate
+j: shoulder, elbow
+s: مسك البار بقبضة علوية أوسع قليلًا من الكتفين والتعلق بذراعين مستقيمتين. // Grip the bar overhand slightly wider than your shoulders and hang with straight arms.
+s: شد لوحي الكتف للأسفل ثم سحب الجسم حتى يتجاوز الذقن البار. // Pull your shoulder blades down, then pull yourself up until your chin clears the bar.
+s: النزول ببطء حتى تستقيم الذراعان تمامًا. // Lower slowly until your arms are fully straight.
+x: التأرجح واستخدام الرجلين لدفع الجسم. // Swinging and kicking with the legs.
+x: نصف نزول دون فرد الذراعين. // Half reps without straightening the arms.
+b: pull
+e: assisted-pull-up-machine
+h: weighted-pull-ups
+a: wide-grip-lat-pulldown, assisted-pull-up-machine, inverted-row, chin-up
+
+# chin-up | t1 | عقلة بقبضة معكوسة (تشن أب) | عقلة باي;عقلة ضيق;تشن اب;chin up;chin-up;underhand pull up
+p: lats, biceps > upper_back, forearms
+q: pullup_bar
+l: bodyweight_plus
+v: intermediate
+j: shoulder, elbow
+i: pullups
+s1: مسك البار بقبضة سفلية (الكفان نحو الوجه) بعرض الكتفين والتعلق بذراعين مستقيمتين. // Grip the bar underhand (palms facing you) at shoulder width and hang with straight arms.
+e: assisted-pull-up-machine
+a: underhand-cable-pulldowns, assisted-pull-up-machine, pullups
+
++ assisted-pull-up-machine | t1 | جهاز العقلة المساعد | Assisted Pull-up Machine | عقلة بمساعدة;جهاز العقلة;قرافيتون;assisted pull up;gravitron;assisted chin
+c: strength
+k: compound
+v: beginner
+p: lats > biceps, upper_back, rear_delts
+q: machine
+l: assisted
+j: shoulder, elbow
+s: اختيار وزن المساعدة (كلما زاد الرقم صار التمرين أسهل)، ثم الصعود ووضع الركبتين على الوسادة. // Select the assistance weight (a higher number makes it easier), step up and place your knees on the pad.
+s: مسك المقابض العلوية بقبضة أوسع قليلًا من الكتفين وسحب الجسم حتى يتجاوز الذقن المقابض. // Grip the top handles slightly wider than shoulders and pull up until your chin passes the handles.
+s: النزول ببطء حتى تستقيم الذراعان دون ترك الوسادة ترتد. // Lower slowly until your arms are straight without letting the pad bounce.
+x: اختيار مساعدة كبيرة تجعل الحركة بلا مجهود. // Choosing so much assistance that there is no effort.
+x: النزول السريع وترك الجهاز يحمل الجسم. // Dropping fast and letting the machine carry you.
+b: pull
+h: pullups
+a: wide-grip-lat-pulldown, band-assisted-pull-up, inverted-row
+
+# wide-grip-lat-pulldown | t1 | سحب عالي بقبضة واسعة | لات بول داون;سحب أمامي;سحب عالي;سحب ظهر;lat pulldown;wide grip pulldown;pull down
+p: lats > biceps, upper_back, rear_delts
+j: shoulder, elbow
+s: ضبط وسادة الفخذين، مسك البار بقبضة علوية واسعة، والجلوس بصدر مرفوع. // Set the thigh pad, grip the bar wide and overhand, and sit tall with your chest up.
+s: سحب البار إلى أعلى الصدر مع إنزال الكوعين نحو الجانبين وضم لوحي الكتف. // Pull the bar to your upper chest, driving the elbows down to your sides and squeezing the shoulder blades.
+s: إرجاع البار ببطء حتى تستقيم الذراعان وتتمدد المجانص. // Let the bar return slowly until your arms are straight and the lats stretch.
+x: الميل للخلف كثيرًا والتأرجح لسحب الوزن. // Leaning far back and swinging to move the weight.
+x: سحب البار خلف الرقبة. // Pulling the bar behind the neck.
+b: pull
+h: pullups
+a: pullups, assisted-pull-up-machine, close-grip-front-lat-pulldown, one-arm-dumbbell-row
+
+# close-grip-front-lat-pulldown | t2 | سحب عالي بقبضة ضيقة | سحب ضيق;سحب عالي ضيق;close grip pulldown;narrow pulldown
+p: lats > biceps, upper_back
+j: shoulder, elbow
+i: wide-grip-lat-pulldown
+s1: ضبط وسادة الفخذين، مسك البار بقبضة علوية بعرض الكتفين أو أضيق، والجلوس بصدر مرفوع. // Set the thigh pad, grip the bar overhand at shoulder width or narrower, and sit tall with chest up.
+a: v-bar-pulldown, underhand-cable-pulldowns, chin-up
+
+# underhand-cable-pulldowns | t2 | سحب عالي بقبضة معكوسة | سحب عكسي;سحب عالي باي;reverse grip pulldown;underhand pulldown;supinated pulldown
+p: lats > biceps, upper_back
+j: shoulder, elbow
+i: wide-grip-lat-pulldown
+s1: ضبط وسادة الفخذين، مسك البار بقبضة سفلية (الكفان نحو الوجه) بعرض الكتفين، والجلوس بصدر مرفوع. // Set the thigh pad, grip the bar underhand (palms toward you) at shoulder width, and sit tall.
+a: chin-up, close-grip-front-lat-pulldown, v-bar-pulldown
+
+# v-bar-pulldown | t2 | سحب عالي بمقبض V | سحب مثلث;سحب عالي مثلث;v bar pulldown;neutral grip pulldown
+s3: إرجاع المقبض ببطء حتى تستقيم الذراعان وتتمدد المجانص. // Return the handle slowly until your arms are straight and the lats stretch.
+x: الميل للخلف كثيرًا والتأرجح لسحب الوزن. // Leaning far back and swinging to move the weight.
+x: السحب بالذراعين دون ضم لوحي الكتف. // Pulling with the arms without squeezing the shoulder blades.
+p: lats > biceps, upper_back
+j: shoulder, elbow
+i: wide-grip-lat-pulldown
+s1: تركيب مقبض V (المثلث)، ضبط وسادة الفخذين، ومسك المقبض والكفان متقابلان. // Attach the V-bar, set the thigh pad and hold the handle with palms facing each other.
+s2: سحب المقبض إلى أعلى الصدر مع إنزال الكوعين بمحاذاة الجسم وضم لوحي الكتف. // Pull the handle to your upper chest, driving the elbows down close to your body and squeezing the shoulder blades.
+a: close-grip-front-lat-pulldown, underhand-cable-pulldowns, chin-up
+
+# straight-arm-pulldown | t2 | سحب بذراعين مستقيمتين بالكيبل | سحب مستقيم;بول أوفر كيبل;straight arm pulldown;lat pushdown;cable pullover
+p: lats > triceps, rear_delts, abs
+j: shoulder
+s: الوقوف أمام الكيبل العالي ومسك البار بقبضة علوية بعرض الكتفين، مع ميل خفيف للأمام وذراعين شبه مستقيمتين. // Stand facing a high cable, hold the bar overhand at shoulder width, lean slightly forward with arms nearly straight.
+s: سحب البار للأسفل بحركة قوسية حتى يلمس الفخذين دون ثني الكوعين. // Sweep the bar down in an arc to your thighs without bending the elbows.
+s: الرجوع ببطء حتى مستوى الكتفين مع الإحساس بتمدد المجانص. // Return slowly to shoulder height, feeling the lats stretch.
+x: ثني الكوعين وتحويل الحركة إلى تمرين ترايسبس. // Bending the elbows and turning it into a triceps pushdown.
+x: تحريك الجذع للأعلى والأسفل مع كل تكرار. // Rocking the torso up and down every rep.
+b: pull
+a: bent-arm-dumbbell-pullover, wide-grip-lat-pulldown
+
+# seated-cable-rows | t1 | تجديف بالكيبل جلوس | سحب أرضي كيبل;سحب أرضي;سيتد رو;تجديف جالس;seated cable row;seated row;low row
+p: upper_back, lats > biceps, rear_delts, forearms
+j: shoulder, elbow, lower_back
+s: الجلوس والقدمان على المسند والركبتان مثنيتان قليلًا، ومسك المقبض بذراعين مستقيمتين وظهر مستقيم. // Sit with feet on the platform and knees slightly bent, hold the handle with straight arms and a flat back.
+s: سحب المقبض إلى البطن مع إرجاع الكوعين للخلف بمحاذاة الجسم وضم لوحي الكتف. // Pull the handle to your stomach, driving the elbows back close to your body and squeezing the shoulder blades.
+s: إرجاع المقبض ببطء حتى تستقيم الذراعان دون تدوير الظهر. // Return the handle slowly until the arms are straight without rounding your back.
+x: التأرجح بالجذع للأمام والخلف لسحب الوزن. // Rocking the torso back and forth to move the weight.
+x: تدوير أسفل الظهر عند الرجوع. // Rounding the lower back on the return.
+b: pull
+a: machine-seated-row, one-arm-dumbbell-row, bent-over-barbell-row, leverage-iso-row
+
++ machine-seated-row | t2 | جهاز التجديف الجالس | Seated Row Machine | جهاز التجديف;سحب أرضي جهاز;رو جهاز;machine row;seated row machine
+c: strength
+k: compound
+v: beginner
+p: upper_back, lats > biceps, rear_delts
+q: machine
+l: machine
+j: shoulder, elbow
+s: ضبط المقعد ووسادة الصدر بحيث تصل اليدان للمقابض بذراعين مستقيمتين والصدر على الوسادة. // Adjust the seat and chest pad so you can reach the handles with straight arms, chest on the pad.
+s: سحب المقابض للخلف مع إرجاع الكوعين بمحاذاة الجسم وضم لوحي الكتف. // Pull the handles back, driving the elbows close to your body and squeezing the shoulder blades.
+s: الرجوع ببطء حتى تستقيم الذراعان دون ترك الوزن يرتطم. // Return slowly until the arms are straight without letting the stack slam.
+x: إبعاد الصدر عن الوسادة والميل للخلف. // Lifting the chest off the pad and leaning back.
+x: رفع الكتفين نحو الأذنين أثناء السحب. // Shrugging the shoulders toward the ears while pulling.
+b: pull
+a: seated-cable-rows, leverage-iso-row, one-arm-dumbbell-row
+
+# leverage-iso-row | t2 | تجديف على جهاز الروافع | هامر رو;تجديف هامر;جهاز ظهر;hammer strength row;iso row;plate loaded row
+p: upper_back, lats > biceps, rear_delts
+j: shoulder, elbow
+i: machine-seated-row
+a: seated-cable-rows, machine-seated-row, one-arm-dumbbell-row
+
+# bent-over-barbell-row | t1 | تجديف بالبار | تجديف بالبار منحني;سحب بار منحني;بنت اوفر رو;بار رو;barbell row;bent over row;bb row
+p: upper_back, lats > biceps, rear_delts, lower_back, forearms
+v: intermediate
+j: shoulder, elbow, lower_back
+s: الوقوف والقدمان بعرض الحوض، مسك البار بقبضة علوية أوسع قليلًا من الكتفين، ثم الميل من الحوض بظهر مستقيم وركبتين مثنيتين قليلًا. // Stand hip-width, grip the bar overhand slightly wider than shoulders, then hinge at the hips with a flat back and soft knees.
+s: سحب البار نحو أسفل الصدر أو أعلى البطن مع إرجاع الكوعين للخلف. // Row the bar to your lower chest or upper stomach, driving the elbows back.
+s: إنزال البار ببطء حتى تستقيم الذراعان مع ثبات زاوية الجذع. // Lower the bar slowly until the arms are straight, keeping the torso angle fixed.
+x: تدوير الظهر. // Rounding the back.
+x: رفع الجذع مع كل تكرار لسحب وزن أثقل. // Standing up with every rep to move more weight.
+b: pull
+e: seated-cable-rows
+a: one-arm-dumbbell-row, seated-cable-rows, t-bar-row-with-handle, dumbbell-incline-row
+
+# one-arm-dumbbell-row | t1 | تجديف بالدمبل بيد واحدة | سحب دمبل;تجديف دمبل;دمبل رو;منشار;dumbbell row;one arm row;single arm row
+p: lats, upper_back > biceps, rear_delts, forearms
+j: shoulder, elbow
+u: 1
+s: وضع ركبة ويد على البنش من نفس الجهة، والقدم الأخرى على الأرض، والظهر مستقيم موازٍ للأرض. // Put one knee and the same-side hand on the bench, other foot on the floor, back flat and parallel to the floor.
+s: سحب الدمبل نحو الخصر مع إبقاء الكوع قريبًا من الجسم. // Row the dumbbell toward your hip, keeping the elbow close to your body.
+s: إنزال الدمبل ببطء حتى تستقيم الذراع، ثم تبديل الجهة بعد إكمال التكرارات. // Lower slowly until the arm is straight, then switch sides after finishing the reps.
+x: لف الجذع لرفع الدمبل. // Twisting the torso to lift the dumbbell.
+x: سحب الدمبل نحو الصدر بدل الخصر. // Pulling the dumbbell to the chest instead of the hip.
+b: pull
+a: seated-cable-rows, machine-seated-row, bent-over-barbell-row
+
+# dumbbell-incline-row | t2 | تجديف بالدمبل منبطح على بنش مائل | تجديف مسنود الصدر;تشيست سبورتد رو;chest supported row;incline dumbbell row;prone row
+p: upper_back, lats > biceps, rear_delts
+j: shoulder, elbow
+s: الانبطاح بالصدر على بنش مائل 30 إلى 45 درجة والدمبلان متدليان بذراعين مستقيمتين. // Lie chest-down on a bench set to 30-45 degrees with the dumbbells hanging on straight arms.
+s: سحب الدمبلين نحو الخصر مع ضم لوحي الكتف. // Row the dumbbells toward your hips, squeezing the shoulder blades together.
+s: إنزال الدمبلين ببطء دون رفع الصدر عن البنش. // Lower the dumbbells slowly without lifting your chest off the bench.
+x: رفع الصدر عن البنش للمساعدة في السحب. // Lifting the chest off the bench to help the pull.
+x: رفع الكتفين نحو الأذنين. // Shrugging the shoulders toward the ears.
+b: pull
+a: machine-seated-row, seated-cable-rows, one-arm-dumbbell-row
+
+# t-bar-row-with-handle | t2 | تجديف تي بار | تي بار;تي بار رو;سحب تي بار;t-bar row;t bar row;landmine row
+p: upper_back, lats > biceps, rear_delts, lower_back
+q: barbell
+j: shoulder, elbow, lower_back
+s: الوقوف فوق البار والقدمان على جانبيه، الميل من الحوض بظهر مستقيم، ومسك المقبض بكلتا اليدين. // Straddle the bar, hinge at the hips with a flat back, and hold the handle with both hands.
+s: سحب البار نحو الصدر مع إرجاع الكوعين للخلف. // Row the bar toward your chest, driving the elbows back.
+s: إنزال البار ببطء حتى تستقيم الذراعان دون أن تلمس الأقراص الأرض. // Lower slowly until the arms are straight without the plates touching the floor.
+x: تدوير الظهر. // Rounding the back.
+x: نتر الوزن بالجذع والأرجل. // Jerking the weight with the torso and legs.
+b: pull
+e: machine-seated-row
+a: bent-over-barbell-row, seated-cable-rows, machine-seated-row
+
+# inverted-row | t2 | تجديف معكوس تحت البار | عقلة أسترالية;سحب أفقي بوزن الجسم;inverted row;australian pull up;body row
+p: upper_back, lats > biceps, rear_delts, abs
+q: barbell
+l: bodyweight
+v: beginner
+j: shoulder, elbow
+s: ضبط بار ثابت بارتفاع الخصر، الاستلقاء تحته ومسكه بقبضة علوية والجسم مستقيم على الكعبين. // Set a fixed bar at waist height, lie under it and grip overhand with your body straight on your heels.
+s: سحب الصدر نحو البار مع ضم لوحي الكتف وبقاء الجسم خطًا واحدًا. // Pull your chest to the bar, squeezing the shoulder blades and keeping the body in one line.
+s: النزول ببطء حتى تستقيم الذراعان. // Lower slowly until your arms are straight.
+x: هبوط الحوض أثناء السحب. // Letting the hips sag during the pull.
+x: مد الرقبة للأمام للوصول للبار. // Craning the neck forward to reach the bar.
+b: pull
+h: pullups
+a: seated-cable-rows, assisted-pull-up-machine, suspended-row
+
+# barbell-deadlift | t1 | ديدلفت بالبار (سحب أرضي) | سحب أرضي (ديدلفت);ديدلفت;رفعة ميتة;الرفعة الميتة;ديد لفت;سحب أرضي بالبار;deadlift;conventional deadlift
+p: glutes, hamstrings, lower_back > quads, upper_back, traps, lats, forearms
+v: intermediate
+j: lower_back, hip, knee
+s: الوقوف والقدمان بعرض الحوض والبار فوق منتصف القدم، ثم الانحناء ومسك البار خارج الركبتين. // Stand hip-width with the bar over mid-foot, bend down and grip the bar just outside your knees.
+s: رفع الصدر وشد الظهر مستقيمًا وشد البطن قبل بدء الرفع. // Lift your chest, set your back flat and brace your abs before the pull.
+s: دفع الأرض بالقدمين ورفع البار ملاصقًا للساقين حتى الوقوف الكامل. // Push the floor away and stand up, dragging the bar close to your legs to full lockout.
+s: إنزال البار بإرجاع الحوض للخلف أولًا ثم ثني الركبتين. // Lower by pushing the hips back first, then bending the knees.
+x: تدوير أسفل الظهر. // Rounding the lower back.
+x: ابتعاد البار عن الجسم. // Letting the bar drift away from the body.
+x: الميل للخلف بشكل مبالغ في نهاية الرفع. // Leaning back excessively at lockout.
+b: brace
+e: trap-bar-deadlift
+a: trap-bar-deadlift, romanian-deadlift, rack-pulls, hyperextensions-back-extensions
+
+# trap-bar-deadlift | t2 | ديدلفت بالتراب بار (البار السداسي) | تراب بار;هيكس بار;ديدلفت سداسي;trap bar deadlift;hex bar deadlift
+p: quads, glutes > hamstrings, lower_back, traps, forearms
+q: other
+l: barbell_total
+j: lower_back, hip, knee
+s: الوقوف داخل البار السداسي والقدمان بعرض الحوض، ثم النزول ومسك المقبضين. // Stand inside the hex bar hip-width, bend down and grip the handles.
+s: رفع الصدر وشد الظهر والبطن، ثم دفع الأرض للوقوف الكامل. // Lift the chest, brace your back and abs, then push the floor away to stand tall.
+s: النزول بإرجاع الحوض وثني الركبتين مع بقاء الظهر مستقيمًا. // Lower by sitting the hips back and bending the knees, keeping the back flat.
+x: تدوير الظهر. // Rounding the back.
+x: ارتفاع الحوض قبل الصدر في بداية الرفع. // Hips shooting up before the chest at the start.
+b: brace
+h: barbell-deadlift
+a: barbell-deadlift, leg-press, romanian-deadlift
+
+# rack-pulls | t3 | راك بول (ديدلفت من الدعامات) | راك بول;نصف ديدلفت;rack pull;block pull
+p: lower_back, glutes > hamstrings, traps, upper_back, forearms
+j: lower_back, hip
+i: barbell-deadlift
+s1: ضبط دعامات الحامل بحيث يكون البار عند مستوى الركبة تقريبًا، والوقوف والقدمان بعرض الحوض ومسك البار خارج الساقين. // Set the rack pins so the bar sits around knee height, stand hip-width and grip the bar outside your legs.
+e: hyperextensions-back-extensions
+h: barbell-deadlift
+a: barbell-deadlift, hyperextensions-back-extensions
+
+# hyperextensions-back-extensions | t1 | تمرين أسفل الظهر (هايبر) | هايبر;باك اكستنشن;قطنية;ظهر سفلي;back extension;hyperextension;45 degree back extension
+p: lower_back > glutes, hamstrings
+q: machine
+l: bodyweight_plus
+v: beginner
+j: lower_back, hip
+s: ضبط الوسادة تحت عظمتي الحوض وتثبيت الكعبين، واليدان متقاطعتان على الصدر. // Set the pad just below your hip bones, lock your heels in, and cross your arms on your chest.
+s: النزول بالجذع ببطء من الحوض والظهر مستقيم. // Lower your torso slowly by bending at the hips with a flat back.
+s: الرفع حتى يصير الجسم خطًا مستقيمًا دون تقويس الظهر للخلف. // Raise until your body is in a straight line without arching backward.
+x: الرفع أعلى من الخط المستقيم. // Coming up past a straight line.
+x: الحركة السريعة بالتأرجح. // Fast, swinging reps.
+b: lift
+h: romanian-deadlift
+a: superman, good-morning, romanian-deadlift
+
+# superman | t3 | سوبرمان | سوبر مان;رفع الظهر منبطح;superman;back raise
+k: isolation
+p: lower_back > glutes, upper_back
+c: strength
+l: bodyweight
+j: lower_back
+s: الانبطاح على الأرض والذراعان ممدودتان للأمام. // Lie face down with your arms stretched out in front.
+s: رفع الصدر والذراعين والرجلين عن الأرض قليلًا مع شد الأرداف. // Lift your chest, arms and legs slightly off the floor, squeezing your glutes.
+s: الثبات ثانية أو ثانيتين ثم النزول ببطء. // Hold for a second or two, then lower slowly.
+x: رفع الرأس والنظر للأمام بدل إبقاء الرقبة محايدة. // Cranking the head up instead of keeping the neck neutral.
+x: الرفع بنتر سريع. // Jerking up quickly.
+b: hold
+h: hyperextensions-back-extensions
+a: hyperextensions-back-extensions, bird-dog
+
+# face-pull | t1 | سحب للوجه بالكيبل (فيس بول) | فيس بول;سحب وجه;كتف خلفي كيبل;face pull;rope face pull
+v: beginner
+p: rear_delts > upper_back, traps
+j: shoulder
+s: ضبط البكرة بمستوى الوجه وتركيب الحبل، ومسكه بكلتا اليدين والرجوع خطوة للخلف. // Set the pulley at face height with the rope, hold it with both hands and step back.
+s: سحب الحبل نحو الوجه مع فتح اليدين للجانبين ورفع الكوعين بمستوى الكتفين. // Pull the rope toward your face, spreading your hands apart with elbows at shoulder height.
+s: الثبات لحظة مع ضم لوحي الكتف، ثم الرجوع ببطء. // Pause with the shoulder blades squeezed, then return slowly.
+x: الميل للخلف واستخدام وزن ثقيل. // Leaning back and using too much weight.
+x: إنزال الكوعين تحت مستوى الكتفين. // Letting the elbows drop below shoulder level.
+b: pull
+a: reverse-machine-flyes, seated-bent-over-rear-delt-raise, band-pull-apart
+
+# barbell-shrug | t2 | هز الأكتاف بالبار (ترابيس) | ترابيس بار;شرق بار;رفع الأكتاف;barbell shrug;shrugs
+p: traps > forearms
+j: neck, shoulder
+s: الوقوف ومسك البار أمام الفخذين بقبضة علوية بعرض الكتفين وذراعين مستقيمتين. // Stand holding the bar in front of your thighs, overhand at shoulder width, arms straight.
+s: رفع الكتفين نحو الأذنين لأعلى نقطة ممكنة دون ثني الكوعين. // Raise your shoulders straight up toward your ears as high as possible without bending the elbows.
+s: الثبات لحظة ثم إنزال الكتفين ببطء. // Pause briefly, then lower the shoulders slowly.
+x: تدوير الكتفين للأمام أو الخلف. // Rolling the shoulders forward or backward.
+x: ثني الكوعين وسحب البار بالذراعين. // Bending the elbows and pulling with the arms.
+b: lift
+a: dumbbell-shrug
+
+# dumbbell-shrug | t1 | هز الأكتاف بالدمبل (ترابيس) | ترابيس دمبل;شرق دمبل;ترابيس;dumbbell shrug;db shrug
+x: تدوير الكتفين للأمام أو الخلف. // Rolling the shoulders forward or back.
+x: ثني الكوعين وسحب الدمبلين بالذراعين. // Bending the elbows and pulling the dumbbells with the arms.
+p: traps > forearms
+j: neck, shoulder
+i: barbell-shrug
+s1: الوقوف ومسك دمبل في كل يد بجانب الجسم والكفان نحو الفخذين. // Stand holding a dumbbell in each hand at your sides, palms facing your thighs.
+a: barbell-shrug
+
+# weighted-pull-ups | t3 | عقلة بوزن إضافي | عقلة بوزن;عقلة بحزام;weighted pull up;weighted chin
+p: lats > biceps, upper_back, rear_delts, forearms
+q: pullup_bar
+l: bodyweight_plus
+v: advanced
+j: shoulder, elbow
+i: pullups
+s1: تثبيت الوزن بحزام حول الخصر أو دمبل بين القدمين، ثم مسك البار بقبضة علوية والتعلق بذراعين مستقيمتين. // Attach weight with a belt or hold a dumbbell between your feet, then grip the bar overhand and hang with straight arms.
+e: pullups
+a: wide-grip-lat-pulldown, pullups
+
+# band-assisted-pull-up | t3 | عقلة بمساعدة المطاط | عقلة بالمطاط;عقلة بالربر;band assisted pull up;banded pull up
+p: lats > biceps, upper_back, rear_delts
+q: pullup_bar, band
+l: assisted
+v: beginner
+j: shoulder, elbow
+i: pullups
+s1: ربط المطاط بالبار ووضع الركبة أو القدم داخله، ثم مسك البار بقبضة علوية والتعلق بذراعين مستقيمتين. // Loop a band over the bar and place a knee or foot in it, then grip the bar overhand and hang with straight arms.
+h: pullups
+a: assisted-pull-up-machine, wide-grip-lat-pulldown
+
++ dead-hang | t3 | التعلق على العقلة | Dead Hang | تعليق;تعلق حر;bar hang;passive hang
+c: strength
+k: isolation
+v: beginner
+p: forearms > lats, front_delts
+q: pullup_bar
+l: time
+j: shoulder, wrist
+s: مسك البار بقبضة علوية بعرض الكتفين ورفع القدمين عن الأرض. // Grip the bar overhand at shoulder width and take your feet off the floor.
+s: ترك الجسم يتدلى بذراعين مستقيمتين مع بقاء الكتفين بعيدين قليلًا عن الأذنين. // Hang with straight arms, keeping the shoulders slightly away from your ears.
+s: الثبات للمدة المحددة ثم النزول بهدوء. // Hold for the set time, then step down gently.
+x: التأرجح. // Swinging.
+x: القفز للنزول بدل وضع القدمين بهدوء. // Jumping down instead of stepping down.
+b: hold
+h: pullups
+a: farmers-walk

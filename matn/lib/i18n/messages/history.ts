@@ -1,0 +1,30 @@
+import { defineMessages, g } from "../core";
+
+/** نصوص سجل التمارين. */
+export const history = defineMessages({
+  "history.title": { ar: "سجل التمارين", en: "Workout history" },
+  "history.session.title": { ar: "تفاصيل الجلسة", en: "Session details" },
+  "history.count": { ar: "الجلسات المسجلة: {n}", en: "Sessions logged: {n}" },
+  "history.tab.sessions": { ar: "الجلسات", en: "Sessions" },
+  "history.tab.deleted": { ar: "المحذوفات", en: "Deleted" },
+  "history.tab.deletedCount": { ar: "المحذوفات ({n})", en: "Deleted ({n})" },
+  "history.setsCount": { ar: "المجموعات: {n}", en: "{n} sets" },
+  "history.status.active": { ar: "مفتوح الآن", en: "In progress" },
+  "history.status.abandoned": { ar: "ملغي", en: "Cancelled" },
+  "history.empty.title": { ar: "ما فيه تمارين مسجلة", en: "No workouts logged yet" },
+  "history.empty.body": { ar: "كل تمرين تنهيه يطلع هنا بكل مجموعاته.", en: "Every workout you finish shows up here with all its sets." },
+  "history.empty.action": { ar: "شاشة اليوم", en: "Go to Today" },
+  "history.deleted.empty": { ar: "ما فيه شي محذوف.", en: "Nothing deleted." },
+  "history.deleted.body": { ar: "المحذوف يبقى 30 يوم وتقدر ترجّعه.", en: "Deleted items are kept for 30 days and can be restored." },
+  "history.deleted.left": { ar: "باقي {n} يوم", en: "{n} days left" },
+  "history.deleted.sets": { ar: "مجموعات محذوفة", en: "Deleted sets" },
+  "history.restore": { ar: g("رجّع", "رجّعي"), en: "Restore" },
+  "history.restored": { ar: "رجعت", en: "Restored" },
+  "history.restoreError": { ar: "ما قدرنا نرجّعها.", en: "Could not restore it." },
+  "history.session.delete": { ar: "حذف الجلسة", en: "Delete session" },
+  "history.session.deleted": { ar: "انحذفت الجلسة", en: "Session deleted" },
+  "history.session.isDeleted": { ar: "هذه الجلسة محذوفة.", en: "This session is deleted." },
+  "history.session.empty": { ar: "ما فيه مجموعات مسجلة في هذه الجلسة.", en: "No sets were logged in this session." },
+  "history.quick.open": { ar: "آخر المرات", en: "Recent" },
+  "history.quick.body": { ar: "آخر الجلسات لهذا التمرين.", en: "Recent sessions for this exercise." },
+});

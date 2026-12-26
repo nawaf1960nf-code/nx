@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>مَتن</title>
+  <rect width="48" height="48" rx="13" fill="#f0a92b"/>
+  <g fill="none" stroke="#1a1203" stroke-width="6" stroke-linecap="round">
+    <circle cx="30.5" cy="25.5" r="7.5"/>
+    <path d="M10 33h20.5"/>
+    <path d="M15 17.5l8.5-4" stroke-width="4.5"/>
+  </g>
+</svg>
